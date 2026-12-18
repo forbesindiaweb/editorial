@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Old wealth, new bets — Forbes India Interactive Editorial</title>
+<meta name="description" content="Indian family offices are looking at alternative assets and new-age technology businesses to drive long-term wealth creation across generations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF7F2;
+  --bone: #F2EDE4;
+  --bone-deep: #E8E0D2;
+  --ink: #181512;
+  --ink-soft: #4A443D;
+  --ink-mute: #7A7267;
+  --rule: rgba(24, 21, 18, 0.14);
+  --rule-strong: rgba(24, 21, 18, 0.28);
+  --crimson: #B91C1C;
+  --ochre: #C26D2D;
+  --sage: #2E6F40;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); }
+body {
+  font-family: var(--sans);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Archival SVG Paper Grain Overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Top Masthead & Chapter Navigation */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.masthead-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--crimson);
+  border-radius: 50%;
+  display: inline-block;
+}
+.chapter-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chapter-pills::-webkit-scrollbar { display: none; }
+.pill {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--ink-mute);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+.pill:hover, .pill.active {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  background: var(--bone);
+}
+.pill.active {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  font-weight: 700;
+}
+.progress-hairline {
+  height: 2px;
+  width: 100%;
+  background: rgba(24, 21, 18, 0.06);
+}
+.progress-hairline i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--crimson);
+  transition: width 0.08s linear;
+}
+
+/* Shared Broadsheet Layout Utilities */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.act-section {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.act-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 16px;
+}
+.act-kicker::after {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: var(--crimson);
+}
+.act-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 820px;
+}
+.act-lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 680px;
+  margin-top: 16px;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ACT I: BROADSHEET FRONTISPIECE */
+.frontispiece {
+  padding: 56px 0 84px;
+  border-bottom: 1px solid var(--rule);
+}
+.broadsheet-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 36px;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.front-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-headline {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(44px, 5.8vw, 82px);
+  line-height: 1.01;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-top: 8px;
+}
+.hero-headline em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ochre);
+}
+.hero-subhead {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.42;
+  color: var(--ink-soft);
+  margin-top: 22px;
+  max-width: 600px;
+}
+.hero-intro-copy {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  max-width: 580px;
+}
+.hero-intro-copy::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-size: 54px;
+  line-height: 0.85;
+  padding-right: 10px;
+  padding-top: 4px;
+  font-weight: 700;
+  color: var(--crimson);
+}
+.mode-bar {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transition: all 0.25s ease;
+}
+.btn-editorial:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+.btn-editorial.secondary {
+  background: var(--bone);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+.btn-editorial.secondary:hover {
+  background: var(--bone-deep);
+}
+
+/* Dispatch Reader Drawer */
+.dispatch-drawer {
+  margin-top: 28px;
+  background: var(--bone);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--crimson);
+  border-radius: 10px;
+  padding: 26px 28px;
+  display: none;
+}
+.dispatch-drawer.open { display: block; animation: fadeSlide 0.35s ease; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dispatch-drawer h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 14px;
+}
+.dispatch-drawer p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.dispatch-drawer p:last-child { margin-bottom: 0; }
+
+/* Right Column Kinetic Scale Canvas Card */
+.scale-frame {
+  background: var(--bone);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  padding: 20px;
+  position: relative;
+  box-shadow: 0 18px 40px rgba(24, 21, 18, 0.06);
+}
+.scale-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+#equilibriumCanvas {
+  width: 100%;
+  height: 360px;
+  display: block;
+  cursor: grab;
+}
+#equilibriumCanvas:active { cursor: grabbing; }
+.scale-caption {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ACT II: GENERATIONAL DIALOGUE & WINDMILL IRR SIMULATOR */
+.ledger-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.ledger-card {
+  background: var(--bone);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  padding: 30px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ledger-card.old-guard { border-top: 4px solid var(--ochre); }
+.ledger-card.new-bet { border-top: 4px solid var(--sage); }
+.ledger-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.old-guard .ledger-tag { color: var(--ochre); }
+.new-bet .ledger-tag { color: var(--sage); }
+.ledger-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.ledger-role {
+  font-size: 13.5px;
+  color: var(--ink-mute);
+  margin-bottom: 18px;
+}
+.ledger-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 23px;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.ledger-metrics {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.metric-cell {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 12px;
+}
+.metric-cell span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+}
+.metric-cell strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 15px;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* Interactive "Hear the Intent" Bridge & 25-Year Windmill Simulator */
+.bridge-box {
+  margin-top: 28px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 12px 32px rgba(24, 21, 18, 0.04);
+}
+.bridge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.bridge-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bone);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.seg-btn.active {
+  background: var(--sage);
+  color: var(--paper);
+  border-color: var(--sage);
+}
+.bridge-body {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.turbine-stage {
+  background: var(--bone);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+.turbine-blades {
+  transform-origin: 100px 78px;
+  animation: spinTurbine 7s linear infinite;
+}
+.turbine-blades.fast {
+  animation-duration: 4.5s;
+}
+@keyframes spinTurbine {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.irr-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+.irr-stat {
+  background: var(--bone);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.irr-stat small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.irr-stat b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--sage);
+  margin-top: 4px;
+}
+.horizon-bar-wrap {
+  margin-top: 18px;
+}
+.horizon-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.horizon-track {
+  height: 12px;
+  background: var(--bone);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+.horizon-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ochre), var(--sage));
+  transition: width 0.5s ease;
+}
+
+/* ACT III: 4-YEAR VENTURE DEPLOYMENT BENTO & CONSTELLATION */
+.bento-layout {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  align-items: start;
+}
+.constellation-panel {
+  background: var(--bone);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  padding: 26px;
+}
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ftab {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ftab.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.startup-matrix {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+.node-tile {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  position: relative;
+}
+.node-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+}
+.node-tile.flagship {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  font-weight: 700;
+}
+.node-tile.flagship.selected {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  box-shadow: 0 6px 16px rgba(185, 28, 28, 0.28);
+}
+.node-tile.selected:not(.flagship) {
+  background: var(--sage);
+  color: var(--paper);
+  border-color: var(--sage);
+}
+.node-tile.dimmed {
+  opacity: 0.28;
+}
+
+/* Right Dossier Card */
+.dossier-card {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-top: 4px solid var(--crimson);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 14px 34px rgba(24, 21, 18, 0.05);
+}
+.dossier-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+.dossier-title {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.dossier-sector {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--sage);
+  margin-bottom: 16px;
+}
+.dossier-body {
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+.fund-evolution-strip {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.fund-evolution-strip h4 {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 12px;
+}
+.fund-pills-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fund-row-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bone);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.fund-row-item strong { font-weight: 700; color: var(--ink); }
+.fund-row-item span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--sage);
+}
+
+/* ACT IV: CAPITAL STACK & LP COMPOSITION EXPLORER */
+.capital-explorer {
+  margin-top: 40px;
+  background: var(--bone);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  padding: 32px;
+}
+.cap-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stacked-bar-container {
+  height: 76px;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  border: 1px solid var(--ink);
+  box-shadow: 0 8px 20px rgba(24, 21, 18, 0.08);
+}
+.bar-seg {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 16px;
+  color: var(--paper);
+  cursor: pointer;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bar-seg:hover { filter: brightness(1.08); }
+.seg-artha { background: var(--crimson); }
+.seg-fo { background: var(--ochre); }
+.seg-inst { background: var(--ink); }
+.bar-seg strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.1;
+}
+.bar-seg span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+.cap-breakdown-cards {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.cap-card {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.cap-card.active {
+  border-color: var(--ink);
+  box-shadow: 0 8px 22px rgba(24, 21, 18, 0.08);
+  transform: translateY(-2px);
+}
+.cap-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.cap-card-num {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 700;
+  margin: 8px 0 6px;
+}
+.cap-card p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* ACT V: BREAKING THE THREE-GENERATION CURSE */
+.gen-switch-bar {
+  margin-top: 32px;
+  display: inline-flex;
+  background: var(--bone);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  padding: 5px;
+  gap: 6px;
+}
+.gen-mode-btn {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.gen-mode-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+.gen-stage-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.gen-svg-box {
+  background: var(--bone);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  padding: 24px;
+}
+.gen-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gen-step-card {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--ochre);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: all 0.3s ease;
+}
+.gen-step-card.formal {
+  border-left-color: var(--sage);
+}
+.gen-step-card small {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.gen-step-card h4 {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.gen-step-card p {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* FOOTER & EDITORIAL COLOPHON */
+.colophon {
+  background: var(--bone);
+  padding: 56px 0 72px;
+}
+.colophon-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 36px;
+  align-items: start;
+}
+.colophon h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+}
+.colophon p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 10px;
+  max-width: 640px;
+}
+.disclaimer-box {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--ink-mute);
+}
+.stamp-box {
+  text-align: right;
+  font-family: var(--mono);
+}
+.stamp-box .fi-logo {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.stamp-box span {
+  display: block;
+  font-size: 11px;
+  color: var(--crimson);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+  .front-grid, .ledger-grid, .bento-layout, .gen-stage-grid, .colophon-grid {
+    grid-template-columns: 1fr;
+  }
+  .bridge-body { grid-template-columns: 1fr; }
+  .cap-breakdown-cards { grid-template-columns: 1fr; }
+  .stamp-box { text-align: left; }
+}
+@media (max-width: 600px) {
+  .startup-matrix { grid-template-columns: repeat(5, 1fr); }
+  .irr-readout-grid { grid-template-columns: 1fr; }
+  .bar-seg strong { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="paper-grain" aria-hidden="true"></div>
+
+<!-- TOP EDITORIAL MASTHEAD & CHAPTER JUMP BAR -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="#frontispiece" class="brand-mark">
+      <span class="brand-dot"></span>
+      <span>FORBES INDIA · WEALTH &amp; FAMILY OFFICES</span>
+    </a>
+    <nav class="chapter-pills" aria-label="Story Chapters">
+      <a href="#act-dialogue" class="pill">I. The Dialogue</a>
+      <a href="#act-portfolio" class="pill">II. 40 Startups</a>
+      <a href="#act-capital" class="pill">III. 85% LP Stack</a>
+      <a href="#act-generations" class="pill">IV. 3-Gen Cycle</a>
+    </nav>
+  </div>
+  <div class="progress-hairline"><i id="readProgress"></i></div>
+</header>
+
+<main>
+
+<!-- ACT I: BROADSHEET FRONTISPIECE & KINETIC EQUILIBRIUM SCALE -->
+<section class="frontispiece" id="frontispiece">
+  <div class="container">
+    <div class="broadsheet-meta">
+      <span>SPECIAL REPORT · INDIA’S FAMILY FORTUNES</span>
+      <span>ARTHA VENTURE FUND · INTERACTIVE DOSSIER</span>
+    </div>
+
+    <div class="front-grid">
+      <div>
+        <div class="act-kicker">Wealth &amp; Alternative Assets</div>
+        <h1 class="hero-headline">Old wealth, <em>new bets:</em> A changing investment vista for India’s family fortunes</h1>
+        <p class="hero-subhead">Indian family offices are looking at alternative assets and new-age technology businesses to drive long-term wealth creation across generations.</p>
+
+        <p class="hero-intro-copy">
+          For Anirudh Damani, managing partner at Artha Venture Fund, convincing his father and seasoned investor Ashok K Damani for capital to invest in startups did not come easy.
+        </p>
+
+        <div class="mode-bar">
+          <a href="#act-dialogue" class="btn-editorial">Explore Interactive Essay ↓</a>
+          <button type="button" class="btn-editorial secondary" id="toggleDispatchBtn">Read Complete Original Dispatch</button>
+        </div>
+
+        <div class="dispatch-drawer" id="dispatchDrawer" aria-live="polite">
+          <h3>Forbes India · Original Editorial Text</h3>
+          <p>For Anirudh Damani, managing partner at Artha Venture Fund, convincing his father and seasoned investor Ashok K Damani for capital to invest in startups did not come easy.</p>
+          <p>“My father asked me if the money could be returned at six months’ notice—which is practically impossible in venture investing. I heard the intent behind the words and first set up an asset which would not depreciate over time—I invested in setting up a windmill which gave me an 18 to 20 percent IRR and was an asset you hold for 25 years,” Damani tells Forbes India.</p>
+          <p>He subsequently deployed capital to invest in startups through the venture fund, backing 40 companies in the first four years of investing, including OYO, Purplle, Exotel, and others.</p>
+          <p>Damani’s record helped instill confidence among other family offices—several of them subsequently came on board as investors in Artha Venture Fund 2 and the Artha Continuum Fund.</p>
+          <p>“The contribution of family offices to the venture fund is nearly 85 percent, including 10 to 15 percent commitments coming from the Artha Group family office. Rest comes from institutional investors and UHNIs,” says Damani.</p>
+          <p>Damani’s experience mirrors a broader shift in how India’s wealthy families approach the management and deployment of their capital to defy an oft-quoted adage in family business: “Shirtsleeves to shirtsleeves in three generations”. It’s a saying that encapsulates the age-old predicament of wealth being created by the first generation and squandered by the third. To break this cycle, India’s wealthiest families have moved to formalising the management of their wealth and investments.</p>
+        </div>
+      </div>
+
+      <!-- Kinetic Counter-Balanced Equilibrium Scale -->
+      <div class="scale-frame reveal">
+        <div class="scale-header">
+          <span>FIG 01 · CAPITAL EQUILIBRIUM</span>
+          <span id="scaleStateTag">INTERACTIVE · DRAG OR HOVER</span>
+        </div>
+        <canvas id="equilibriumCanvas" aria-label="Interactive balance scale comparing 6-month liquidity with a 25-year horizon"></canvas>
+        <div class="scale-caption">
+          <span>LEFT: 6-MONTH LIQUIDITY</span>
+          <span>RIGHT: 25-YR HORIZON + VENTURE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT II: THE GENERATIONAL DIALOGUE & WINDMILL IRR SIMULATOR -->
+<section class="act-section" id="act-dialogue">
+  <div class="container">
+    <div class="reveal">
+      <div class="act-kicker">Chapter I · The Generational Dialogue</div>
+      <h2 class="act-title">Hearing the intent behind “six months’ notice”</h2>
+      <p class="act-lead">Traditional Indian business families prized liquid, tangible capital preservation. Early-stage venture capital demanded illiquid patience. Damani bridged both worlds with a 25-year renewable infrastructure anchor.</p>
+    </div>
+
+    <div class="ledger-grid reveal">
+      <article class="ledger-card old-guard">
+        <div class="ledger-tag">The Patriarch’s Mandate</div>
+        <h3 class="ledger-name">Ashok K Damani</h3>
+        <div class="ledger-role">Seasoned Investor &amp; Family Principal</div>
+        <blockquote class="ledger-quote">
+          “Can the money be returned at six months’ notice?”
+        </blockquote>
+        <div class="ledger-metrics">
+          <div class="metric-cell">
+            <span>Liquidity Horizon</span>
+            <strong>6 Months</strong>
+          </div>
+          <div class="metric-cell">
+            <span>Core Priority</span>
+            <strong>Non-Depreciating</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="ledger-card new-bet">
+        <div class="ledger-tag">The Next-Gen Thesis</div>
+        <h3 class="ledger-name">Anirudh Damani</h3>
+        <div class="ledger-role">Managing Partner, Artha Venture Fund</div>
+        <blockquote class="ledger-quote">
+          “I heard the intent behind the words and first set up an asset which would not depreciate over time.”
+        </blockquote>
+        <div class="ledger-metrics">
+          <div class="metric-cell">
+            <span>Venture Lock-In</span>
+            <strong>7–10 Years</strong>
+          </div>
+          <div class="metric-cell">
+            <span>Bridge Solution</span>
+            <strong>Windmill Asset</strong>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Interactive Windmill Yield & IRR Simulator -->
+    <div class="bridge-box reveal">
+      <div class="bridge-top">
+        <div>
+          <div class="act-kicker" style="margin-bottom:4px">Interactive Asset Ledger · The Windmill Bridge</div>
+          <h3 style="font-family:var(--serif);font-size:26px">How a 25-year real asset underwrote startup risk</h3>
+        </div>
+        <div class="bridge-controls" role="group" aria-label="Select Windmill IRR Scenario">
+          <button type="button" class="seg-btn active" data-irr="18">Conservative: 18% IRR</button>
+          <button type="button" class="seg-btn" data-irr="20">Upper Band: 20% IRR</button>
+        </div>
+      </div>
+
+      <div class="bridge-body">
+        <div class="turbine-stage">
+          <svg viewBox="0 0 200 175" width="180" height="158" aria-label="Animated windmill illustration">
+            <line x1="25" y1="158" x2="175" y2="158" stroke="#181512" stroke-width="2"/>
+            <path d="M95 158 L98 78 L102 78 L105 158 Z" fill="#181512"/>
+            <g class="turbine-blades" id="turbineBlades">
+              <path d="M100 78 L96 22 L104 22 Z" fill="#2E6F40"/>
+              <path d="M100 78 L148 106 L144 113 Z" fill="#C26D2D"/>
+              <path d="M100 78 L52 106 L56 113 Z" fill="#181512"/>
+              <circle cx="100" cy="78" r="5" fill="#B91C1C"/>
+            </g>
+          </svg>
+          <div style="font-family:var(--mono);font-size:10.5px;color:var(--ink-mute);margin-top:6px">
+            REAL INFRASTRUCTURE · 25-YR LIFE
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:15.5px;color:var(--ink-soft)">
+            “I invested in setting up a windmill which gave me an <strong>18 to 20 percent IRR</strong> and was an asset you hold for <strong>25 years</strong>,” Damani tells <em>Forbes India</em>. Steady, predictable cashflows proved capital discipline before deploying into high-risk technology startups.
+          </p>
+
+          <div class="irr-readout-grid">
+            <div class="irr-stat">
+              <small>Annualised Return</small>
+              <b id="irrValDisplay">18.0% IRR</b>
+            </div>
+            <div class="irr-stat">
+              <small>Holding Duration</small>
+              <b>25 Years</b>
+            </div>
+            <div class="irr-stat">
+              <small>Capital Payback</small>
+              <b id="paybackDisplay">~4.2 Yrs</b>
+            </div>
+          </div>
+
+          <div class="horizon-bar-wrap">
+            <div class="horizon-label">
+              <span>YEAR 1: COMMISSIONING</span>
+              <span id="horizonNote">STEADY YIELD UNLOCKS VENTURE DEPLOYMENT</span>
+              <span>YEAR 25: FULL LIFECYCLE</span>
+            </div>
+            <div class="horizon-track">
+              <div class="horizon-fill" id="horizonFill" style="width:72%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT III: 40 COMPANIES IN 4 YEARS & FUND EVOLUTION -->
+<section class="act-section" id="act-portfolio">
+  <div class="container">
+    <div class="reveal">
+      <div class="act-kicker">Chapter II · The Venture Deployment</div>
+      <h2 class="act-title">40 startups backed in the first four years</h2>
+      <p class="act-lead">Once the real-asset foundation was established, Damani deployed capital into new-age technology businesses—building a track record that drew peer family offices into follow-on funds. Select any node in the 40-company matrix below.</p>
+    </div>
+
+    <div class="bento-layout reveal">
+      <div class="constellation-panel">
+        <div class="filter-tabs" role="group" aria-label="Filter Portfolio Cohort">
+          <button type="button" class="ftab active" data-filter="all">All 40 Bets (Yr 1–4)</button>
+          <button type="button" class="ftab" data-filter="flagship">Named Flagships (OYO, Purplle, Exotel)</button>
+          <button type="button" class="ftab" data-filter="cohort">37 Early-Stage Peers</button>
+        </div>
+
+        <div class="startup-matrix" id="startupMatrix" aria-label="40 Portfolio Companies Matrix"></div>
+
+        <div style="margin-top:16px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-mute)">
+          <span>■ DARK/CRIMSON: NAMED PORTFOLIO LEADERS</span>
+          <span>□ BONE: COHORT COMPANIES #04–#40</span>
+        </div>
+      </div>
+
+      <!-- Interactive Company & Fund Dossier -->
+      <aside class="dossier-card" aria-live="polite">
+        <div class="dossier-badge" id="dossierBadge">PORTFOLIO SPOTLIGHT · #01</div>
+        <h3 class="dossier-title" id="dossierTitle">OYO</h3>
+        <div class="dossier-sector" id="dossierSector">Hospitality &amp; Travel Technology</div>
+        <p class="dossier-body" id="dossierBody">
+          One of the marquee early-stage consumer technology investments backed by Anirudh Damani during his first four years of venture deployment, illustrating how patient family capital could back category-defining Indian tech founders.
+        </p>
+
+        <div class="fund-evolution-strip">
+          <h4>Track Record &amp; Multi-Fund Expansion</h4>
+          <div class="fund-pills-stack">
+            <div class="fund-row-item">
+              <strong>Artha Venture Fund</strong>
+              <span>40 Startups · First 4 Yrs</span>
+            </div>
+            <div class="fund-row-item">
+              <strong>Artha Venture Fund 2</strong>
+              <span>Family Office Follow-On</span>
+            </div>
+            <div class="fund-row-item">
+              <strong>Artha Continuum Fund</strong>
+              <span>Growth-Stage Continuity</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ACT IV: INTERACTIVE LP CAPITAL STACK EXPLORER -->
+<section class="act-section" id="act-capital">
+  <div class="container">
+    <div class="reveal">
+      <div class="act-kicker">Chapter III · Anatomy of the Capital Base</div>
+      <h2 class="act-title">Nearly 85% backed by Indian family offices</h2>
+      <p class="act-lead">Damani’s early performance instilled confidence among peer business families. Explore how Artha’s venture capital pool is structured between the Artha Group family office, external family offices, and institutional/UHNI investors.</p>
+    </div>
+
+    <div class="capital-explorer reveal">
+      <div class="cap-controls">
+        <div style="font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)">
+          ARTHA GROUP SKIN-IN-THE-GAME COMMITMENT:
+        </div>
+        <div class="bridge-controls">
+          <button type="button" class="seg-btn active" data-artha="10">10% Artha Family Office</button>
+          <button type="button" class="seg-btn" data-artha="15">15% Artha Family Office</button>
+        </div>
+      </div>
+
+      <!-- Proportional Segmented Architectural Bar -->
+      <div class="stacked-bar-container" role="img" aria-label="Capital breakdown: 85% family offices and 15% institutional and UHNIs">
+        <div class="bar-seg seg-artha" id="segArtha" style="width:10%" data-target="0">
+          <strong id="barArthaPct">10%</strong>
+          <span>Artha FO</span>
+        </div>
+        <div class="bar-seg seg-fo" id="segFo" style="width:75%" data-target="1">
+          <strong id="barFoPct">75%</strong>
+          <span>Peer Family Offices (Total FO: 85%)</span>
+        </div>
+        <div class="bar-seg seg-inst" id="segInst" style="width:15%" data-target="2">
+          <strong>15%</strong>
+          <span>Institutions &amp; UHNIs</span>
+        </div>
+      </div>
+
+      <div class="cap-breakdown-cards">
+        <div class="cap-card active" data-idx="0">
+          <div class="cap-card-head">
+            <span class="swatch" style="background:var(--crimson)"></span>
+            <span>Artha Group Family Office</span>
+          </div>
+          <div class="cap-card-num" id="cardArthaNum">10%</div>
+          <p>Direct sponsor commitment (10% to 15% of the fund) ensuring complete alignment of interest alongside incoming family offices.</p>
+        </div>
+
+        <div class="cap-card" data-idx="1">
+          <div class="cap-card-head">
+            <span class="swatch" style="background:var(--ochre)"></span>
+            <span>External Family Offices</span>
+          </div>
+          <div class="cap-card-num" id="cardFoNum">75%</div>
+          <p>Together with Artha Group’s share, family offices contribute nearly <strong>85%</strong> of total fund capital across Artha’s vehicles.</p>
+        </div>
+
+        <div class="cap-card" data-idx="2">
+          <div class="cap-card-head">
+            <span class="swatch" style="background:var(--ink)"></span>
+            <span>Institutions &amp; UHNIs</span>
+          </div>
+          <div class="cap-card-num">15%</div>
+          <p>The remaining 15% comes from institutional investors and ultra-high-net-worth individuals co-investing into Indian tech.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT V: BREAKING THE THREE-GENERATION CYCLE -->
+<section class="act-section" id="act-generations" style="border-bottom:none">
+  <div class="container">
+    <div class="reveal">
+      <div class="act-kicker">Chapter IV · Multi-Generational Longevity</div>
+      <h2 class="act-title">Defying “shirtsleeves to shirtsleeves in three generations”</h2>
+      <p class="act-lead">An age-old family business adage warns of wealth created by the first generation and squandered by the third. To break this cycle, India’s wealthiest families are formalising how capital is governed and deployed.</p>
+
+      <div class="gen-switch-bar" role="group" aria-label="Compare Wealth Trajectories">
+        <button type="button" class="gen-mode-btn active" data-gmode="formal">The Formalised Family Office (New Vista)</button>
+        <button type="button" class="gen-mode-btn" data-gmode="adage">The Unstructured Adage (Traditional Trap)</button>
+      </div>
+    </div>
+
+    <div class="gen-stage-grid reveal">
+      <div class="gen-svg-box">
+        <svg viewBox="0 0 480 280" width="100%" aria-label="Three-generation wealth trajectory chart">
+          <!-- Grid Lines -->
+          <line x1="48" y1="40" x2="48" y2="235" stroke="rgba(24,21,18,0.25)" stroke-width="1.5"/>
+          <line x1="48" y1="235" x2="450" y2="235" stroke="rgba(24,21,18,0.25)" stroke-width="1.5"/>
+          <line x1="48" y1="138" x2="450" y2="138" stroke="rgba(24,21,18,0.1)" stroke-dasharray="4 4"/>
+
+          <!-- Generation Markers -->
+          <text x="95" y="256" font-family="Space Mono" font-size="11" fill="#4A443D" text-anchor="middle">GEN 01</text>
+          <text x="248" y="256" font-family="Space Mono" font-size="11" fill="#4A443D" text-anchor="middle">GEN 02</text>
+          <text x="405" y="256" font-family="Space Mono" font-size="11" fill="#4A443D" text-anchor="middle">GEN 03</text>
+
+          <!-- Ghost Reference Curve -->
+          <path d="M 65 205 Q 165 95, 248 110 T 420 222" fill="none" stroke="rgba(185,28,28,0.2)" stroke-width="2" stroke-dasharray="5 5"/>
+
+          <!-- Active Trajectory Curve -->
+          <path id="genCurvePath" d="M 65 205 Q 165 130, 248 115 T 420 45" fill="none" stroke="#2E6F40" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Nodes -->
+          <circle id="gNode1" cx="95" cy="176" r="6" fill="#C26D2D"/>
+          <circle id="gNode2" cx="248" cy="115" r="6" fill="#2E6F40"/>
+          <circle id="gNode3" cx="410" cy="49" r="7" fill="#2E6F40"/>
+
+          <text id="curveStatusLabel" x="410" y="32" font-family="Space Mono" font-size="10.5" font-weight="700" fill="#2E6F40" text-anchor="end">COMPOUNDING LEGACY</text>
+        </svg>
+      </div>
+
+      <div class="gen-cards-col" id="genCardsCol">
+        <div class="gen-step-card formal">
+          <small>Generation 01 · Creation</small>
+          <h4>Operating Business &amp; Core Capital</h4>
+          <p>First-generation entrepreneurs build foundational family wealth through core industry enterprise and disciplined savings.</p>
+        </div>
+        <div class="gen-step-card formal">
+          <small>Generation 02 · Preservation &amp; Yield</small>
+          <h4>Real Assets &amp; Institutional Governance</h4>
+          <p>Formalised investment mandates pair non-depreciating infrastructure assets (like 25-year windmills) with structured governance.</p>
+        </div>
+        <div class="gen-step-card formal">
+          <small>Generation 03 · New-Age Expansion</small>
+          <h4>Alternative Assets &amp; Venture Bets</h4>
+          <p>Institutionalised family offices allocate to early-stage technology funds, compounding wealth across generations instead of dissipating it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- BROADSHEET COLOPHON FOOTER -->
+<footer class="colophon">
+  <div class="container">
+    <div class="colophon-grid">
+      <div>
+        <h3>Old wealth, new bets: A changing investment vista for India’s family fortunes</h3>
+        <p>Adapted from <em>Forbes India</em>. Featuring insights from Anirudh Damani, Managing Partner at Artha Venture Fund, on bridging traditional liquidity expectations with 25-year real assets and early-stage technology investing.</p>
+        <div class="disclaimer-box">
+          <strong>Editorial Notice:</strong> Reader comments on <em>Forbes India</em> are moderated for civil discourse and reflect the views of individual readers rather than the publication.
+        </div>
+      </div>
+      <div class="stamp-box">
+        <div class="fi-logo">Forbes India</div>
+        <span>Interactive Wealth Edition</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* 1. Reading Progress Hairline & Active Chapter Highlight */
+  const progressEl = document.getElementById('readProgress');
+  const pills = [...document.querySelectorAll('.chapter-pills .pill')];
+  const chapters = pills.map(p => document.querySelector(p.getAttribute('href')));
+
+  function updateScrollUI() {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (docH > 0) {
+      progressEl.style.width = Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) + '%';
+    }
+    let activeIdx = -1;
+    chapters.forEach((sec, idx) => {
+      if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+        activeIdx = idx;
+      }
+    });
+    pills.forEach((p, idx) => p.classList.toggle('active', idx === activeIdx));
+  }
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  /* 2. IntersectionObserver for Tactile Reveals */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* 3. Original Dispatch Drawer Toggle */
+  const toggleBtn = document.getElementById('toggleDispatchBtn');
+  const drawer = document.getElementById('dispatchDrawer');
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = drawer.classList.toggle('open');
+    toggleBtn.textContent = isOpen ? 'Hide Original Dispatch' : 'Read Complete Original Dispatch';
+  });
+
+  /* 4. Act I: Interactive Kinetic Equilibrium Scale Canvas */
+  const canvas = document.getElementById('equilibriumCanvas');
+  const ctx = canvas.getContext('2d');
+  let targetTilt = 0.08;
+  let currentTilt = 0.08;
+  let isDragging = false;
+
+  function resizeScaleCanvas() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeScaleCanvas();
+  window.addEventListener('resize', resizeScaleCanvas);
+
+  function setTiltFromPointer(clientX) {
+    const rect = canvas.getBoundingClientRect();
+    const norm = ((clientX - rect.left) / rect.width) * 2 - 1;
+    targetTilt = Math.max(-0.32, Math.min(0.32, norm * 0.32));
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    setTiltFromPointer(e.clientX);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (isDragging) setTiltFromPointer(e.clientX);
+  });
+  window.addEventListener('pointerup', () => { isDragging = false; });
+  canvas.addEventListener('mousemove', (e) => {
+    if (!isDragging) setTiltFromPointer(e.clientX);
+  });
+
+  function renderScale(time) {
+    const W = canvas.clientWidth;
+    const H = canvas.clientHeight;
+    if (!W || !H) {
+      requestAnimationFrame(renderScale);
+      return;
+    }
+
+    const idleWave = isDragging ? 0 : Math.sin(time * 0.0014) * 0.035;
+    currentTilt += ((targetTilt + idleWave) - currentTilt) * 0.08;
+
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W * 0.5;
+    const baseY = H * 0.84;
+    const pivotY = H * 0.34;
+    const armLen = Math.min(W * 0.34, 155);
+
+    /* Subtle architectural concentric circles */
+    ctx.strokeStyle = 'rgba(24, 21, 18, 0.08)';
+    ctx.lineWidth = 1;
+    [85, 135].forEach(r => {
+      ctx.beginPath();
+      ctx.arc(cx, pivotY + 35, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    /* Central Brass/Ink Pillar */
+    ctx.strokeStyle = '#181512';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx, baseY);
+    ctx.lineTo(cx, pivotY);
+    ctx.stroke();
+
+    /* Pedestal Base */
+    ctx.fillStyle = '#181512';
+    ctx.fillRect(cx - 46, baseY - 6, 92, 6);
+    ctx.fillStyle = '#C26D2D';
+    ctx.fillRect(cx - 32, baseY - 12, 64, 6);
+
+    /* Rotating Balance Beam */
+    ctx.save();
+    ctx.translate(cx, pivotY);
+    ctx.rotate(currentTilt);
+
+    ctx.strokeStyle = '#181512';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(-armLen, 0);
+    ctx.lineTo(armLen, 0);
+    ctx.stroke();
+
+    /* Beam Endpoints */
+    ctx.fillStyle = '#B91C1C';
+    ctx.beginPath();
+    ctx.arc(-armLen, 0, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#2E6F40';
+    ctx.beginPath();
+    ctx.arc(armLen, 0, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+
+    /* Pivot Fulcrum Medallion */
+    ctx.fillStyle = '#FAF7F2';
+    ctx.strokeStyle = '#181512';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, pivotY, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    /* Left Pan: 6-Month Liquidity (Ochre) */
+    const lx = cx - Math.cos(currentTilt) * armLen;
+    const ly = pivotY - Math.sin(currentTilt) * armLen;
+    drawScalePan(lx, ly, '#C26D2D', '6 MONTHS', 'Liquidity Guard');
+
+    /* Right Pan: 25-Yr Windmill + Venture (Sage) */
+    const rx = cx + Math.cos(currentTilt) * armLen;
+    const ry = pivotY + Math.sin(currentTilt) * armLen;
+    drawScalePan(rx, ry, '#2E6F40', '25 YRS + VC', 'Compounding Bets');
+
+    requestAnimationFrame(renderScale);
+  }
+
+  function drawScalePan(x, y, accent, topLabel, subLabel) {
+    const drop = 56;
+    ctx.strokeStyle = 'rgba(24, 21, 18, 0.45)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - 36, y + drop);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + 36, y + drop);
+    ctx.stroke();
+
+    /* Weighing Tray */
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.roundRect(x - 46, y + drop, 92, 26, 6);
+    ctx.fill();
+
+    ctx.fillStyle = '#FAF7F2';
+    ctx.font = '700 10px "Space Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(topLabel, x, y + drop + 16);
+
+    ctx.fillStyle = '#4A443D';
+    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(subLabel, x, y + drop + 42);
+  }
+  requestAnimationFrame(renderScale);
+
+  /* 5. Act II: Windmill 18% vs 20% IRR Simulator */
+  const irrBtns = [...document.querySelectorAll('[data-irr]')];
+  const irrValDisplay = document.getElementById('irrValDisplay');
+  const paybackDisplay = document.getElementById('paybackDisplay');
+  const horizonFill = document.getElementById('horizonFill');
+  const horizonNote = document.getElementById('horizonNote');
+  const blades = document.getElementById('turbineBlades');
+
+  irrBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      irrBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const irr = btn.dataset.irr;
+      if (irr === '18') {
+        irrValDisplay.textContent = '18.0% IRR';
+        paybackDisplay.textContent = '~4.2 Yrs';
+        horizonFill.style.width = '72%';
+        horizonNote.textContent = '18% IRR ANCHORS CAPITAL PRESERVATION';
+        blades.classList.remove('fast');
+      } else {
+        irrValDisplay.textContent = '20.0% IRR';
+        paybackDisplay.textContent = '~3.8 Yrs';
+        horizonFill.style.width = '88%';
+        horizonNote.textContent = '20% IRR ACCELERATES VENTURE SURPLUS';
+        blades.classList.add('fast');
+      }
+    });
+  });
+
+  /* 6. Act III: 40-Company Portfolio Matrix & Dossier */
+  const matrixEl = document.getElementById('startupMatrix');
+  const dossierBadge = document.getElementById('dossierBadge');
+  const dossierTitle = document.getElementById('dossierTitle');
+  const dossierSector = document.getElementById('dossierSector');
+  const dossierBody = document.getElementById('dossierBody');
+
+  const flagships = {
+    1: {
+      code: 'OYO',
+      name: 'OYO',
+      sector: 'Hospitality & Travel Technology · Flagship Bet',
+      desc: 'Backed early by Anirudh Damani during his initial four years of venture investing, OYO scaled into one of India’s best-known hospitality technology platforms—validating the family office thesis on new-age businesses.'
+    },
+    2: {
+      code: 'PUR',
+      name: 'Purplle',
+      sector: 'Beauty & D2C E-Commerce · Flagship Bet',
+      desc: 'An early conviction bet on India’s digital beauty and personal care market, capturing rising discretionary spending across Tier-2 and Tier-3 Indian households.'
+    },
+    3: {
+      code: 'EXO',
+      name: 'Exotel',
+      sector: 'Cloud Telephony & Enterprise SaaS · Flagship Bet',
+      desc: 'Enterprise cloud communications infrastructure powering voice and messaging workflows for India’s fastest-growing consumer internet and financial companies.'
+    }
+  };
+
+  for (let i = 1; i <= 40; i++) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    const isFlag = i <= 3;
+    tile.className = 'node-tile' + (isFlag ? ' flagship' : '') + (i === 1 ? ' selected' : '');
+    tile.dataset.type = isFlag ? 'flagship' : 'cohort';
+    tile.textContent = isFlag ? flagships[i].code : String(i).padStart(2, '0');
+    tile.setAttribute('aria-label', isFlag ? flagships[i].name : `Portfolio Company ${i}`);
+
+    tile.addEventListener('click', () => {
+      document.querySelectorAll('.node-tile').forEach(t => t.classList.remove('selected'));
+      tile.classList.add('selected');
+
+      if (isFlag) {
+        const item = flagships[i];
+        dossierBadge.textContent = `PORTFOLIO SPOTLIGHT · #0${i}`;
+        dossierTitle.textContent = item.name;
+        dossierSector.textContent = item.sector;
+        dossierBody.textContent = item.desc;
+      } else {
+        dossierBadge.textContent = `EARLY-STAGE COHORT · #${String(i).padStart(2, '0')} OF 40`;
+        dossierTitle.textContent = `Venture Bet #${i}`;
+        dossierSector.textContent = 'First Four Years of Venture Deployment';
+        dossierBody.textContent = `Part of the 40 companies backed by Anirudh Damani during the first four years of investing through the venture fund—demonstrating disciplined portfolio diversification alongside OYO, Purplle, and Exotel.`;
+      }
+    });
+
+    matrixEl.appendChild(tile);
+  }
+
+  document.querySelectorAll('.ftab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.node-tile').forEach(tile => {
+        if (filter === 'all') {
+          tile.classList.remove('dimmed');
+        } else {
+          tile.classList.toggle('dimmed', tile.dataset.type !== filter);
+        }
+      });
+    });
+  });
+
+  /* 7. Act IV: LP Capital Composition Explorer */
+  const arthaBtns = [...document.querySelectorAll('[data-artha]')];
+  const segArtha = document.getElementById('segArtha');
+  const segFo = document.getElementById('segFo');
+  const barArthaPct = document.getElementById('barArthaPct');
+  const barFoPct = document.getElementById('barFoPct');
+  const cardArthaNum = document.getElementById('cardArthaNum');
+  const cardFoNum = document.getElementById('cardFoNum');
+  const capCards = [...document.querySelectorAll('.cap-card')];
+
+  arthaBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      arthaBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const arthaShare = Number(btn.dataset.artha);
+      const peerFoShare = 85 - arthaShare;
+
+      segArtha.style.width = arthaShare + '%';
+      segFo.style.width = peerFoShare + '%';
+      barArthaPct.textContent = arthaShare + '%';
+      barFoPct.textContent = peerFoShare + '%';
+      cardArthaNum.textContent = arthaShare + '%';
+      cardFoNum.textContent = peerFoShare + '%';
+    });
+  });
+
+  function highlightCapCard(idx) {
+    capCards.forEach((c, i) => c.classList.toggle('active', i === idx));
+  }
+  capCards.forEach((c, i) => c.addEventListener('click', () => highlightCapCard(i)));
+  document.querySelectorAll('.bar-seg').forEach(seg => {
+    seg.addEventListener('click', () => highlightCapCard(Number(seg.dataset.target)));
+  });
+
+  /* 8. Act V: Three-Generation Trajectory Switcher */
+  const genBtns = [...document.querySelectorAll('[data-gmode]')];
+  const genCurvePath = document.getElementById('genCurvePath');
+  const gNode2 = document.getElementById('gNode2');
+  const gNode3 = document.getElementById('gNode3');
+  const curveStatusLabel = document.getElementById('curveStatusLabel');
+  const genCardsCol = document.getElementById('genCardsCol');
+
+  genBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      genBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.gmode;
+
+      if (mode === 'formal') {
+        genCurvePath.setAttribute('d', 'M 65 205 Q 165 130, 248 115 T 420 45');
+        genCurvePath.setAttribute('stroke', '#2E6F40');
+        gNode2.setAttribute('cy', '115');
+        gNode2.setAttribute('fill', '#2E6F40');
+        gNode3.setAttribute('cy', '49');
+        gNode3.setAttribute('fill', '#2E6F40');
+        curveStatusLabel.textContent = 'COMPOUNDING LEGACY';
+        curveStatusLabel.setAttribute('fill', '#2E6F40');
+        curveStatusLabel.setAttribute('y', '32');
+
+        genCardsCol.innerHTML = `
+          <div class="gen-step-card formal">
+            <small>Generation 01 · Creation</small>
+            <h4>Operating Business &amp; Core Capital</h4>
+            <p>First-generation entrepreneurs build foundational family wealth through core industry enterprise and disciplined savings.</p>
+          </div>
+          <div class="gen-step-card formal">
+            <small>Generation 02 · Preservation &amp; Yield</small>
+            <h4>Real Assets &amp; Institutional Governance</h4>
+            <p>Formalised investment mandates pair non-depreciating infrastructure assets (like 25-year windmills) with structured governance.</p>
+          </div>
+          <div class="gen-step-card formal">
+            <small>Generation 03 · New-Age Expansion</small>
+            <h4>Alternative Assets &amp; Venture Bets</h4>
+            <p>Institutionalised family offices allocate to early-stage technology funds, compounding wealth across generations instead of dissipating it.</p>
+          </div>
+        `;
+      } else {
+        genCurvePath.setAttribute('d', 'M 65 205 Q 165 95, 248 110 T 420 222');
+        genCurvePath.setAttribute('stroke', '#B91C1C');
+        gNode2.setAttribute('cy', '110');
+        gNode2.setAttribute('fill', '#C26D2D');
+        gNode3.setAttribute('cy', '218');
+        gNode3.setAttribute('fill', '#B91C1C');
+        curveStatusLabel.textContent = '“SHIRTSLEEVES” EROSION';
+        curveStatusLabel.setAttribute('fill', '#B91C1C');
+        curveStatusLabel.setAttribute('y', '202');
+
+        genCardsCol.innerHTML = `
+          <div class="gen-step-card">
+            <small>Generation 01 · Creation</small>
+            <h4>Wealth Built from Scratch</h4>
+            <p>The founder builds a thriving enterprise through grit and market intuition, creating substantial family fortune.</p>
+          </div>
+          <div class="gen-step-card">
+            <small>Generation 02 · Informal Stewardship</small>
+            <h4>Ad-Hoc Capital Management</h4>
+            <p>Without formal investment structures or next-generation asset allocation, capital remains concentrated and static.</p>
+          </div>
+          <div class="gen-step-card" style="border-left-color:var(--crimson)">
+            <small>Generation 03 · The Adage Trap</small>
+            <h4>Capital Fragmentation &amp; Squandering</h4>
+            <p>Fragmented decision-making and lack of institutional discipline erode the corpus—fulfilling “shirtsleeves to shirtsleeves in three generations.”</p>
+          </div>
+        `;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
