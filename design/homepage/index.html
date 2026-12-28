@@ -4,28 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Forbes India – Compact 12-Story Weekly Feed</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
   <style>
+    /* Exact @font-face declarations from Forbes India source */
+    @font-face {
+      font-display: swap;
+      font-family: "Work Sans";
+      font-style: normal;
+      font-weight: 400;
+      src: url("https://images.forbesindia.com/assets/fonts/Worksans.woff2") format("woff2");
+    }
+    @font-face {
+      font-display: swap;
+      font-family: "Work Sans";
+      font-style: normal;
+      font-weight: 500;
+      src: url("https://images.forbesindia.com/assets/fonts/Worksans.woff2") format("woff2");
+    }
+    @font-face {
+      font-display: optional;
+      font-family: "Work Sans";
+      font-style: normal;
+      font-weight: 600;
+      src: url("https://images.forbesindia.com/assets/fonts/Worksans.woff2") format("woff2");
+    }
+    @font-face {
+      font-display: optional;
+      font-family: "Charter";
+      font-style: normal;
+      font-weight: 400;
+      src: url("https://images.forbesindia.com/media/image_uploads/charter_regular-webfont.woff") format("woff2");
+    }
+    @font-face {
+      font-display: swap;
+      font-family: "Charter";
+      font-style: normal;
+      font-weight: 700;
+      src: url("https://images.forbesindia.com/media/image_uploads/charter_bold-webfont.woff") format("woff2");
+    }
+
     :root {
       --bg-outer: #f5f5f5;
       --bg-page: #ffffff;
-      --bg-subtle: #faf9f7;
-      --border-light: #e5e3de;
-      --border-hover: #c9c5bc;
-      --text-primary: #111111;
-      --text-secondary: #555555;
-      --text-muted: #767676;
-      --accent-red: #b91c1c;
-      --accent-red-light: #fef2f2;
-      --radius-sm: 6px;
-      --radius-md: 8px;
-      --font-editorial: "Charter", "Bitstream Charter", Georgia, serif;
-      --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg-subtle: #f6f6f6;
+      --border-light: #ebebef;
+      --border-dark: #151515;
+      --text-primary: #000000;
+      --text-secondary: #474747;
+      --text-muted: #757575;
+      --accent-red: #dc0000;
+      --radius-sm: 4px;
+      --font-editorial: Charter, "Times New Roman", Times, serif;
+      --font-ui: "Work Sans", sans-serif;
     }
 
     * {
@@ -35,7 +64,7 @@
     }
 
     body {
-      font-family: var(--font-ui);
+      font-family: var(--font-editorial);
       background-color: var(--bg-outer);
       color: var(--text-primary);
       line-height: 1.45;
@@ -44,7 +73,7 @@
 
     /* Centered shell leaving space for left/right site skin margins */
     .page-shell {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
       background-color: var(--bg-page);
       padding: 24px 20px 48px;
@@ -66,17 +95,47 @@
     /* ── 1. Popular Categories Strip ── */
     .categories-section {
       padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 28px;
     }
 
-    .section-eyebrow {
-      font-size: 11px;
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+      padding: 0 0 10px;
+      border-bottom: 2px solid var(--border-dark);
+    }
+
+    .category-header .category-title {
+      margin: 0;
+      font-family: var(--font-ui);
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      line-height: 1.25;
       text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .category-explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
       color: var(--text-secondary);
-      margin-bottom: 10px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .category-explore:hover {
+      text-decoration: underline;
     }
 
     .categories-scroll {
@@ -101,13 +160,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
+      border: 1px solid #e0e0e0;
       border-radius: var(--radius-sm);
       color: var(--text-primary);
       text-decoration: none;
-      font-size: 12px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -139,24 +199,7 @@
 
     /* ── 2. Weekly Section Header & Controls ── */
     .weekly-header {
-      margin-bottom: 16px;
-    }
-
-    .weekly-title-group .kicker {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-red);
-      margin-bottom: 3px;
-    }
-
-    .weekly-title-group h2 {
-      font-family: var(--font-editorial);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
+      margin-bottom: 12px;
     }
 
     .controls-bar {
@@ -165,14 +208,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 14px;
+      margin-bottom: 12px;
     }
 
     .filter-tabs {
       display: inline-flex;
       flex-wrap: wrap;
       background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
+      border: 1px solid #e0e0e0;
       border-radius: var(--radius-sm);
       padding: 3px;
       gap: 2px;
@@ -182,10 +225,11 @@
       background: transparent;
       border: none;
       padding: 5px 10px;
+      font-family: var(--font-ui);
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-secondary);
-      border-radius: 4px;
+      border-radius: 3px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
@@ -202,9 +246,10 @@
 
     .sort-select {
       background-color: var(--bg-page);
-      border: 1px solid var(--border-light);
+      border: 1px solid #e0e0e0;
       border-radius: var(--radius-sm);
       padding: 6px 10px;
+      font-family: var(--font-ui);
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-primary);
@@ -212,13 +257,12 @@
       outline: none;
     }
 
-    /* ── 3. Compact 2-Column Story List Grid (12 Stories) ── */
+    /* ── 3. Compact 2-Column Story List Grid (12 Stories, 4:3 Thumbs) ── */
     .stories-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 20px;
       row-gap: 0;
-      border-top: 1px solid var(--border-light);
     }
 
     .story-item {
@@ -232,7 +276,6 @@
     .story-thumb {
       width: 120px;
       aspect-ratio: 4 / 3;
-      border-radius: 5px;
       overflow: hidden;
       flex-shrink: 0;
       background-color: #eceae4;
@@ -266,14 +309,18 @@
       margin-bottom: 4px;
     }
 
+    /* Matches Forbes India .tglnk style */
     .meta-left {
       display: flex;
       align-items: center;
       gap: 5px;
+      font-family: var(--font-ui);
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      font-weight: 600;
+      line-height: 16px;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -283,17 +330,12 @@
       color: var(--accent-red);
     }
 
-    .meta-dot,
-    .meta-time {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
+    /* Matches Forbes India .sldrlnk style */
     .story-title {
       font-family: var(--font-editorial);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 20px;
       color: var(--text-primary);
       text-decoration: none;
       display: -webkit-box;
@@ -338,7 +380,7 @@
     .cta-wrapper {
       display: flex;
       justify-content: center;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     .cta-btn {
@@ -346,20 +388,17 @@
       align-items: center;
       gap: 8px;
       padding: 10px 22px;
-      background-color: var(--bg-page);
-      border: 1px solid var(--border-hover);
-      border-radius: var(--radius-sm);
-      color: var(--text-primary);
+      background-color: var(--text-primary);
+      color: #ffffff;
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      font-family: var(--font-editorial);
+      font-size: 15px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
     }
 
     .cta-btn:hover {
-      background-color: var(--text-primary);
-      color: #ffffff;
-      border-color: var(--text-primary);
+      background-color: var(--accent-red);
     }
 
     /* ── RHS Sidebar (300px) ── */
@@ -370,38 +409,42 @@
     }
 
     .ad-label {
-      font-size: 9px;
-      letter-spacing: 0.08em;
+      font-family: var(--font-ui);
+      font-size: 8px;
+      font-weight: 400;
+      line-height: 16px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #909090;
       text-align: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .ad-slot {
       width: 300px;
       height: 250px;
-      background-color: #16100a;
-      border: 1px solid #2b2117;
+      background-color: #efefef;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #d6b884;
+      color: #555555;
       text-align: center;
       padding: 20px;
-      border-radius: 4px;
     }
 
     .ad-slot strong {
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #111111;
     }
 
     .ad-slot span {
+      font-family: var(--font-ui);
       font-size: 11px;
-      color: #bfa273;
+      color: #757575;
     }
 
     /* ── Responsive Breakpoints ── */
@@ -422,14 +465,18 @@
       .page-shell {
         padding: 16px 14px 36px;
       }
+      .category-header .category-title {
+        font-size: 17px;
+      }
       .stories-grid {
         grid-template-columns: 1fr;
       }
       .story-thumb {
-        width: 104px;
+        width: 108px;
       }
       .story-title {
-        font-size: 14px;
+        font-size: 15px;
+        line-height: 20px;
       }
     }
   </style>
@@ -441,7 +488,9 @@
       <main class="main-column">
         <!-- Popular Categories Strip -->
         <section class="categories-section" aria-label="Popular Categories">
-          <div class="section-eyebrow">Popular Categories</div>
+          <header class="category-header">
+            <h2 class="category-title">Popular Categories</h2>
+          </header>
           <nav class="categories-scroll">
             <a href="/leadership/" class="category-pill">
               <svg class="cat-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
@@ -494,10 +543,15 @@
         <!-- In Case You Missed It (Compact 12 Stories) -->
         <section aria-label="In Case You Missed It">
           <div class="weekly-header">
-            <div class="weekly-title-group">
-              <div class="kicker">This Week on Forbes India</div>
-              <h2>IN CASE YOU MISSED IT</h2>
-            </div>
+            <header class="category-header">
+              <h2 class="category-title">In Case You Missed It</h2>
+              <a href="/archive/last-7-days/" class="category-explore">
+                <span>Explore All</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path>
+                </svg>
+              </a>
+            </header>
 
             <div class="controls-bar">
               <div class="filter-tabs" role="tablist" aria-label="Filter stories by category">
@@ -524,7 +578,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Leadership</span><span class="meta-dot">&bull;</span><span class="meta-time">3d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Leadership</span><span>&bull;</span><span>3d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">How India's Tech Giants are Quietly Pivoting to Generative AI Sovereignty</a>
@@ -538,7 +592,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Startups</span><span class="meta-dot">&bull;</span><span class="meta-time">3d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Startups</span><span>&bull;</span><span>3d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">The Clean Mobility Push: Can Indian Startups Catch Up to Global EV Giants?</a>
@@ -552,7 +606,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Tech</span><span class="meta-dot">&bull;</span><span class="meta-time">4d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Tech</span><span>&bull;</span><span>4d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">Inside the $1.2B Turnaround: How India's Oldest Fintech Reclaimed Growth</a>
@@ -566,7 +620,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Economy</span><span class="meta-dot">&bull;</span><span class="meta-time">4d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Economy</span><span>&bull;</span><span>4d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">Why Traditional Retail is Winning Back India's Middle-Class Consumer</a>
@@ -580,7 +634,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Enterprise</span><span class="meta-dot">&bull;</span><span class="meta-time">4d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Enterprise</span><span>&bull;</span><span>4d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">India's Infrastructure Boom: Navigating the Next Wave of Capital Expenditure</a>
@@ -594,7 +648,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Startups</span><span class="meta-dot">&bull;</span><span class="meta-time">5d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Startups</span><span>&bull;</span><span>5d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">SaaS Founders Are Rethinking Pricing Models as AI Agents Take Over Support</a>
@@ -608,7 +662,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Economy</span><span class="meta-dot">&bull;</span><span class="meta-time">5d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Economy</span><span>&bull;</span><span>5d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">What Bond Yields Are Signalling About India's Corporate Borrowing Costs in 2027</a>
@@ -622,7 +676,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Leadership</span><span class="meta-dot">&bull;</span><span class="meta-time">5d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Leadership</span><span>&bull;</span><span>5d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">Why More Family Businesses Are Bringing in Independent CEOs Before Succession</a>
@@ -636,7 +690,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Tech</span><span class="meta-dot">&bull;</span><span class="meta-time">6d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Tech</span><span>&bull;</span><span>6d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">Semiconductor Packaging: Inside India's Race to Build Resilient Supply Chains</a>
@@ -650,7 +704,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Enterprise</span><span class="meta-dot">&bull;</span><span class="meta-time">6d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Enterprise</span><span>&bull;</span><span>6d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">Commercial Real Estate Demand Shifts Toward Tier-2 GCC Hubs Across South India</a>
@@ -664,7 +718,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Startups</span><span class="meta-dot">&bull;</span><span class="meta-time">7d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Startups</span><span>&bull;</span><span>7d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">Quick Commerce Goes Rural: The Unit Economics Behind Small-Town Expansion</a>
@@ -678,7 +732,7 @@
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Economy</span><span class="meta-dot">&bull;</span><span class="meta-time">7d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Economy</span><span>&bull;</span><span>7d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="#" class="story-title">Exports Rebound in Specialty Chemicals as European Manufacturers Diversify</a>
@@ -688,8 +742,7 @@
 
           <div class="cta-wrapper">
             <a href="/archive/last-7-days/" class="cta-btn">
-              Explore All Stories from the Past Week
-              <span aria-hidden="true">&rarr;</span>
+              Explore All Stories from the Past Week &rarr;
             </a>
           </div>
         </section>
