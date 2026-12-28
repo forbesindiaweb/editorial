@@ -79,6 +79,7 @@
       min-height: 100vh;
     }
 
+    /* Desktop 2-Column Layout */
     .layout-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 300px;
@@ -356,7 +357,7 @@
       stroke-width: 2;
     }
 
-    /* ── 2. Weekly Section Controls ── */
+    /* ── 2. Weekly Section Controls & Single-Row Swipeable Filter Tabs ── */
     .weekly-header {
       margin-bottom: 12px;
     }
@@ -370,26 +371,49 @@
       margin-bottom: 12px;
     }
 
+    /* Wrapper for the filter rail + left/right swipe arrow buttons */
+    .filter-rail-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+      flex: 1 1 auto;
+    }
+
     .filter-tabs {
-      display: inline-flex;
-      flex-wrap: wrap;
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       background-color: var(--bg-subtle);
       border: 1px solid #e0e0e0;
       border-radius: var(--radius-sm);
       padding: 3px;
       gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .filter-tab {
       background: transparent;
       border: none;
-      padding: 5px 10px;
+      padding: 6px 12px;
       font-family: var(--font-ui);
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-secondary);
       border-radius: 3px;
       cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -403,6 +427,47 @@
       font-weight: 600;
     }
 
+    /* Swipe arrow buttons for the filter tabs */
+    .rail-nav-btn {
+      display: none; /* Shown automatically on narrower screens or when overflowing */
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #d4d4d4;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+      flex: 0 0 28px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .rail-nav-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--text-primary);
+    }
+
+    .rail-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .rail-nav-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .rail-nav-btn.is-visible {
+      display: inline-flex;
+    }
+
     .sort-select {
       background-color: var(--bg-page);
       border: 1px solid #e0e0e0;
@@ -414,6 +479,7 @@
       color: var(--text-primary);
       cursor: pointer;
       outline: none;
+      flex-shrink: 0;
     }
 
     /* ── 3. Compact 2-Column Story List Grid (4:3 Thumbs) ── */
@@ -633,6 +699,10 @@
       color: var(--text-muted);
     }
 
+    .ad-unit-box {
+      width: 100%;
+    }
+
     .ad-label {
       font-family: var(--font-ui);
       font-size: 8px;
@@ -672,16 +742,43 @@
       color: #757575;
     }
 
+    /* ── Mobile Widget Reordering: 4 Lead Stories -> Top Stories -> Popular Categories -> ICYMI ── */
     @media (max-width: 960px) {
       .layout-grid {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
       }
+      /* Dissolve wrapper containers on mobile so individual widgets can be ordered freely */
+      .main-column,
       .rhs-sidebar {
-        width: 100%;
-        position: static;
+        display: contents;
       }
-      .ad-slot {
-        margin: 0 auto;
+      .editorial-top-section {
+        order: 1;
+        width: 100%;
+      }
+      .top-stories-rhs {
+        order: 2;
+        width: 100%;
+        margin-bottom: 28px;
+        padding-bottom: 12px;
+      }
+      .categories-section {
+        order: 3;
+        width: 100%;
+      }
+      .icymi-section {
+        order: 4;
+        width: 100%;
+      }
+      .ad-unit-box {
+        order: 5;
+        width: 100%;
+        margin-top: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
       }
     }
 
@@ -733,6 +830,16 @@
       .sub-meta {
         display: none;
       }
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-rail-wrapper {
+        width: 100%;
+      }
+      .sort-select {
+        align-self: flex-end;
+      }
     }
 
     @media (max-width: 640px) {
@@ -763,7 +870,7 @@
     <div class="layout-grid">
       <!-- LEFT / MAIN COLUMN -->
       <main class="main-column">
-        <!-- TOP EDITORIAL GRID (Lead + Horizontal Swipe Rail on Mobile) -->
+        <!-- 1. TOP EDITORIAL GRID (4 Lead Stories) -->
         <section class="editorial-top-section" aria-label="Featured Editorial Grid">
           <article class="lead-story">
             <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="lead-thumb">
@@ -827,7 +934,7 @@
           </div>
         </section>
 
-        <!-- Popular Categories Strip -->
+        <!-- 3. Popular Categories Strip (order: 3 on mobile) -->
         <section class="categories-section" aria-label="Popular Categories">
           <header class="category-header">
             <h2 class="category-title">Popular Categories</h2>
@@ -891,8 +998,8 @@
           </nav>
         </section>
 
-        <!-- In Case You Missed It (12 Stories) -->
-        <section aria-label="In Case You Missed It">
+        <!-- 4. In Case You Missed It (order: 4 on mobile) -->
+        <section class="icymi-section" aria-label="In Case You Missed It">
           <div class="weekly-header">
             <header class="category-header">
               <h2 class="category-title">In Case You Missed It</h2>
@@ -905,13 +1012,34 @@
             </header>
 
             <div class="controls-bar">
-              <div class="filter-tabs" role="tablist" aria-label="Filter stories by category">
-                <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
-                <button class="filter-tab" data-filter="aviation" role="tab" aria-selected="false">Aviation</button>
-                <button class="filter-tab" data-filter="tech" role="tab" aria-selected="false">Tech</button>
-                <button class="filter-tab" data-filter="billionaires" role="tab" aria-selected="false">Billionaires</button>
-                <button class="filter-tab" data-filter="business" role="tab" aria-selected="false">Business</button>
-                <button class="filter-tab" data-filter="entertainment" role="tab" aria-selected="false">Entertainment</button>
+              <!-- Single-row swipeable category tabs with left/right arrows -->
+              <div class="filter-rail-wrapper">
+                <button
+                  type="button"
+                  class="rail-nav-btn"
+                  id="tabsPrevBtn"
+                  aria-label="Scroll categories left"
+                >
+                  <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+
+                <div class="filter-tabs" id="filterTabsRail" role="tablist" aria-label="Filter stories by category">
+                  <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
+                  <button class="filter-tab" data-filter="aviation" role="tab" aria-selected="false">Aviation</button>
+                  <button class="filter-tab" data-filter="tech" role="tab" aria-selected="false">Tech</button>
+                  <button class="filter-tab" data-filter="billionaires" role="tab" aria-selected="false">Billionaires</button>
+                  <button class="filter-tab" data-filter="business" role="tab" aria-selected="false">Business</button>
+                  <button class="filter-tab" data-filter="entertainment" role="tab" aria-selected="false">Entertainment</button>
+                </div>
+
+                <button
+                  type="button"
+                  class="rail-nav-btn"
+                  id="tabsNextBtn"
+                  aria-label="Scroll categories right"
+                >
+                  <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
               </div>
 
               <select class="sort-select" aria-label="Sort stories">
@@ -1101,6 +1229,7 @@
 
       <!-- RIGHT-HAND SIDEBAR (300px) -->
       <aside class="rhs-sidebar" aria-label="Right hand sidebar">
+        <!-- 2. Top Stories (order: 2 on mobile) -->
         <section class="top-stories-rhs" aria-label="Top Stories">
           <header class="category-header">
             <h2 class="category-title">Top Stories</h2>
@@ -1140,10 +1269,13 @@
           </ul>
         </section>
 
-        <div class="ad-label">Advertisement</div>
-        <div class="ad-slot">
-          <strong>300 &times; 250 RHS Ad Unit</strong>
-          <span>Aligned alongside the main column</span>
+        <!-- 5. Advertisement (order: 5 on mobile) -->
+        <div class="ad-unit-box">
+          <div class="ad-label">Advertisement</div>
+          <div class="ad-slot">
+            <strong>300 &times; 250 RHS Ad Unit</strong>
+            <span>Aligned alongside the main column</span>
+          </div>
         </div>
       </aside>
     </div>
@@ -1209,6 +1341,39 @@
     let extraIndex = 0;
     let activeFilter = "all";
 
+    /* ── Swipe Controls for Filter Tabs Rail ── */
+    const filterTabsRail = document.getElementById("filterTabsRail");
+    const tabsPrevBtn = document.getElementById("tabsPrevBtn");
+    const tabsNextBtn = document.getElementById("tabsNextBtn");
+
+    function updateRailButtons() {
+      const hasOverflow = filterTabsRail.scrollWidth > filterTabsRail.clientWidth + 2;
+      tabsPrevBtn.classList.toggle("is-visible", hasOverflow);
+      tabsNextBtn.classList.toggle("is-visible", hasOverflow);
+
+      if (hasOverflow) {
+        tabsPrevBtn.disabled = filterTabsRail.scrollLeft <= 2;
+        tabsNextBtn.disabled =
+          filterTabsRail.scrollLeft + filterTabsRail.clientWidth >=
+          filterTabsRail.scrollWidth - 2;
+      }
+    }
+
+    tabsPrevBtn.addEventListener("click", () => {
+      filterTabsRail.scrollBy({ left: -160, behavior: "smooth" });
+    });
+
+    tabsNextBtn.addEventListener("click", () => {
+      filterTabsRail.scrollBy({ left: 160, behavior: "smooth" });
+    });
+
+    filterTabsRail.addEventListener("scroll", updateRailButtons);
+    window.addEventListener("resize", updateRailButtons);
+    window.addEventListener("load", updateRailButtons);
+    // Run once immediately in case fonts/layout are already ready
+    requestAnimationFrame(updateRailButtons);
+
+    /* ── Story Rendering & Filtering ── */
     function createStoryElement(story) {
       const article = document.createElement("article");
       article.className = "story-item";
@@ -1241,6 +1406,7 @@
             : "none";
       });
       allTab.textContent = `All (${items.length})`;
+      updateRailButtons();
     }
 
     filterTabs.forEach((tab) => {
@@ -1253,6 +1419,8 @@
         tab.setAttribute("aria-selected", "true");
         activeFilter = tab.dataset.filter;
         applyFilter();
+        // Smoothly bring the selected tab into view inside the rail
+        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       });
     });
 
