@@ -90,7 +90,7 @@
       min-width: 0;
     }
 
-    /* ── New Top Editorial Grid (Above Previous Widget) ── */
+    /* ── Top Editorial Grid (Lead + 3 Cards) ── */
     .editorial-top-section {
       padding-bottom: 24px;
       margin-bottom: 28px;
@@ -685,12 +685,58 @@
       }
     }
 
+    /* ── Mobile Option 1: Lead Card + Compact Horizontal List ── */
     @media (max-width: 720px) {
       .lead-story {
         grid-template-columns: 1fr;
+        gap: 12px;
+        padding-bottom: 16px;
+      }
+      .lead-deck {
+        display: none;
       }
       .sub-stories-grid {
         grid-template-columns: 1fr;
+        gap: 0;
+        padding-top: 0;
+      }
+      .sub-card {
+        display: grid;
+        grid-template-columns: 1fr 100px;
+        grid-template-rows: auto auto auto;
+        column-gap: 12px;
+        align-items: start;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .sub-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .sub-thumb {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        width: 100px;
+        margin-bottom: 0;
+      }
+      .sub-kicker {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .sub-title {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 15px;
+        line-height: 1.28;
+        margin-bottom: 4px;
+      }
+      .sub-byline {
+        grid-column: 1;
+        grid-row: 3;
+        margin-bottom: 0;
+      }
+      .sub-meta {
+        display: none;
       }
     }
 
@@ -702,7 +748,7 @@
         font-size: 17px;
       }
       .lead-title {
-        font-size: 23px;
+        font-size: 22px;
       }
       .stories-grid {
         grid-template-columns: 1fr;
@@ -722,7 +768,7 @@
     <div class="layout-grid">
       <!-- LEFT / MAIN COLUMN -->
       <main class="main-column">
-        <!-- NEW TOP EDITORIAL GRID (Lead + 3 Cards) -->
+        <!-- TOP EDITORIAL GRID (Lead + 3 Cards / Compact List on Mobile) -->
         <section class="editorial-top-section" aria-label="Featured Editorial Grid">
           <article class="lead-story">
             <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="lead-thumb">
@@ -786,7 +832,7 @@
           </div>
         </section>
 
-        <!-- PREVIOUS WIDGET: Popular Categories Strip -->
+        <!-- Popular Categories Strip -->
         <section class="categories-section" aria-label="Popular Categories">
           <header class="category-header">
             <h2 class="category-title">Popular Categories</h2>
@@ -850,7 +896,7 @@
           </nav>
         </section>
 
-        <!-- PREVIOUS WIDGET: In Case You Missed It (12 Stories) -->
+        <!-- In Case You Missed It (12 Stories) -->
         <section aria-label="In Case You Missed It">
           <div class="weekly-header">
             <header class="category-header">
