@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forbes India – Compact 12-Story Weekly Feed</title>
+  <title>Forbes India – Compact Weekly Feed</title>
   <style>
     /* Exact @font-face declarations from Forbes India source */
     @font-face {
@@ -71,7 +71,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Centered shell leaving space for left/right site skin margins */
     .page-shell {
       max-width: 1120px;
       margin: 0 auto;
@@ -80,7 +79,6 @@
       min-height: 100vh;
     }
 
-    /* 2-Column Homepage Grid: Main Column + 300px RHS Widget */
     .layout-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 300px;
@@ -197,7 +195,7 @@
       stroke-width: 2;
     }
 
-    /* ── 2. Weekly Section Header & Controls ── */
+    /* ── 2. Weekly Section Controls ── */
     .weekly-header {
       margin-bottom: 12px;
     }
@@ -257,7 +255,7 @@
       outline: none;
     }
 
-    /* ── 3. Compact 2-Column Story List Grid (12 Stories, 4:3 Thumbs) ── */
+    /* ── 3. Compact 2-Column Story List Grid (4:3 Thumbs) ── */
     .stories-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -309,7 +307,6 @@
       margin-bottom: 4px;
     }
 
-    /* Matches Forbes India .tglnk style */
     .meta-left {
       display: flex;
       align-items: center;
@@ -330,7 +327,6 @@
       color: var(--accent-red);
     }
 
-    /* Matches Forbes India .sldrlnk style */
     .story-title {
       font-family: var(--font-editorial);
       font-size: 15px;
@@ -447,7 +443,6 @@
       color: #757575;
     }
 
-    /* ── Responsive Breakpoints ── */
     @media (max-width: 960px) {
       .layout-grid {
         grid-template-columns: 1fr;
@@ -492,60 +487,70 @@
             <h2 class="category-title">Popular Categories</h2>
           </header>
           <nav class="categories-scroll">
-            <a href="/leadership/" class="category-pill">
+            <a href="https://www.forbesindia.com/leadership" class="category-pill">
               <svg class="cat-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
               Leadership
               <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </a>
-            <a href="/startups/" class="category-pill">
-              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
-              Startups &amp; VC
+            <a href="https://www.forbesindia.com/cover-stories" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Cover Stories
               <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </a>
-            <a href="/technology/" class="category-pill">
-              <svg class="cat-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-              Tech &amp; AI
+            <a href="https://www.forbesindia.com/newsmaker" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/></svg>
+              Newsmaker
               <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </a>
-            <a href="/economy/" class="category-pill">
-              <svg class="cat-icon" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-              Markets &amp; Economy
-              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
-            <a href="/billionaires/" class="category-pill">
-              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              Billionaires
-              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
-            <a href="/innovation/" class="category-pill">
-              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
-              Innovation
-              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
-            <a href="/lists/" class="category-pill">
+            <a href="https://www.forbesindia.com/lists" class="category-pill">
               <svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-              Forbes India Lists
+              Lists
               <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </a>
-            <a href="/enterprise/" class="category-pill">
-              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01"/></svg>
-              Enterprise
+            <a href="https://www.forbesindia.com/immersive-stories" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              Immersives
               <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </a>
-            <a href="/life/" class="category-pill">
-              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/></svg>
-              Life &amp; Style
+            <a href="https://www.forbesindia.com/photogallery" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Photogallery
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/life/arts" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              Arts
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/life/sports" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              Sports
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/business/startups" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              Startups
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/business/automobile" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              Automobile
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/business/aviation" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              Aviation
               <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </a>
           </nav>
         </section>
 
-        <!-- In Case You Missed It (Compact 12 Stories) -->
+        <!-- In Case You Missed It -->
         <section aria-label="In Case You Missed It">
           <div class="weekly-header">
             <header class="category-header">
               <h2 class="category-title">In Case You Missed It</h2>
-              <a href="/archive/last-7-days/" class="category-explore">
+              <a href="https://www.forbesindia.com/top-news" class="category-explore">
                 <span>Explore All</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path>
@@ -555,12 +560,12 @@
 
             <div class="controls-bar">
               <div class="filter-tabs" role="tablist" aria-label="Filter stories by category">
-                <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
-                <button class="filter-tab" data-filter="leadership" role="tab" aria-selected="false">Leadership</button>
-                <button class="filter-tab" data-filter="startups" role="tab" aria-selected="false">Startups</button>
+                <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (13)</button>
+                <button class="filter-tab" data-filter="aviation" role="tab" aria-selected="false">Aviation</button>
                 <button class="filter-tab" data-filter="tech" role="tab" aria-selected="false">Tech</button>
-                <button class="filter-tab" data-filter="economy" role="tab" aria-selected="false">Economy</button>
-                <button class="filter-tab" data-filter="enterprise" role="tab" aria-selected="false">Enterprise</button>
+                <button class="filter-tab" data-filter="billionaires" role="tab" aria-selected="false">Billionaires</button>
+                <button class="filter-tab" data-filter="business" role="tab" aria-selected="false">Business</button>
+                <button class="filter-tab" data-filter="entertainment" role="tab" aria-selected="false">Entertainment</button>
               </div>
 
               <select class="sort-select" aria-label="Sort stories">
@@ -571,177 +576,191 @@
           </div>
 
           <div class="stories-grid">
-            <!-- Story 1 -->
-            <article class="story-item" data-category="leadership">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+            <!-- 1 -->
+            <article class="story-item" data-category="aviation">
+              <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/collageBG-2026-12-423568fae55f3509ef7fba0abfc28cc8.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Leadership</span><span>&bull;</span><span>3d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Aviation</span><span>&bull;</span><span>3d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">How India's Tech Giants are Quietly Pivoting to Generative AI Sovereignty</a>
+                <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="story-title">SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority</a>
               </div>
             </article>
 
-            <!-- Story 2 -->
-            <article class="story-item" data-category="startups">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Startups</span><span>&bull;</span><span>3d ago</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-                </div>
-                <a href="#" class="story-title">The Clean Mobility Push: Can Indian Startups Catch Up to Global EV Giants?</a>
-              </div>
-            </article>
-
-            <!-- Story 3 -->
+            <!-- 2 -->
             <article class="story-item" data-category="tech">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+              <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
+              </a>
+              <div class="story-content">
+                <div class="meta-row">
+                  <div class="meta-left"><span class="meta-category">Column</span><span>&bull;</span><span>3d ago</span></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                </div>
+                <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="story-title">The allure of using AI chatbots to replace friend, philosopher, and guide</a>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="story-item" data-category="business">
+              <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
+              </a>
+              <div class="story-content">
+                <div class="meta-row">
+                  <div class="meta-left"><span class="meta-category">Thought Leadership</span><span>&bull;</span><span>4d ago</span></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                </div>
+                <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="story-title">Seven business trends for 2027</a>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="story-item" data-category="tech">
+              <a href="https://www.forbesindia.com/business/tech/taking-off-the-many-use-cases-of-drones-photogallery/3002065" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/CollageBG-2026-12-de6a65f6b0e65ca7d7704b15cbb5d0fd.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Tech</span><span>&bull;</span><span>4d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">Inside the $1.2B Turnaround: How India's Oldest Fintech Reclaimed Growth</a>
+                <a href="https://www.forbesindia.com/business/tech/taking-off-the-many-use-cases-of-drones-photogallery/3002065" class="story-title">Taking off: The many use cases of drones</a>
               </div>
             </article>
 
-            <!-- Story 4 -->
-            <article class="story-item" data-category="economy">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+            <!-- 5 -->
+            <article class="story-item" data-category="business">
+              <a href="https://www.forbesindia.com/business/markets/sebi-widens-markets-access-overhauls-sme-ipo-rules-fpi-norms-article/3001948" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/20261127T094145Z947131504RC29WOA97TQURTRMADP3APLAPOLLOTUBESTATASTEELSEBI-1BG-2026-12-707263e9a5f3dd3f78c4a95ca714d58c.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Economy</span><span>&bull;</span><span>4d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Markets</span><span>&bull;</span><span>4d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">Why Traditional Retail is Winning Back India's Middle-Class Consumer</a>
+                <a href="https://www.forbesindia.com/business/markets/sebi-widens-markets-access-overhauls-sme-ipo-rules-fpi-norms-article/3001948" class="story-title">Sebi widens markets access, overhauls SME IPO rules &amp; FPI norms</a>
               </div>
             </article>
 
-            <!-- Story 5 -->
-            <article class="story-item" data-category="enterprise">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+            <!-- 6 -->
+            <article class="story-item" data-category="entertainment">
+              <a href="https://www.forbesindia.com/life/entertainment/harry-potter-the-boy-who-lives-on-article/3002010" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/HARRYPOTTER1200X900-2026-12-918c44910d6c84ed381b622eebb15b8c.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Enterprise</span><span>&bull;</span><span>4d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Entertainment</span><span>&bull;</span><span>5d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">India's Infrastructure Boom: Navigating the Next Wave of Capital Expenditure</a>
+                <a href="https://www.forbesindia.com/life/entertainment/harry-potter-the-boy-who-lives-on-article/3002010" class="story-title">Harry Potter: The boy who lives on</a>
               </div>
             </article>
 
-            <!-- Story 6 -->
-            <article class="story-item" data-category="startups">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+            <!-- 7 -->
+            <article class="story-item" data-category="aviation">
+              <a href="https://www.forbesindia.com/business/aviation/this-week-in-aviation-spicejets-deepening-crisis-mumbai-airport-slot-dispute-photogallery/3001556" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/6-2026-12-b2a464a81804d96b88796d007ca3eb9c.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Startups</span><span>&bull;</span><span>5d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Aviation</span><span>&bull;</span><span>5d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">SaaS Founders Are Rethinking Pricing Models as AI Agents Take Over Support</a>
+                <a href="https://www.forbesindia.com/business/aviation/this-week-in-aviation-spicejets-deepening-crisis-mumbai-airport-slot-dispute-photogallery/3001556" class="story-title">This week in aviation: SpiceJet's deepening crisis, Mumbai airport slot dispute</a>
               </div>
             </article>
 
-            <!-- Story 7 -->
-            <article class="story-item" data-category="economy">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Economy</span><span>&bull;</span><span>5d ago</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-                </div>
-                <a href="#" class="story-title">What Bond Yields Are Signalling About India's Corporate Borrowing Costs in 2027</a>
-              </div>
-            </article>
-
-            <!-- Story 8 -->
-            <article class="story-item" data-category="leadership">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Leadership</span><span>&bull;</span><span>5d ago</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-                </div>
-                <a href="#" class="story-title">Why More Family Businesses Are Bringing in Independent CEOs Before Succession</a>
-              </div>
-            </article>
-
-            <!-- Story 9 -->
+            <!-- 8 -->
             <article class="story-item" data-category="tech">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+              <a href="https://www.forbesindia.com/business/tech/match-made-in-ai-agents-get-married-photogallery/3002033" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Collage-2026-12-e54c839964989b533aaa4837f396dd71.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
+              </a>
+              <div class="story-content">
+                <div class="meta-row">
+                  <div class="meta-left"><span class="meta-category">Tech</span><span>&bull;</span><span>5d ago</span></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                </div>
+                <a href="https://www.forbesindia.com/business/tech/match-made-in-ai-agents-get-married-photogallery/3002033" class="story-title">Match made in AI: Agents get married</a>
+              </div>
+            </article>
+
+            <!-- 9 -->
+            <article class="story-item" data-category="business">
+              <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/43-FA0826-2026-12-0bfc779f13b908e84b79e0cd1e7d0842.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
+              </a>
+              <div class="story-content">
+                <div class="meta-row">
+                  <div class="meta-left"><span class="meta-category">Cross Border</span><span>&bull;</span><span>6d ago</span></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                </div>
+                <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="story-title">High Stakes: From gaming sites to insurance</a>
+              </div>
+            </article>
+
+            <!-- 10 -->
+            <article class="story-item" data-category="entertainment">
+              <a href="https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
+              </a>
+              <div class="story-content">
+                <div class="meta-row">
+                  <div class="meta-left"><span class="meta-category">Business</span><span>&bull;</span><span>6d ago</span></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+                </div>
+                <a href="https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694" class="story-title">Everyone has a vice, there's no need to be a hypocrite about it: Varun Dhawan</a>
+              </div>
+            </article>
+
+            <!-- 11 -->
+            <article class="story-item" data-category="tech">
+              <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Tech</span><span>&bull;</span><span>6d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">Semiconductor Packaging: Inside India's Race to Build Resilient Supply Chains</a>
+                <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="story-title">Beyond the Meta outage: The cybersecurity risks businesses must watch</a>
               </div>
             </article>
 
-            <!-- Story 10 -->
-            <article class="story-item" data-category="enterprise">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+            <!-- 12 -->
+            <article class="story-item" data-category="billionaires">
+              <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/58-FA1026-1-2026-12-6f711653613e1164879b192c27f3ae3a.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Enterprise</span><span>&bull;</span><span>6d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Billionaires</span><span>&bull;</span><span>7d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">Commercial Real Estate Demand Shifts Toward Tier-2 GCC Hubs Across South India</a>
+                <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="story-title">How Varun Jaipuria is scaling Varun Beverages by entering new markets, segments</a>
               </div>
             </article>
 
-            <!-- Story 11 -->
-            <article class="story-item" data-category="startups">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
+            <!-- 13 -->
+            <article class="story-item" data-category="billionaires">
+              <a href="https://www.forbesindia.com/billionaires/indias-billionaire-economy-how-the-rich-list-has-been-quietly-rebuilt-article/3001685" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
                 <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Startups</span><span>&bull;</span><span>7d ago</span></div>
+                  <div class="meta-left"><span class="meta-category">Billionaires</span><span>&bull;</span><span>7d ago</span></div>
                   <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
-                <a href="#" class="story-title">Quick Commerce Goes Rural: The Unit Economics Behind Small-Town Expansion</a>
-              </div>
-            </article>
-
-            <!-- Story 12 -->
-            <article class="story-item" data-category="economy">
-              <a href="#" class="story-thumb">
-                <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=320&h=240&q=80" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Economy</span><span>&bull;</span><span>7d ago</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-                </div>
-                <a href="#" class="story-title">Exports Rebound in Specialty Chemicals as European Manufacturers Diversify</a>
+                <a href="https://www.forbesindia.com/billionaires/indias-billionaire-economy-how-the-rich-list-has-been-quietly-rebuilt-article/3001685" class="story-title">India's billionaire economy: How the Rich List has been quietly rebuilt</a>
               </div>
             </article>
           </div>
 
           <div class="cta-wrapper">
-            <a href="/archive/last-7-days/" class="cta-btn">
+            <a href="https://www.forbesindia.com/top-news" class="cta-btn">
               Explore All Stories from the Past Week &rarr;
             </a>
           </div>
