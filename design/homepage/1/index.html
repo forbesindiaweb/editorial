@@ -168,15 +168,6 @@
       margin-bottom: 18px;
     }
 
-    .lead-meta {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      font-family: var(--font-ui);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
     .sub-stories-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -240,16 +231,6 @@
       font-size: 11.5px;
       color: var(--text-muted);
       margin-bottom: 8px;
-    }
-
-    .sub-meta {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      font-family: var(--font-ui);
-      font-size: 11.5px;
-      color: var(--text-muted);
     }
 
     /* ── 1. Popular Categories Strip ── */
@@ -571,34 +552,6 @@
       color: var(--accent-red);
     }
 
-    .bookmark-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 2px;
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .bookmark-btn:hover {
-      color: var(--accent-red);
-    }
-
-    .bookmark-btn svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-    }
-
-    .bookmark-btn.saved svg {
-      fill: var(--accent-red);
-      stroke: var(--accent-red);
-    }
-
     /* Footer CTA */
     .cta-wrapper {
       display: flex;
@@ -632,8 +585,6 @@
     /* ── RHS Sidebar (300px) ── */
     .rhs-sidebar {
       width: 300px;
-      position: sticky;
-      top: 20px;
     }
 
     .top-stories-rhs {
@@ -827,9 +778,6 @@
         font-size: 11px;
         margin-bottom: 0;
       }
-      .sub-meta {
-        display: none;
-      }
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
@@ -885,9 +833,6 @@
               <p class="lead-deck">
                 Addressing operational disruptions, lessor disputes, and pending dues, Ajay Singh outlines near-term restructuring steps and fleet plans to keep the carrier flying.
               </p>
-              <div class="lead-meta">
-                <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-              </div>
             </div>
           </article>
 
@@ -899,9 +844,6 @@
               <div class="sub-kicker">Thought Leadership</div>
               <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="sub-title">Seven business trends for 2027</a>
               <div class="sub-byline">By IESE Business School</div>
-              <div class="sub-meta">
-                <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-              </div>
             </article>
 
             <article class="sub-card">
@@ -911,9 +853,6 @@
               <div class="sub-kicker">Tech &amp; Innovation</div>
               <a href="https://www.forbesindia.com/business/tech/taking-off-the-many-use-cases-of-drones-photogallery/3002065" class="sub-title">Taking off: The many use cases of drones</a>
               <div class="sub-byline">By Forbes India</div>
-              <div class="sub-meta">
-                <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-              </div>
             </article>
 
             <article class="sub-card">
@@ -923,9 +862,6 @@
               <div class="sub-kicker">Column</div>
               <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="sub-title">The allure of using AI chatbots to replace friend, philosopher, and guide</a>
               <div class="sub-byline">By Suveen Sinha</div>
-              <div class="sub-meta">
-                <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-              </div>
             </article>
           </div>
         </section>
@@ -1054,7 +990,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Aviation</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="story-title">SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority</a>
               </div>
@@ -1068,7 +1003,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Column</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="story-title">The allure of using AI chatbots to replace friend, philosopher, and guide</a>
               </div>
@@ -1082,7 +1016,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Thought Leadership</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="story-title">Seven business trends for 2027</a>
               </div>
@@ -1096,7 +1029,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Tech</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/business/tech/taking-off-the-many-use-cases-of-drones-photogallery/3002065" class="story-title">Taking off: The many use cases of drones</a>
               </div>
@@ -1110,7 +1042,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Markets</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/business/markets/sebi-widens-markets-access-overhauls-sme-ipo-rules-fpi-norms-article/3001948" class="story-title">Sebi widens markets access, overhauls SME IPO rules &amp; FPI norms</a>
               </div>
@@ -1124,7 +1055,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Entertainment</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/life/entertainment/harry-potter-the-boy-who-lives-on-article/3002010" class="story-title">Harry Potter: The boy who lives on</a>
               </div>
@@ -1138,7 +1068,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Aviation</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/business/aviation/this-week-in-aviation-spicejets-deepening-crisis-mumbai-airport-slot-dispute-photogallery/3001556" class="story-title">This week in aviation: SpiceJet's deepening crisis, Mumbai airport slot dispute</a>
               </div>
@@ -1152,7 +1081,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Tech</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/business/tech/match-made-in-ai-agents-get-married-photogallery/3002033" class="story-title">Match made in AI: Agents get married</a>
               </div>
@@ -1166,7 +1094,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Cross Border</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="story-title">High Stakes: From gaming sites to insurance</a>
               </div>
@@ -1180,7 +1107,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Business</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694" class="story-title">Everyone has a vice, there's no need to be a hypocrite about it: Varun Dhawan</a>
               </div>
@@ -1194,7 +1120,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Tech</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="story-title">Beyond the Meta outage: The cybersecurity risks businesses must watch</a>
               </div>
@@ -1208,7 +1133,6 @@
               <div class="story-content">
                 <div class="meta-row">
                   <div class="meta-left"><span class="meta-category">Billionaires</span></div>
-                  <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
                 </div>
                 <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="story-title">How Varun Jaipuria is scaling Varun Beverages by entering new markets, segments</a>
               </div>
@@ -1376,14 +1300,11 @@
         <div class="story-content">
           <div class="meta-row">
             <div class="meta-left"><span class="meta-category">${story.categoryLabel}</span></div>
-            <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
           </div>
           <a href="${story.url}" class="story-title">${story.title}</a>
         </div>
       `;
 
-      const btn = article.querySelector(".bookmark-btn");
-      btn.addEventListener("click", () => btn.classList.toggle("saved"));
       return article;
     }
 
@@ -1412,10 +1333,6 @@
         // Smoothly bring the selected tab into view inside the rail
         tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       });
-    });
-
-    document.querySelectorAll(".bookmark-btn").forEach((btn) => {
-      btn.addEventListener("click", () => btn.classList.toggle("saved"));
     });
 
     loadMoreBtn.addEventListener("click", () => {
