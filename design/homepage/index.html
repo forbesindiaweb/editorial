@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Forbes India – Compact 12-Story Weekly Feed</title>
+  <title>Forbes India – Compact Weekly Feed</title>
   <style>
     /* Exact @font-face declarations from Forbes India source */
     @font-face {
@@ -386,7 +386,8 @@
       padding: 10px 22px;
       background-color: var(--text-primary);
       color: #ffffff;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
       font-family: var(--font-editorial);
       font-size: 15px;
       font-weight: 700;
@@ -395,6 +396,10 @@
 
     .cta-btn:hover {
       background-color: var(--accent-red);
+    }
+
+    .cta-btn[hidden] {
+      display: none;
     }
 
     /* ── RHS Sidebar (300px) ── */
@@ -545,7 +550,7 @@
           </nav>
         </section>
 
-        <!-- In Case You Missed It (12 Stories) -->
+        <!-- In Case You Missed It -->
         <section aria-label="In Case You Missed It">
           <div class="weekly-header">
             <header class="category-header">
@@ -575,7 +580,7 @@
             </div>
           </div>
 
-          <div class="stories-grid">
+          <div class="stories-grid" id="storiesGrid">
             <!-- 1 -->
             <article class="story-item" data-category="aviation">
               <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="story-thumb">
@@ -746,9 +751,9 @@
           </div>
 
           <div class="cta-wrapper">
-            <a href="https://www.forbesindia.com/top-news" class="cta-btn">
-              Load More Stories → &rarr;
-            </a>
+            <button type="button" class="cta-btn" id="loadMoreBtn">
+              Load More Stories &rarr;
+            </button>
           </div>
         </section>
       </main>
@@ -765,33 +770,126 @@
   </div>
 
   <script>
-    const filterTabs = document.querySelectorAll('.filter-tab');
-    const storyItems = document.querySelectorAll('.story-item');
+    // Extra stories for inline expansion (replace with API/BFF response in production)
+    const extraStories = [
+      {
+        category: "billionaires",
+        categoryLabel: "Billionaires",
+        time: "7d ago",
+        title: "India's billionaire economy: How the Rich List has been quietly rebuilt",
+        url: "https://www.forbesindia.com/billionaires/indias-billionaire-economy-how-the-rich-list-has-been-quietly-rebuilt-article/3001685",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "business",
+        categoryLabel: "Leadership",
+        time: "7d ago",
+        title: "AM Naik: A lifetime of building L&T, an institution that stands tall",
+        url: "https://www.forbesindia.com/leadership/am-naik-a-lifetime-of-building-lt-an-institution-that-stands-tall-article/3001728",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/A-M-NaikMXbg-2026-12-60e5690326f9b0de8381bba86246ed01.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "business",
+        categoryLabel: "Leadership",
+        time: "8d ago",
+        title: "Asia’s Power Businesswomen: 20 Hard-charging achievers",
+        url: "https://www.forbesindia.com/leadership/asias-power-businesswomen-20-hard-charging-achievers-article/3001459",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "billionaires",
+        categoryLabel: "Billionaires",
+        time: "8d ago",
+        title: "The great wealth drift: How wealthy families are reinventing their businesses",
+        url: "https://www.forbesindia.com/billionaires/the-great-wealth-drift-how-wealthy-families-are-reinventing-their-businesses-article/3001668",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/The-great-wealth-drift-Cover-of-the-day-1200X900-2026-12-88aad1ab419f97d262d348e90e8dfb53.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "entertainment",
+        categoryLabel: "Entertainment",
+        time: "9d ago",
+        title: "From Harry Potter to Pride and Prejudice: Books adapted into films and series",
+        url: "https://www.forbesindia.com/life/entertainment/from-harry-potter-to-pride-and-prejudice-books-adapted-into-films-and-series-article/3001990",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "tech",
+        categoryLabel: "Tech",
+        time: "9d ago",
+        title: "AI now smarter than humans in some ways, says Sam Altman. Should it be capped?",
+        url: "https://www.forbesindia.com/business/tech/ai-now-smarter-than-humans-in-some-ways-says-sam-altman-should-it-be-capped-article/3002009",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      }
+    ];
+
+    const storiesGrid = document.getElementById("storiesGrid");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    const allTab = document.querySelector('.filter-tab[data-filter="all"]');
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const BATCH_SIZE = 6;
+    let extraIndex = 0;
+    let activeFilter = "all";
+
+    function createStoryElement(story) {
+      const article = document.createElement("article");
+      article.className = "story-item";
+      article.dataset.category = story.category;
+
+      article.innerHTML = `
+        <a href="${story.url}" class="story-thumb">
+          <img src="${story.img}" alt="" />
+        </a>
+        <div class="story-content">
+          <div class="meta-row">
+            <div class="meta-left"><span class="meta-category">${story.categoryLabel}</span><span>&bull;</span><span>${story.time}</span></div>
+            <button class="bookmark-btn" aria-label="Bookmark story"><svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+          </div>
+          <a href="${story.url}" class="story-title">${story.title}</a>
+        </div>
+      `;
+
+      const btn = article.querySelector(".bookmark-btn");
+      btn.addEventListener("click", () => btn.classList.toggle("saved"));
+      return article;
+    }
+
+    function applyFilter() {
+      const items = storiesGrid.querySelectorAll(".story-item");
+      items.forEach((item) => {
+        item.style.display =
+          activeFilter === "all" || item.dataset.category === activeFilter
+            ? "flex"
+            : "none";
+      });
+      allTab.textContent = `All (${items.length})`;
+    }
 
     filterTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
+      tab.addEventListener("click", () => {
         filterTabs.forEach((t) => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
         });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-
-        const selected = tab.dataset.filter;
-        storyItems.forEach((item) => {
-          if (selected === 'all' || item.dataset.category === selected) {
-            item.style.display = 'flex';
-          } else {
-            item.style.display = 'none';
-          }
-        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        activeFilter = tab.dataset.filter;
+        applyFilter();
       });
     });
 
-    document.querySelectorAll('.bookmark-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.classList.toggle('saved');
-      });
+    document.querySelectorAll(".bookmark-btn").forEach((btn) => {
+      btn.addEventListener("click", () => btn.classList.toggle("saved"));
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      const slice = extraStories.slice(extraIndex, extraIndex + BATCH_SIZE);
+      slice.forEach((story) => storiesGrid.appendChild(createStoryElement(story)));
+      extraIndex += slice.length;
+      applyFilter();
+
+      if (extraIndex >= extraStories.length) {
+        loadMoreBtn.hidden = true;
+      }
     });
   </script>
 </body>
