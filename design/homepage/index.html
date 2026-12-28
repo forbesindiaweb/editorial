@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forbes India – Aligned Main Column &amp; RHS Layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-outer: #f5f5f5;
+      --bg-page: #ffffff;
+      --bg-subtle: #faf9f7;
+      --border-light: #e5e3de;
+      --border-hover: #c9c5bc;
+      --text-primary: #111111;
+      --text-secondary: #555555;
+      --text-muted: #767676;
+      --accent-red: #b91c1c;
+      --accent-red-light: #fef2f2;
+      --badge-bg: #f3f2ef;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Centered shell leaving space for left/right site skin margins */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+      padding: 24px 20px 48px;
+      min-height: 100vh;
+    }
+
+    /* 2-Column Homepage Grid: Main Column + 300px RHS Widget */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ── Main Column ── */
+    .main-column {
+      min-width: 0; /* Prevents flex/grid overflow on horizontal scroll strip */
+    }
+
+    /* 1. Popular Categories Strip */
+    .categories-section {
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .categories-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #d6d3cc transparent;
+    }
+
+    .categories-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .categories-scroll::-webkit-scrollbar-thumb {
+      background-color: #d6d3cc;
+      border-radius: 999px;
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .category-pill:hover {
+      border-color: var(--accent-red);
+      background-color: #fff;
+    }
+
+    .category-pill svg.cat-icon {
+      width: 15px;
+      height: 15px;
+      stroke: var(--accent-red);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .category-pill svg.chevron {
+      width: 12px;
+      height: 12px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* 2. Weekly Section Header & Controls */
+    .weekly-header {
+      margin-bottom: 20px;
+    }
+
+    .weekly-title-group .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+    }
+
+    .weekly-title-group h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .weekly-title-group .subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .filter-tab {
+      background: transparent;
+      border: none;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background-color: var(--text-primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sort-select {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* 3. Story Cards Grid (Fitted for ~780px Main Column) */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .story-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .story-card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      border-color: var(--border-hover);
+    }
+
+    /* Featured Lead Story spans both columns as a horizontal card */
+    .story-card.featured {
+      grid-column: span 2;
+      flex-direction: row;
+    }
+
+    .card-media {
+      display: block;
+      overflow: hidden;
+      background-color: #eceae4;
+      flex-shrink: 0;
+    }
+
+    .story-card.featured .card-media {
+      width: 48%;
+      min-height: 220px;
+    }
+
+    .story-card:not(.featured) .card-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .story-card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .card-body {
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .story-card.featured .card-body {
+      padding: 18px 20px 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .meta-category {
+      color: var(--accent-red);
+    }
+
+    .meta-dot,
+    .meta-time {
+      color: var(--text-muted);
+    }
+
+    .meta-time {
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card-title:hover {
+      color: var(--accent-red);
+    }
+
+    .story-card.featured .card-title {
+      font-size: 21px;
+    }
+
+    .story-card:not(.featured) .card-title {
+      font-size: 16px;
+    }
+
+    .card-excerpt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid #f0eee9;
+    }
+
+    .card-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .origin-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--badge-bg);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+
+    .bookmark-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .bookmark-btn:hover {
+      color: var(--accent-red);
+      background-color: var(--accent-red-light);
+    }
+
+    .bookmark-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .bookmark-btn.saved svg {
+      fill: var(--accent-red);
+      stroke: var(--accent-red);
+    }
+
+    /* Footer CTA */
+    .cta-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    /* ── RHS Sidebar (300px) ── */
+    .rhs-sidebar {
+      width: 300px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .ad-label {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .ad-slot {
+      width: 300px;
+      height: 250px;
+      background-color: #16100a;
+      border: 1px solid #2b2117;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #d6b884;
+      text-align: center;
+      padding: 20px;
+      border-radius: 4px;
+    }
+
+    .ad-slot strong {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .ad-slot span {
+      font-size: 11px;
+      color: #bfa273;
+    }
+
+    /* ── Responsive Breakpoints ── */
+    @media (max-width: 960px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+      .rhs-sidebar {
+        width: 100%;
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 16px 14px 36px;
+      }
+      .stories-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-card.featured {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+      .story-card.featured .card-media {
+        width: 100%;
+        min-height: auto;
+        aspect-ratio: 16 / 9;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="layout-grid">
+      <!-- LEFT / MAIN COLUMN -->
+      <main class="main-column">
+        <!-- Popular Categories Strip -->
+        <section class="categories-section" aria-label="Popular Categories">
+          <div class="section-eyebrow">Popular Categories</div>
+          <nav class="categories-scroll">
+            <a href="/leadership/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              Leadership
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/startups/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              Startups &amp; VC
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/technology/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              Tech &amp; AI
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/economy/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              Markets &amp; Economy
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/billionaires/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Billionaires
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/innovation/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+              Innovation
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/lists/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              Forbes India Lists
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/enterprise/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01"/></svg>
+              Enterprise
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="/life/" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/></svg>
+              Life &amp; Style
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </nav>
+        </section>
+
+        <!-- In Case You Missed It (Last 7 Days) -->
+        <section aria-label="In Case You Missed It">
+          <div class="weekly-header">
+            <div class="weekly-title-group">
+              <div class="kicker">This Week on Forbes India</div>
+              <h2>IN CASE YOU MISSED IT</h2>
+              <p class="subtitle">Stories from the last 7 days, transitioning here from the top carousel</p>
+            </div>
+
+            <div class="controls-bar">
+              <div class="filter-tabs" role="tablist" aria-label="Filter stories by category">
+                <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Stories</button>
+                <button class="filter-tab" data-filter="leadership" role="tab" aria-selected="false">Leadership</button>
+                <button class="filter-tab" data-filter="startups" role="tab" aria-selected="false">Startups</button>
+                <button class="filter-tab" data-filter="tech" role="tab" aria-selected="false">Tech</button>
+                <button class="filter-tab" data-filter="economy" role="tab" aria-selected="false">Economy</button>
+                <button class="filter-tab" data-filter="enterprise" role="tab" aria-selected="false">Enterprise</button>
+              </div>
+
+              <select class="sort-select" aria-label="Sort stories">
+                <option value="recent">Sort: Most Recent</option>
+                <option value="read">Sort: Most Read</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stories-grid">
+            <!-- Featured Lead Card (Horizontal across 2 columns) -->
+            <article class="story-card featured" data-category="leadership">
+              <a href="#" class="card-media">
+                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="Business leaders discussing strategy in a modern boardroom" />
+              </a>
+              <div class="card-body">
+                <div class="meta-row">
+                  <span class="meta-category">Leadership</span>
+                  <span class="meta-dot">&bull;</span>
+                  <span class="meta-time">3 days ago</span>
+                </div>
+                <a href="#" class="card-title">
+                  How India's Tech Giants are Quietly Pivoting to Generative AI Sovereignty
+                </a>
+                <p class="card-excerpt">
+                  Across Bengaluru and Hyderabad, enterprise leaders are redirecting R&amp;D budgets toward domestic foundation models and sovereign cloud infrastructure.
+                </p>
+                <div class="card-footer">
+                  <div class="card-footer-left">
+                    <span>By Harichandan A.</span>
+                    <span class="origin-badge">From the Carousel</span>
+                  </div>
+                  <button class="bookmark-btn" aria-label="Bookmark story">
+                    <svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="story-card" data-category="startups">
+              <a href="#" class="card-media">
+                <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=700&q=80" alt="Electric vehicle manufacturing assembly line" />
+              </a>
+              <div class="card-body">
+                <div class="meta-row">
+                  <span class="meta-category">Startups</span>
+                  <span class="meta-dot">&bull;</span>
+                  <span class="meta-time">4 days ago</span>
+                </div>
+                <a href="#" class="card-title">
+                  The Clean Mobility Push: Can Indian Startups Catch Up to Global EV Giants?
+                </a>
+                <div class="card-footer">
+                  <div class="card-footer-left"></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story">
+                    <svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="story-card" data-category="tech">
+              <a href="#" class="card-media">
+                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=700&q=80" alt="Fintech founder smiling inside a bright office" />
+              </a>
+              <div class="card-body">
+                <div class="meta-row">
+                  <span class="meta-category">Fintech</span>
+                  <span class="meta-dot">&bull;</span>
+                  <span class="meta-time">6 days ago</span>
+                </div>
+                <a href="#" class="card-title">
+                  Inside the $1.2B Turnaround: How India's Oldest Fintech Reclaimed Growth
+                </a>
+                <div class="card-footer">
+                  <div class="card-footer-left"></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story">
+                    <svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="story-card" data-category="economy">
+              <a href="#" class="card-media">
+                <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=700&q=80" alt="Busy traditional Indian retail market street" />
+              </a>
+              <div class="card-body">
+                <div class="meta-row">
+                  <span class="meta-category">Economy</span>
+                  <span class="meta-dot">&bull;</span>
+                  <span class="meta-time">5 days ago</span>
+                </div>
+                <a href="#" class="card-title">
+                  Why Traditional Retail is Winning Back India's Middle-Class Consumer
+                </a>
+                <div class="card-footer">
+                  <div class="card-footer-left"></div>
+                  <button class="bookmark-btn" aria-label="Bookmark story">
+                    <svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="story-card" data-category="enterprise">
+              <a href="#" class="card-media">
+                <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?auto=format&fit=crop&w=700&q=80" alt="Mumbai skyline with modern infrastructure" />
+              </a>
+              <div class="card-body">
+                <div class="meta-row">
+                  <span class="meta-category">Enterprise</span>
+                  <span class="meta-dot">&bull;</span>
+                  <span class="meta-time">7 days ago</span>
+                </div>
+                <a href="#" class="card-title">
+                  India's Infrastructure Boom: Navigating the Next Wave of Capital Expenditure
+                </a>
+                <div class="card-footer">
+                  <div class="card-footer-left">
+                    <span class="origin-badge">Carousel Highlight</span>
+                  </div>
+                  <button class="bookmark-btn" aria-label="Bookmark story">
+                    <svg viewBox="0 0 24 24"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="cta-wrapper">
+            <a href="/archive/last-7-days/" class="cta-btn">
+              Explore All 42 Stories from the Past Week
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT-HAND SIDEBAR (300px) -->
+      <aside class="rhs-sidebar" aria-label="Right hand sidebar">
+        <div class="ad-label">Advertisement</div>
+        <div class="ad-slot">
+          <strong>300 &times; 250 RHS Ad Unit</strong>
+          <span>Aligned alongside the main column</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const storyCards = document.querySelectorAll('.story-card');
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        const selected = tab.dataset.filter;
+        storyCards.forEach((card) => {
+          if (selected === 'all' || card.dataset.category === selected) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.bookmark-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('saved');
+      });
+    });
+  </script>
+</body>
+</html>
