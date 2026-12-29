@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forbes India – Redesigned Compact Related Stories Rail</title>
+  <!-- Load Google Fonts matching Forbes India's typography (Work Sans & serif fallback for Charter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS (Aligned with Forbes India's Editorial Palette)
+       ========================================================================== */
+    :root {
+      --fi-black: #000000;
+      --fi-white: #ffffff;
+      --fi-red: #dc0000;
+      --fi-gray-100: #f6f6f6;
+      --fi-gray-200: #e5e5e5;
+      --fi-gray-300: #ccc;
+      --fi-gray-600: #757575;
+      --fi-gray-900: #141414;
+      --fi-font-serif: "Charter", "Merriweather", Georgia, "Times New Roman", serif;
+      --fi-font-sans: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Rail Dimensions */
+      --rail-bar-height: 44px;
+      --rail-bg: rgba(255, 255, 255, 0.96);
+      --rail-border: #d9d9d9;
+      --rail-text: #111111;
+      --rail-muted: #666666;
+      --rail-surface: #f6f6f6;
+      --rail-hover: #efefef;
+    }
+
+    /* Dark Reading Mode support matching Forbes India's body.forbes-article-dark-mode */
+    body.forbes-article-dark-mode {
+      background: #000000;
+      color: #f8fafc;
+      --rail-bg: rgba(14, 14, 14, 0.96);
+      --rail-border: #2a2a2a;
+      --rail-text: #f8fafc;
+      --rail-muted: #a3a3a3;
+      --rail-surface: #1a1a1a;
+      --rail-hover: #242424;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--fi-font-serif);
+      background: #ffffff;
+      color: #191919;
+      line-height: 1.7;
+      transition: background 0.3s ease, color 0.3s ease;
+      padding-bottom: 100px; /* Space so end of article is never covered */
+    }
+
+    /* ==========================================================================
+       DEMO ARTICLE LAYOUT (Mimics Forbes India Article Page)
+       ========================================================================== */
+    .demo-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #f6f6f6;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--fi-font-sans);
+    }
+
+    body.forbes-article-dark-mode .demo-header {
+      background: #0a0a0a;
+      border-color: #262626;
+    }
+
+    .demo-logo {
+      font-family: var(--fi-font-serif);
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: -0.5px;
+      color: var(--fi-black);
+    }
+
+    body.forbes-article-dark-mode .demo-logo {
+      color: var(--fi-white);
+    }
+
+    .demo-logo span {
+      font-family: var(--fi-font-sans);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      vertical-align: top;
+      margin-left: 2px;
+    }
+
+    .demo-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .demo-btn {
+      font-family: var(--fi-font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rail-border);
+      background: var(--fi-white);
+      color: var(--fi-black);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .demo-btn:hover {
+      background: var(--fi-black);
+      color: var(--fi-white);
+      border-color: var(--fi-black);
+    }
+
+    body.forbes-article-dark-mode .demo-btn {
+      background: #1a1a1a;
+      color: #fff;
+      border-color: #333;
+    }
+
+    .article-container {
+      max-width: 740px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .article-kicker {
+      font-family: var(--fi-font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--fi-red);
+      margin-bottom: 10px;
+    }
+
+    .article-title {
+      font-family: var(--fi-font-serif);
+      font-size: 36px;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .article-intro {
+      font-size: 20px;
+      line-height: 1.5;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    body.forbes-article-dark-mode .article-intro {
+      color: #cbd5e1;
+    }
+
+    .article-meta {
+      font-family: var(--fi-font-sans);
+      font-size: 13px;
+      color: var(--fi-gray-600);
+      border-top: 1px solid var(--rail-border);
+      border-bottom: 1px solid var(--rail-border);
+      padding: 12px 0;
+      margin-bottom: 28px;
+    }
+
+    .article-body p {
+      font-size: 19px;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .article-body h2 {
+      font-family: var(--fi-font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin: 32px 0 14px;
+    }
+
+    /* ==========================================================================
+       REDESIGNED FORBES INDIA COMPACT RELATED STORIES RAIL
+       ========================================================================== */
+    .fi-rail-root {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: var(--rail-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--rail-border);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+      transform: translateY(0);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .fi-rail-root.is-dismissed {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Ultra-thin Reading Progress Bar in Forbes India Red */
+    .fi-progress-track {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .fi-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--fi-red);
+      transition: width 0.1s linear;
+    }
+
+    /* Expandable Drawer (Hidden by default to save vertical reading space) */
+    .fi-rail-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      border-bottom: 0px solid var(--rail-border);
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .fi-rail-root.is-expanded .fi-rail-drawer {
+      max-height: 240px;
+      opacity: 1;
+      border-bottom: 1px solid var(--rail-border);
+    }
+
+    .fi-drawer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 24px 18px;
+    }
+
+    .fi-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .fi-drawer-label {
+      font-family: var(--fi-font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--rail-muted);
+    }
+
+    .fi-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .fi-story-card {
+      text-decoration: none;
+      color: var(--rail-text);
+      padding-right: 16px;
+      border-right: 1px solid var(--rail-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .fi-story-card:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .fi-story-card:hover .fi-card-title {
+      color: var(--fi-red);
+    }
+
+    .fi-card-category {
+      font-family: var(--fi-font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--fi-red);
+    }
+
+    .fi-card-title {
+      font-family: var(--fi-font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.15s ease;
+    }
+
+    /* Main Compact Persistent Bar (44px total height) */
+    .fi-rail-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: var(--rail-bar-height);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .fi-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fi-upnext-badge {
+      font-family: var(--fi-font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--fi-white);
+      background: var(--fi-red);
+      padding: 3px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fi-ticker-link {
+      font-family: var(--fi-font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--rail-text);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.15s ease;
+    }
+
+    .fi-ticker-link:hover {
+      color: var(--fi-red);
+    }
+
+    .fi-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .fi-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--rail-border);
+      background: transparent;
+      color: var(--rail-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fi-icon-btn:hover {
+      background: var(--rail-hover);
+      border-color: var(--rail-text);
+    }
+
+    .fi-expand-btn {
+      font-family: var(--fi-font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--rail-text);
+      background: var(--rail-surface);
+      border: 1px solid var(--rail-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .fi-expand-btn:hover {
+      background: var(--rail-hover);
+    }
+
+    .fi-expand-chevron {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .fi-rail-root.is-expanded .fi-expand-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .fi-rail-bar {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .fi-upnext-badge {
+        font-size: 9px;
+        padding: 2px 5px;
+      }
+
+      .fi-ticker-link {
+        font-size: 13px;
+      }
+
+      .fi-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .fi-story-card {
+        border-right: none;
+        border-bottom: 1px solid var(--rail-border);
+        padding-right: 0;
+        padding-bottom: 10px;
+      }
+
+      .fi-story-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .fi-expand-label {
+        display: none;
+      }
+
+      .fi-nav-arrows {
+        display: none;
+      }
+
+      .fi-rail-root.is-expanded .fi-rail-drawer {
+        max-height: 360px;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Header -->
+  <header class="demo-header">
+    <div class="demo-logo">Forbes<span>INDIA</span></div>
+    <div class="demo-controls">
+      <button class="demo-btn" id="themeToggleBtn">Toggle Dark Mode</button>
+      <button class="demo-btn" id="restoreRailBtn" style="display:none;">Show Bottom Rail</button>
+    </div>
+  </header>
+
+  <!-- Demo Article Body (For Scrolling & Reading Progress Testing) -->
+  <main class="article-container">
+    <div class="article-kicker">Thought Leadership</div>
+    <h1 class="article-title">Seven business trends for 2027</h1>
+    <p class="article-intro">
+      Amid heightened AI risks and tumultuous geopolitics, 2027 will challenge leaders to exercise good judgment, build trust with stakeholders and, above all, remember the humans.
+    </p>
+    <div class="article-meta">
+      By <strong>IESE Business School</strong> &bull; Last Updated: Dec 28, 2026, 14:21 IST &bull; 5 min read
+    </div>
+
+    <div class="article-body">
+      <p>
+        2027 is likely to be a year of extremes. As AI becomes ever more capable and autonomous, it is also sparking growing backlash and raising fears of cybersecurity threats. With the public debt burden bigger than ever, and a fragmented geopolitical map, expect new alliances and trade partners to keep the global economy growing.
+      </p>
+      <h2>1. AI skills, both technical and human, in greater demand</h2>
+      <p>
+        Although AI has not led to massive layoffs, as feared, its effect on the labor market will become more evident. In highly exposed professions, like computer programmers, employees are more likely to stay put, changing jobs less frequently. Salaries, especially for those in junior roles, will stagnate or decline.
+      </p>
+      <p>
+        Jobs will require more AI fluency, beyond the basics of choosing the right tool, formulating good prompts and sense-checking the results. Increasingly, it will be about identifying use cases and redesigning workflows and operational processes using AI.
+      </p>
+      <h2>2. The business case for climate action will grow</h2>
+      <p>
+        Even if there is less talk of ESG, many companies remain committed to reducing their environmental impact. The challenge will be translating that commitment into reliable financial information reported on the balance sheet, because that is what investors are looking for.
+      </p>
+      <p>
+        One area where sustainability has become highly visible — and emotive — is data centers. The AI revolution needs them, yet local communities are against them. Investing in natural capital like tree-planting could help counteract these heat islands.
+      </p>
+      <h2>3. New trade partners, requiring agile responses</h2>
+      <p>
+        Despite geopolitical tensions, 72% of global merchandise trade still takes place under the WTO’s most-favored-nation terms, though the partners have shifted toward Africa, Asia, Mercosur and Canada, which is deepening its ties with Europe.
+      </p>
+      <h2>4. More debt demands more productivity</h2>
+      <p>
+        Public debt represents around 94% of global GDP, edging toward 100% by 2029, according to the IMF. Public and private debt markets are likely to be turbulent in 2027. What’s urgently needed are major productivity gains to sustain public welfare spending.
+      </p>
+      <h2>5. Prepare for AI-assisted cyberattacks</h2>
+      <p>
+        With AI going rogue, cyberattacks can cause worse damage, potentially collapsing the entire internet. Executives will have to review all the software they depend on, especially legacy systems, and identify their vulnerabilities.
+      </p>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       NEW COMPACT RELATED STORIES RAIL COMPONENT
+       Drop-in replacement for the existing `.rail` / `.bottom-rail-desktop`
+       ======================================================================== -->
+  <aside class="fi-rail-root" id="fiCompactRail" aria-label="Related Stories">
+    <!-- Reading Progress Line -->
+    <div class="fi-progress-track">
+      <div class="fi-progress-fill" id="fiProgressFill"></div>
+    </div>
+
+    <!-- Expandable Drawer (Shows all 3 stories only on demand) -->
+    <div class="fi-rail-drawer" id="fiRailDrawer">
+      <div class="fi-drawer-inner">
+        <div class="fi-drawer-header">
+          <span class="fi-drawer-label">Recommended Reading</span>
+        </div>
+        <div class="fi-cards-grid" id="fiCardsGrid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Persistent Slim Bar (44px height) -->
+    <div class="fi-rail-bar">
+      <div class="fi-bar-left">
+        <span class="fi-upnext-badge" id="fiActiveCategory">Economy</span>
+        <a href="#" class="fi-ticker-link" id="fiActiveTitle">
+          India's industrial output hits a series high of 13.2 percent in October
+        </a>
+      </div>
+
+      <div class="fi-bar-right">
+        <div class="fi-nav-arrows" style="display:flex; gap:6px;">
+          <button class="fi-icon-btn" id="fiPrevBtn" aria-label="Previous story" title="Previous story">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button class="fi-icon-btn" id="fiNextBtn" aria-label="Next story" title="Next story">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <button class="fi-expand-btn" id="fiExpandBtn" aria-expanded="false" aria-controls="fiRailDrawer">
+          <span class="fi-expand-label">More</span>
+          <svg class="fi-expand-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+
+        <button class="fi-icon-btn" id="fiCloseBtn" aria-label="Dismiss related stories" title="Dismiss">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Sample stories matching Forbes India's screenshot & article feed
+    const relatedStories = [
+      {
+        category: "Economy",
+        title: "India's industrial output hits a series high of 13.2 percent in October",
+        url: "#story-1"
+      },
+      {
+        category: "Economy",
+        title: "RBI likely to hike rates, growth set to moderate in second half",
+        url: "#story-2"
+      },
+      {
+        category: "Economy",
+        title: "RBI MPC: 25 or 50 bps? Inflation puts rate decision in focus",
+        url: "#story-3"
+      }
+    ];
+
+    const railRoot = document.getElementById("fiCompactRail");
+    const cardsGrid = document.getElementById("fiCardsGrid");
+    const activeCategoryEl = document.getElementById("fiActiveCategory");
+    const activeTitleEl = document.getElementById("fiActiveTitle");
+    const prevBtn = document.getElementById("fiPrevBtn");
+    const nextBtn = document.getElementById("fiNextBtn");
+    const expandBtn = document.getElementById("fiExpandBtn");
+    const closeBtn = document.getElementById("fiCloseBtn");
+    const progressFill = document.getElementById("fiProgressFill");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const restoreRailBtn = document.getElementById("restoreRailBtn");
+
+    let currentIndex = 0;
+
+    // Render Drawer Cards
+    function renderCards() {
+      cardsGrid.innerHTML = relatedStories
+        .map(
+          (story) => `
+          <a class="fi-story-card" href="${story.url}">
+            <span class="fi-card-category">${story.category}</span>
+            <span class="fi-card-title">${story.title}</span>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    // Update Slim Ticker Content
+    function updateTicker(index) {
+      const story = relatedStories[index];
+      activeCategoryEl.textContent = story.category;
+      activeTitleEl.textContent = story.title;
+      activeTitleEl.href = story.url;
+    }
+
+    // Navigation Handlers
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + relatedStories.length) % relatedStories.length;
+      updateTicker(currentIndex);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % relatedStories.length;
+      updateTicker(currentIndex);
+    });
+
+    // Expand / Collapse Drawer
+    expandBtn.addEventListener("click", () => {
+      const isExpanded = railRoot.classList.toggle("is-expanded");
+      expandBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+    });
+
+    // Dismiss Rail
+    closeBtn.addEventListener("click", () => {
+      railRoot.classList.add("is-dismissed");
+      railRoot.classList.remove("is-expanded");
+      restoreRailBtn.style.display = "inline-block";
+    });
+
+    // Restore Rail (Demo convenience)
+    restoreRailBtn.addEventListener("click", () => {
+      railRoot.classList.remove("is-dismissed");
+      restoreRailBtn.style.display = "none";
+    });
+
+    // Demo Dark Mode Toggle
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("forbes-article-dark-mode");
+    });
+
+    // Live Reading Progress Indicator
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressFill.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    });
+
+    // Initialize
+    renderCards();
+    updateTicker(currentIndex);
+  </script>
+</body>
+</html>
