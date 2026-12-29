@@ -422,6 +422,11 @@
       transition: transform 0.25s ease;
     }
 
+    .fi-nav-arrows {
+      display: flex;
+      gap: 6px;
+    }
+
     .fi-rail-root.is-expanded .fi-expand-chevron {
       transform: rotate(180deg);
     }
@@ -429,8 +434,31 @@
     /* Mobile Adjustments */
     @media (max-width: 768px) {
       .fi-rail-bar {
-        padding: 0 12px;
-        gap: 8px;
+        height: auto;
+        min-height: var(--rail-bar-height);
+        padding: 8px 12px;
+        gap: 10px;
+      }
+
+      .fi-bar-left {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .fi-upnext-badge {
+        font-size: 8px;
+        padding: 2px 5px;
+      }
+
+      .fi-ticker-link {
+        font-size: 13px;
+        line-height: 1.3;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
 
       .fi-upnext-badge {
@@ -561,7 +589,7 @@
       </div>
 
       <div class="fi-bar-right">
-        <div class="fi-nav-arrows" style="display:flex; gap:6px;">
+        <div class="fi-nav-arrows">
           <button class="fi-icon-btn" id="fiPrevBtn" aria-label="Previous story" title="Previous story">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
