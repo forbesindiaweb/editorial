@@ -81,12 +81,9 @@
 
     /* ── Site Header & Main Navigation Menu ── */
     .site-header {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 100;
       background-color: #ffffff;
-      border-bottom: 1px solid #e5e5e5;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
     .header-top-wrap {
@@ -239,8 +236,13 @@
     }
 
     .main-nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       background-color: #f6f6f6;
       border-top: 1px solid #ececec;
+      border-bottom: 1px solid #e5e5e5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
 
     .main-nav-inner {
@@ -308,6 +310,12 @@
     }
 
     @media (max-width: 960px) {
+      .site-header {
+        position: sticky;
+        top: 0;
+        border-bottom: 1px solid #e5e5e5;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      }
       .header-top-ad,
       .signin-link,
       .main-nav-bar {
@@ -1393,7 +1401,7 @@
   </style>
 </head>
 <body>
-  <!-- SITE HEADER & MAIN MENU -->
+  <!-- SITE HEADER (Logo & Top Ad - scrolls away on desktop) -->
   <header class="site-header" aria-label="Forbes India Header">
     <div class="header-top-wrap">
       <a href="https://www.forbesindia.com/" class="header-logo" aria-label="Forbes India Home">
@@ -1424,10 +1432,12 @@
         </button>
       </div>
     </div>
+  </header>
 
-    <nav class="main-nav-bar" aria-label="Main Menu">
-      <div class="main-nav-inner">
-        <ul class="main-nav-list">
+  <!-- MAIN NAVIGATION MENU (Sticky on desktop) -->
+  <nav class="main-nav-bar" aria-label="Main Menu">
+    <div class="main-nav-inner">
+      <ul class="main-nav-list">
           <li class="active"><a href="https://www.forbesindia.com/">Home</a></li>
           <li><a href="https://www.forbesindia.com/leadership">Leadership</a></li>
           <li><a href="https://www.forbesindia.com/billionaires">Billionaires</a></li>
@@ -1479,7 +1489,6 @@
         </div>
       </div>
     </nav>
-  </header>
 
   <div class="page-shell">
     <!-- 0. COVER STORY OF THE DAY (Full width, spanning above Lead Story & Top Stories) -->
