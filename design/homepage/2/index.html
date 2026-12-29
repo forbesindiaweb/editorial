@@ -693,7 +693,7 @@
       color: #757575;
     }
 
-    /* ── Full-Width Immersive Stories Carousel (Inspired by Year-Ender 2026 Reference) ── */
+    /* ── Immersive Stories Carousel (Aligned to Main Column, stops at RHS margin) ── */
     .immersive-section {
       margin-top: 36px;
       padding: 20px 0 12px;
@@ -763,7 +763,7 @@
     }
 
     .immersive-card {
-      flex: 0 0 calc((100% - 72px) / 5);
+      flex: 0 0 calc((100% - 36px) / 3);
       min-width: 185px;
       scroll-snap-align: start;
       display: flex;
@@ -902,8 +902,12 @@
         order: 4;
         width: 100%;
       }
-      .ad-unit-box {
+      .immersive-section {
         order: 5;
+        width: 100%;
+      }
+      .ad-unit-box {
+        order: 6;
         width: 100%;
         margin-top: 32px;
         display: flex;
@@ -1328,6 +1332,88 @@
             </button>
           </div>
         </section>
+
+        <!-- 5. Immersive Stories Carousel (aligned within main column up to RHS margin) -->
+        <section class="immersive-section" aria-label="Immersive Stories">
+          <header class="immersive-header">
+            <h2 class="immersive-title">Immersive Stories</h2>
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-more-link">
+              <span>More Immersive Stories</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </header>
+
+          <div class="immersive-track" id="immersiveTrack">
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="Trapped: India's deadliest coal mine disasters" />
+              </div>
+              <h3 class="immersive-headline">Trapped: India's deadliest coal mine disasters</h3>
+            </a>
+
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="India-US trade deal: What does it mean for the economy?" />
+              </div>
+              <h3 class="immersive-headline">India-US trade deal: What does it mean for the economy?</h3>
+            </a>
+
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="India-Canada trade deal: A close look" />
+              </div>
+              <h3 class="immersive-headline">India-Canada trade deal: A close look</h3>
+            </a>
+
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="Is the internet's security running out of time? An immersive look" />
+              </div>
+              <h3 class="immersive-headline">Is the internet's security running out of time? An immersive look</h3>
+            </a>
+
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="What do America's tech outages mean for the world? An immersive look" />
+              </div>
+              <h3 class="immersive-headline">What do America's tech outages mean for the world? An immersive look</h3>
+            </a>
+
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="GTA VI: Inside the global frenzy" />
+              </div>
+              <h3 class="immersive-headline">GTA VI: Inside the global frenzy</h3>
+            </a>
+
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="Whistlepodu: An immersive look at MS Dhoni's storied IPL career" />
+              </div>
+              <h3 class="immersive-headline">Whistlepodu: An immersive look at MS Dhoni's storied IPL career</h3>
+            </a>
+
+            <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
+              <div class="immersive-thumb">
+                <img src="https://placehold.co/400x300/151515/ffffff?text=Immersive+Story" alt="What is COP and why global climate talks matter" />
+              </div>
+              <h3 class="immersive-headline">What is COP and why global climate talks matter</h3>
+            </a>
+          </div>
+
+          <div class="immersive-controls">
+            <button type="button" class="immersive-arrow-btn" id="immPrevBtn" aria-label="Previous immersive stories">
+              <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="immersive-dots" id="immDots">
+              <button type="button" class="immersive-dot active" data-page="0" aria-label="Go to slide 1"></button>
+              <button type="button" class="immersive-dot" data-page="1" aria-label="Go to slide 2"></button>
+            </div>
+            <button type="button" class="immersive-arrow-btn" id="immNextBtn" aria-label="Next immersive stories">
+              <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </section>
       </main>
 
       <!-- RIGHT-HAND SIDEBAR (300px) -->
@@ -1382,81 +1468,6 @@
         </div>
       </aside>
     </div>
-
-    <!-- 6. Full-Width Immersive Stories Carousel -->
-    <section class="immersive-section" aria-label="Immersive Stories">
-      <header class="immersive-header">
-        <h2 class="immersive-title">Immersive Stories</h2>
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-more-link">
-          <span>More Immersive Stories</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-        </a>
-      </header>
-
-      <div class="immersive-track" id="immersiveTrack">
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
-          <div class="immersive-thumb">
-            <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="India's billionaire economy" />
-          </div>
-          <h3 class="immersive-headline">India's Billionaire Economy: How The Rich List Has Been Quietly Rebuilt</h3>
-        </a>
-
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
-          <div class="immersive-thumb">
-            <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/The-great-wealth-drift-Cover-of-the-day-1200X900-2026-12-88aad1ab419f97d262d348e90e8dfb53.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="The great wealth drift" />
-          </div>
-          <h3 class="immersive-headline">The Great Wealth Drift: How Wealthy Families Are Reinventing Their Businesses</h3>
-        </a>
-
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
-          <div class="immersive-thumb">
-            <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/A-M-NaikMXbg-2026-12-60e5690326f9b0de8381bba86246ed01.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="AM Naik: A lifetime of building L&T" />
-          </div>
-          <h3 class="immersive-headline">AM Naik: A Lifetime Of Building L&amp;T, An Institution That Stands Tall</h3>
-        </a>
-
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
-          <div class="immersive-thumb">
-            <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="Asia's Power Businesswomen" />
-          </div>
-          <h3 class="immersive-headline">Asia's Power Businesswomen: 20 Hard-Charging Achievers Redefining Growth</h3>
-        </a>
-
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
-          <div class="immersive-thumb">
-            <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="Beyond the Meta outage" />
-          </div>
-          <h3 class="immersive-headline">Beyond The Outage: The Cybersecurity Risks Global Businesses Must Watch</h3>
-        </a>
-
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
-          <div class="immersive-thumb">
-            <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/CollageBG-2026-12-de6a65f6b0e65ca7d7704b15cbb5d0fd.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="The many use cases of drones" />
-          </div>
-          <h3 class="immersive-headline">Taking Off: The Many Use Cases Of Drones Across Indian Industry</h3>
-        </a>
-
-        <a href="https://www.forbesindia.com/immersive-stories" class="immersive-card">
-          <div class="immersive-thumb">
-            <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="Seven business trends for 2027" />
-          </div>
-          <h3 class="immersive-headline">Seven Business Trends Shaping Global Commerce And Leadership In 2027</h3>
-        </a>
-      </div>
-
-      <div class="immersive-controls">
-        <button type="button" class="immersive-arrow-btn" id="immPrevBtn" aria-label="Previous immersive stories">
-          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <div class="immersive-dots" id="immDots">
-          <button type="button" class="immersive-dot active" data-page="0" aria-label="Go to slide 1"></button>
-          <button type="button" class="immersive-dot" data-page="1" aria-label="Go to slide 2"></button>
-        </div>
-        <button type="button" class="immersive-arrow-btn" id="immNextBtn" aria-label="Next immersive stories">
-          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </div>
-    </section>
   </div>
 
   <script>
