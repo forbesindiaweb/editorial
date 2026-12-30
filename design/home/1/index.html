@@ -309,111 +309,6 @@
       display: none;
     }
 
-    @media (max-width: 960px) {
-      .site-header {
-        position: sticky;
-        top: 0;
-        border-bottom: 1px solid #e5e5e5;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-      }
-      .header-top-ad,
-      .signin-link,
-      .main-nav-bar {
-        display: none;
-      }
-      .header-top-wrap {
-        padding: 10px 14px;
-        background-color: #f6f6f6;
-      }
-      .header-logo svg {
-        width: 96px;
-      }
-      .subscribe-btn {
-        font-size: 13px;
-        padding: 5px 10px;
-      }
-      .ask-ai-btn {
-        padding: 5px 10px;
-        font-size: 11px;
-      }
-      .mobile-only-action {
-        display: inline-flex;
-      }
-    }
-
-    /* ── Tablet Optimisations (Landscape & Portrait: 721px – 1024px) ── */
-    @media (min-width: 961px) and (max-width: 1024px) {
-      .page-shell {
-        padding: 20px 16px 40px;
-      }
-      .layout-grid {
-        grid-template-columns: minmax(0, 1fr) 260px;
-        gap: 20px;
-      }
-      .rhs-sidebar {
-        width: 260px;
-      }
-      .ad-slot {
-        width: 260px;
-        height: 250px;
-      }
-      .lead-title {
-        font-size: 24px;
-      }
-      .main-nav-list {
-        gap: 16px;
-      }
-      .main-nav-list li a {
-        font-size: 12px;
-      }
-    }
-
-    @media (min-width: 721px) and (max-width: 960px) {
-      .page-shell {
-        padding: 20px 18px 44px;
-      }
-      .header-logo svg {
-        width: 120px;
-      }
-      .lead-story {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 18px;
-      }
-      .lead-title {
-        font-size: 24px;
-      }
-      .sub-stories-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-      .stories-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 18px;
-      }
-      .immersive-card {
-        flex: 0 0 calc((100% - 36px) / 3);
-      }
-      .magazine-rhs-card {
-        flex-direction: row;
-        align-items: center;
-        gap: 20px;
-        padding: 16px;
-      }
-      .magazine-rhs-cover {
-        max-width: 130px;
-        margin: 0;
-        flex-shrink: 0;
-      }
-      .magazine-rhs-date,
-      .magazine-rhs-name {
-        text-align: left;
-      }
-      .magazine-rhs-cta {
-        width: auto;
-        padding: 8px 18px;
-      }
-    }
-
     /* Desktop 2-Column Layout */
     .layout-grid {
       display: grid;
@@ -424,114 +319,6 @@
 
     .main-column {
       min-width: 0;
-    }
-
-    /* ── 0. Cover Story of the Day (Full Width spanning above Lead + Top Stories) ── */
-    .cover-story-banner {
-      margin-bottom: 24px;
-      background: #ffffff;
-      border: 1px solid #dcdcdc;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
-      overflow: hidden;
-    }
-
-    .cover-story-bar {
-      background: #1a1a1a;
-      padding: 7px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .cover-story-bar-title {
-      font-family: var(--font-ui);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .cover-story-body {
-      display: grid;
-      grid-template-columns: 224px minmax(0, 1fr);
-      align-items: stretch;
-    }
-
-    .cover-story-media {
-      display: block;
-      width: 224px;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background-color: #eceae4;
-    }
-
-    .cover-story-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .cover-story-banner:hover .cover-story-media img {
-      transform: scale(1.03);
-    }
-
-    .cover-story-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 18px 12px;
-      min-width: 0;
-    }
-
-    .cover-story-headline {
-      font-family: var(--font-editorial);
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.22;
-      color: var(--text-primary);
-      text-decoration: none;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-
-    .cover-story-headline:hover {
-      text-decoration: underline;
-    }
-
-    .cover-story-deck {
-      font-family: var(--font-editorial);
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .cover-story-byline {
-      font-family: var(--font-ui);
-      font-size: 12px;
-      font-weight: 500;
-      color: #5a5a5a;
-      padding-top: 8px;
-      border-top: 1px solid #e0dcd4;
-    }
-
-    .cover-story-byline a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .cover-story-byline a:hover {
-      text-decoration: underline;
     }
 
     /* ── Top Editorial Grid (Lead + 3 Cards) ── */
@@ -572,6 +359,8 @@
 
     .cover-story-label {
       display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
       background-color: #1a1a1a;
       color: #ffffff;
       font-family: var(--font-ui);
@@ -579,9 +368,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 4px 10px;
       border-radius: 2px;
-      margin-bottom: 8px;
     }
 
     .lead-kicker {
@@ -592,20 +379,6 @@
       text-transform: uppercase;
       color: var(--accent-grey);
       margin-bottom: 6px;
-    }
-
-    .cover-story-label {
-      display: inline-block;
-      margin-bottom: 8px;
-      padding: 4px 10px;
-      background-color: #1a1a1a;
-      color: #ffffff;
-      font-family: var(--font-ui);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border-radius: 2px;
     }
 
     .deep-dive-label {
@@ -719,7 +492,7 @@
       margin-bottom: 8px;
     }
 
-    /* ── 1. Popular Categories Strip ── */
+    /* ── Popular Categories Strip ── */
     .categories-section {
       padding-bottom: 20px;
       margin-bottom: 28px;
@@ -1041,7 +814,7 @@
       display: block;
     }
 
-    /* ── 2. Weekly Section Controls & Single-Row Swipeable Filter Tabs ── */
+    /* ── In Case You Missed It Controls & Filter Tabs ── */
     .weekly-header {
       margin-bottom: 12px;
     }
@@ -1055,7 +828,6 @@
       margin-bottom: 12px;
     }
 
-    /* Wrapper for the filter rail + left/right swipe arrow buttons */
     .filter-rail-wrapper {
       position: relative;
       display: flex;
@@ -1113,7 +885,6 @@
       text-decoration: none;
     }
 
-    /* Swipe arrow buttons for the filter tabs */
     .rail-nav-btn {
       display: none;
       align-items: center;
@@ -1154,7 +925,7 @@
       display: inline-flex;
     }
 
-    /* ── 3. Compact 2-Column Story List Grid (4:3 Thumbs) ── */
+    /* ── Compact 2-Column Story List Grid (4:3 Thumbs) ── */
     .stories-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1271,248 +1042,6 @@
 
     .cta-btn[hidden] {
       display: none;
-    }
-
-    /* ── Compact Newsletter Widget (Prominent placement in main column) ── */
-    .newsletter-section {
-      margin-bottom: 28px;
-      padding: 18px 20px;
-      background-color: var(--bg-subtle);
-      border: 1px solid #dcdcdc;
-      border-top: 3px solid var(--border-dark);
-      border-radius: var(--radius-sm);
-    }
-
-    .nl-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .nl-title {
-      font-family: var(--font-ui);
-      font-size: 16px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-primary);
-    }
-
-    .nl-view-all {
-      font-family: var(--font-ui);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .nl-view-all:hover {
-      text-decoration: underline;
-    }
-
-    .nl-subtitle {
-      font-family: var(--font-editorial);
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    .nl-cards-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .nl-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      background-color: #ffffff;
-      border: 1px solid #dcdcdc;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-      position: relative;
-    }
-
-    .nl-card:hover {
-      border-color: var(--border-dark);
-    }
-
-    .nl-card.selected {
-      border-color: var(--text-primary);
-      background-color: #f9f9f9;
-    }
-
-    .nl-card-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 3px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #eceae4;
-    }
-
-    .nl-card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .nl-card-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .nl-card-name {
-      font-family: var(--font-editorial);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nl-card-freq {
-      font-family: var(--font-ui);
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nl-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1.5px solid #b5b5b5;
-      background-color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .nl-check svg {
-      width: 11px;
-      height: 11px;
-      stroke: #ffffff;
-      fill: none;
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0;
-    }
-
-    .nl-card.selected .nl-check {
-      background-color: var(--text-primary);
-      border-color: var(--text-primary);
-    }
-
-    .nl-card.selected .nl-check svg {
-      opacity: 1;
-    }
-
-    .nl-form {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    .nl-input {
-      flex: 1 1 auto;
-      min-width: 0;
-      padding: 10px 12px;
-      border: 1px solid #c9c9c9;
-      border-radius: var(--radius-sm);
-      background-color: #ffffff;
-      font-family: var(--font-ui);
-      font-size: 13px;
-      color: var(--text-primary);
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    .nl-input:focus {
-      border-color: var(--text-primary);
-    }
-
-    .nl-submit-btn {
-      padding: 10px 20px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background-color: var(--text-primary);
-      color: #ffffff;
-      font-family: var(--font-ui);
-      font-size: 12.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease;
-    }
-
-    .nl-submit-btn:hover {
-      background-color: var(--accent-grey);
-    }
-
-    .nl-status {
-      font-family: var(--font-ui);
-      font-size: 12px;
-      color: var(--text-primary);
-      margin-top: 8px;
-      display: none;
-    }
-
-    .nl-status.is-visible {
-      display: block;
-    }
-
-    .nl-terms {
-      font-family: var(--font-ui);
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
-
-    .nl-terms a {
-      color: var(--text-primary);
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    @media (max-width: 720px) {
-      .nl-cards-row {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .nl-form {
-        flex-direction: column;
-      }
-      .nl-submit-btn {
-        width: 100%;
-      }
     }
 
     /* ── RHS Sidebar (300px) ── */
@@ -1719,7 +1248,7 @@
       color: #757575;
     }
 
-    /* ── Immersive Stories Carousel (Aligned to Main Column, stops at RHS margin) ── */
+    /* ── Immersive Stories Carousel ── */
     .immersive-section {
       margin-top: 36px;
       padding: 20px 0 12px;
@@ -1889,99 +1418,155 @@
       background-color: #d4d4d4;
       cursor: pointer;
       padding: 0;
-    /* ── Mobile Widget Reordering: 4 Lead Stories -> Top Stories -> Popular Categories -> Newsletters -> ICYMI ── */
-    @media (max-width: 960px) {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .immersive-dot.active {
+      background-color: var(--text-primary);
+      transform: scale(1.15);
+    }
+
+    /* ── Tablet Landscape (961px – 1024px) ── */
+    @media (min-width: 961px) and (max-width: 1024px) {
+      .page-shell {
+        padding: 20px 16px 40px;
+      }
       .layout-grid {
-        display: flex !important;
-        flex-direction: column !important;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 20px;
+      }
+      .rhs-sidebar {
+        width: 260px;
+      }
+      .ad-slot {
+        width: 260px;
+        height: 250px;
+      }
+      .lead-title {
+        font-size: 24px;
+      }
+      .main-nav-list {
+        gap: 16px;
+      }
+      .main-nav-list li a {
+        font-size: 12px;
+      }
+    }
+
+    /* ── Tablet Portrait & Mobile Stack (<= 960px) ── */
+    @media (max-width: 960px) {
+      .site-header {
+        position: sticky;
+        top: 0;
+        border-bottom: 1px solid #e5e5e5;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      }
+      .header-top-ad,
+      .signin-link,
+      .main-nav-bar {
+        display: none;
+      }
+      .header-top-wrap {
+        padding: 10px 14px;
+        background-color: #f6f6f6;
+      }
+      .header-logo svg {
+        width: 104px;
+      }
+      .subscribe-btn {
+        font-size: 13px;
+        padding: 5px 10px;
+      }
+      .ask-ai-btn {
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+      .mobile-only-action {
+        display: inline-flex;
+      }
+      .layout-grid {
+        display: flex;
+        flex-direction: column;
         gap: 0;
       }
       .main-column,
       .rhs-sidebar {
-        display: contents !important;
+        display: contents;
       }
       .editorial-top-section {
-        order: 1 !important;
+        order: 1;
         width: 100%;
       }
       .top-stories-rhs {
-        order: 2 !important;
+        order: 2;
         width: 100%;
         margin-bottom: 28px;
         padding-bottom: 12px;
       }
       .categories-section {
-        order: 3 !important;
+        order: 3;
         width: 100%;
       }
       .newsletter-section {
-        order: 4 !important;
+        order: 4;
         width: 100%;
       }
       .icymi-section {
-        order: 5 !important;
+        order: 5;
         width: 100%;
       }
       .immersive-section {
-        order: 6 !important;
+        order: 6;
         width: 100%;
       }
       .magazine-rhs-widget {
-        order: 7 !important;
+        order: 7;
         width: 100%;
         margin-top: 28px;
       }
       .ad-unit-box {
-        order: 8 !important;
+        order: 8;
         width: 100%;
         margin-top: 24px;
         display: flex;
         flex-direction: column;
         align-items: center;
       }
-      .nl-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
+    }
+
+    @media (min-width: 721px) and (max-width: 960px) {
+      .page-shell {
+        padding: 20px 18px 44px;
+      }
+      .header-logo svg {
+        width: 120px;
+      }
+      .lead-title {
+        font-size: 24px;
+      }
+      .magazine-rhs-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 16px;
+      }
+      .magazine-rhs-cover {
+        max-width: 130px;
+        margin: 0;
+        flex-shrink: 0;
+      }
+      .magazine-rhs-date,
+      .magazine-rhs-name {
+        text-align: left;
+      }
+      .magazine-rhs-cta {
+        width: auto;
+        padding: 8px 18px;
       }
     }
 
-    /* ── Mobile Option 2: Lead Card + Horizontal Swipe Rail ── */
+    /* ── Mobile (<= 720px) ── */
     @media (max-width: 720px) {
-      .nl-cards-grid {
-        grid-template-columns: 1fr;
-      }
-      .nl-form-row {
-        flex-direction: column;
-      }
-      .cover-story-banner {
-        margin-bottom: 18px;
-      }
-      .cover-story-bar-title {
-        font-size: 11.5px;
-      }
-      .cover-story-body {
-        grid-template-columns: 112px minmax(0, 1fr);
-      }
-      .cover-story-media {
-        width: 112px;
-        height: 100%;
-      }
-      .cover-story-info {
-        padding: 8px 10px;
-      }
-      .cover-story-headline {
-        font-size: 14px;
-        line-height: 1.25;
-        margin-bottom: 4px;
-      }
-      .cover-story-deck {
-        display: none;
-      }
-      .cover-story-byline {
-        font-size: 11px;
-        padding-top: 4px;
-        margin-top: auto;
-      }
       .lead-story {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -2025,16 +1610,20 @@
         font-size: 11px;
         margin-bottom: 0;
       }
+      .nl-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .nl-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
       }
       .filter-rail-wrapper {
         width: 100%;
-      }
-      .nl-form {
-        flex-direction: column;
-        align-items: stretch;
       }
     }
 
@@ -2183,7 +1772,7 @@
               <a href="https://www.forbesindia.com/business/retail-and-ecommerce/how-blinkit-is-catching-up-with-dmart-in-quarterly-revenue-article/3002104" class="sub-thumb">
                 <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="How Blinkit is catching up with DMart in quarterly revenue" />
               </a>
-              <div class="sub-kicker">Retail and Ecoommerce</div>
+              <div class="sub-kicker">Retail and Ecommerce</div>
               <a href="https://www.forbesindia.com/business/retail-and-ecommerce/how-blinkit-is-catching-up-with-dmart-in-quarterly-revenue-article/3002104" class="sub-title">How Blinkit is catching up with DMart in quarterly revenue</a>
               <div class="sub-byline">By Naini Thaker</div>
             </article>
@@ -2200,6 +1789,70 @@
             <article class="sub-card">
               <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="sub-thumb">
                 <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="The allure of using AI chatbots" />
+              </a>
+              <div class="sub-kicker">Column <span class="deep-dive-label">Deep Dive</span></div>
+              <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="sub-title">The allure of using AI chatbots to replace friend, philosopher, and guide</a>
+              <div class="sub-byline">By Suveen Sinha</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. Popular Categories Strip -->
+        <section class="categories-section" aria-label="Popular Categories">
+          <header class="category-header">
+            <h2 class="category-title">Popular Categories</h2>
+          </header>
+          <nav class="categories-scroll">
+            <a href="https://www.forbesindia.com/leadership" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              Leadership
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/cover-stories" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Cover Stories
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/newsmaker" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/></svg>
+              Newsmaker
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/lists" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              Lists
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/immersive-stories" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              Immersives
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/photogallery" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Photogallery
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/life/arts" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              Arts
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/life/sports" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              Sports
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/business/startups" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              Startups
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="https://www.forbesindia.com/business/automobile" class="category-pill">
+              <svg class="cat-icon" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+              Automobile
+              <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
             <a href="https://www.forbesindia.com/business/aviation" class="category-pill">
               <svg class="cat-icon" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
               Aviation
@@ -2208,7 +1861,7 @@
           </nav>
         </section>
 
-        <!-- 3.5. Compact Forbes India Newsletters (order: 4 on mobile) -->
+        <!-- 3.5. Compact Forbes India Newsletters -->
         <section class="newsletter-section" aria-label="Forbes India Newsletters">
           <div class="nl-header">
             <h2 class="nl-title">Forbes India Newsletters</h2>
@@ -2268,8 +1921,75 @@
           </div>
         </section>
 
-        <!-- 4. In Case You Missed It (order: 5 on mobile) -->
+        <!-- 4. In Case You Missed It -->
         <section class="icymi-section" aria-label="In Case You Missed It">
+          <div class="weekly-header">
+            <header class="category-header">
+              <h2 class="category-title">In Case You Missed It</h2>
+            </header>
+
+            <div class="controls-bar">
+              <div class="filter-rail-wrapper">
+                <button
+                  type="button"
+                  class="rail-nav-btn"
+                  id="tabsPrevBtn"
+                  aria-label="Scroll categories left"
+                >
+                  <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+
+                <div class="filter-tabs" id="filterTabsRail" role="tablist" aria-label="Filter stories by category">
+                  <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
+                  <button class="filter-tab" data-filter="aviation" role="tab" aria-selected="false">Aviation</button>
+                  <button class="filter-tab" data-filter="tech" role="tab" aria-selected="false">Tech</button>
+                  <button class="filter-tab" data-filter="billionaires" role="tab" aria-selected="false">Billionaires</button>
+                  <button class="filter-tab" data-filter="business" role="tab" aria-selected="false">Business</button>
+                  <button class="filter-tab" data-filter="entertainment" role="tab" aria-selected="false">Entertainment</button>
+                </div>
+
+                <button
+                  type="button"
+                  class="rail-nav-btn"
+                  id="tabsNextBtn"
+                  aria-label="Scroll categories right"
+                >
+                  <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stories-grid" id="storiesGrid">
+            <!-- 1 -->
+            <article class="story-item" data-category="aviation">
+              <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Ajay-SinghSpicejetFeb25235BG-2026-12-c5c202a1d74e79b435d85ca607cc5cc2.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="" />
+              </a>
+              <div class="story-content">
+                <div class="meta-row">
+                  <div class="meta-left"><span class="meta-category">Aviation</span></div>
+                </div>
+                <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="story-title">SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority</a>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="story-item" data-category="tech">
+              <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="story-thumb">
+                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
+              </a>
+              <div class="story-content">
+                <div class="meta-row">
+                  <div class="meta-left"><span class="meta-category">Column</span></div>
+                </div>
+                <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="story-title">The allure of using AI chatbots to replace friend, philosopher, and guide</a>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="story-item" data-category="business">
+              <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="story-thumb">
                 <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
               </a>
               <div class="story-content">
@@ -2353,7 +2073,7 @@
           </div>
         </section>
 
-        <!-- 5. Immersive Stories Carousel (aligned within main column up to RHS margin) -->
+        <!-- 5. Immersive Stories Carousel -->
         <section class="immersive-section" aria-label="Immersive Stories">
           <header class="immersive-header">
             <h2 class="immersive-title">Immersive Stories</h2>
@@ -2438,7 +2158,7 @@
 
       <!-- RIGHT-HAND SIDEBAR (300px) -->
       <aside class="rhs-sidebar" aria-label="Right hand sidebar">
-        <!-- 2. Top Stories (order: 2 on mobile) -->
+        <!-- 2. Top Stories -->
         <section class="top-stories-rhs" aria-label="Top Stories">
           <header class="category-header">
             <h2 class="category-title">Top Stories</h2>
@@ -2496,13 +2216,15 @@
                 alt="Forbes India Latest Issue – 11 December 2026"
               />
             </div>
-            <div class="magazine-rhs-date">11 December 2026</div>
-            <div class="magazine-rhs-name">Forbes India Magazine – Latest Edition</div>
-            <span class="magazine-rhs-cta">Explore Issue &rarr;</span>
+            <div>
+              <div class="magazine-rhs-date">11 December 2026</div>
+              <div class="magazine-rhs-name">Forbes India Magazine – Latest Edition</div>
+              <span class="magazine-rhs-cta">Explore Issue &rarr;</span>
+            </div>
           </a>
         </section>
 
-        <!-- 5. Advertisement (order: 7 on mobile) -->
+        <!-- Advertisement -->
         <div class="ad-unit-box">
           <div class="ad-label">Advertisement</div>
           <div class="ad-slot">
