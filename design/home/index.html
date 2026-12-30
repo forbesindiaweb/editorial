@@ -51,7 +51,7 @@
       --text-primary: #000000;
       --text-secondary: #474747;
       --text-muted: #757575;
-      --accent-red: #dc0000;
+      --accent-grey: #474747;
       --radius-sm: 4px;
       --font-editorial: Charter, "Times New Roman", Times, serif;
       --font-ui: "Work Sans", sans-serif;
@@ -152,7 +152,7 @@
     }
 
     .signin-link:hover {
-      color: var(--accent-red);
+      text-decoration: underline;
     }
 
     .subscribe-btn {
@@ -171,7 +171,7 @@
     }
 
     .subscribe-btn:hover {
-      background-color: var(--accent-red);
+      background-color: var(--accent-grey);
     }
 
     .ask-ai-btn {
@@ -281,12 +281,12 @@
       text-decoration: none;
       white-space: nowrap;
       border-bottom: 4px solid transparent;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease;
     }
 
     .main-nav-list li.active a,
     .main-nav-list li a:hover {
-      border-bottom-color: var(--accent-red);
+      border-bottom-color: var(--text-primary);
     }
 
     .main-nav-list li a svg.nav-chevron {
@@ -428,7 +428,7 @@
     }
 
     .cover-story-headline:hover {
-      color: var(--accent-red);
+      text-decoration: underline;
     }
 
     .cover-story-deck {
@@ -458,7 +458,6 @@
     }
 
     .cover-story-byline a:hover {
-      color: var(--accent-red);
       text-decoration: underline;
     }
 
@@ -504,7 +503,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent-red);
+      color: var(--accent-grey);
       margin-bottom: 6px;
     }
 
@@ -520,7 +519,7 @@
     }
 
     .lead-title:hover {
-      color: var(--accent-red);
+      text-decoration: underline;
     }
 
     .lead-byline {
@@ -578,7 +577,7 @@
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--accent-red);
+      color: var(--accent-grey);
       margin-bottom: 4px;
     }
 
@@ -594,7 +593,7 @@
     }
 
     .sub-title:hover {
-      color: var(--accent-red);
+      text-decoration: underline;
     }
 
     .sub-byline {
@@ -686,14 +685,15 @@
     }
 
     .category-pill:hover {
-      border-color: var(--accent-red);
+      border-color: var(--border-dark);
       background-color: #ffffff;
+      text-decoration: underline;
     }
 
     .category-pill svg.cat-icon {
       width: 14px;
       height: 14px;
-      stroke: var(--accent-red);
+      stroke: var(--accent-grey);
       fill: none;
       stroke-width: 1.8;
       stroke-linecap: round;
@@ -771,17 +771,19 @@
 
     .filter-tab:hover {
       color: var(--text-primary);
+      text-decoration: underline;
     }
 
     .filter-tab.active {
       background-color: var(--text-primary);
       color: #ffffff;
       font-weight: 600;
+      text-decoration: none;
     }
 
     /* Swipe arrow buttons for the filter tabs */
     .rail-nav-btn {
-      display: none; /* Shown automatically on narrower screens or when overflowing */
+      display: none;
       align-items: center;
       justify-content: center;
       width: 28px;
@@ -889,7 +891,7 @@
     }
 
     .meta-category {
-      color: var(--accent-red);
+      color: var(--accent-grey);
     }
 
     .story-title {
@@ -906,7 +908,7 @@
     }
 
     .story-title:hover {
-      color: var(--accent-red);
+      text-decoration: underline;
     }
 
     /* Footer CTA */
@@ -932,7 +934,7 @@
     }
 
     .cta-btn:hover {
-      background-color: var(--accent-red);
+      background-color: var(--accent-grey);
     }
 
     .cta-btn[hidden] {
@@ -978,7 +980,7 @@
       display: inline-block;
       margin-left: 6px;
       padding: 1px 6px;
-      background-color: #d90846;
+      background-color: var(--accent-grey);
       color: #ffffff;
       font-family: var(--font-ui);
       font-size: 9px;
@@ -998,7 +1000,7 @@
     }
 
     .rhs-headline:hover {
-      color: var(--accent-red);
+      text-decoration: underline;
     }
 
     .rhs-author {
@@ -1031,6 +1033,10 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
+    .magazine-rhs-card:hover .magazine-rhs-name {
+      text-decoration: underline;
+    }
+
     .magazine-rhs-cover {
       width: 100%;
       max-width: 196px;
@@ -1060,7 +1066,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent-red);
+      color: var(--accent-grey);
       text-align: center;
       margin-bottom: 4px;
     }
@@ -1093,7 +1099,7 @@
     }
 
     .magazine-rhs-card:hover .magazine-rhs-cta {
-      background-color: var(--accent-red);
+      background-color: var(--accent-grey);
     }
 
     .ad-unit-box {
@@ -1179,7 +1185,6 @@
     }
 
     .immersive-more-link:hover {
-      color: var(--accent-red);
       text-decoration: underline;
     }
 
@@ -1251,7 +1256,7 @@
     }
 
     .immersive-card:hover .immersive-headline {
-      color: var(--accent-red);
+      text-decoration: underline;
     }
 
     .immersive-controls {
@@ -1325,7 +1330,6 @@
         flex-direction: column;
         gap: 0;
       }
-      /* Dissolve wrapper containers on mobile so individual widgets can be ordered freely */
       .main-column,
       .rhs-sidebar {
         display: contents;
@@ -1515,57 +1519,57 @@
   <nav class="main-nav-bar" aria-label="Main Menu">
     <div class="main-nav-inner">
       <ul class="main-nav-list">
-          <li class="active"><a href="https://www.forbesindia.com/">Home</a></li>
-          <li><a href="https://www.forbesindia.com/leadership">Leadership</a></li>
-          <li><a href="https://www.forbesindia.com/billionaires">Billionaires</a></li>
-          <li>
-            <a href="https://www.forbesindia.com/business">
-              Business
-              <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.forbesindia.com/life">
-              Life
-              <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.forbesindia.com/lists">
-              Lists
-              <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.forbesindia.com/videos">
-              Multimedia
-              <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
-          </li>
-          <li><a href="https://www.forbesindia.com/immersive-stories">Immersives</a></li>
-          <li>
-            <a href="#">
-              More
-              <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </a>
-          </li>
-        </ul>
+        <li class="active"><a href="https://www.forbesindia.com/">Home</a></li>
+        <li><a href="https://www.forbesindia.com/leadership">Leadership</a></li>
+        <li><a href="https://www.forbesindia.com/billionaires">Billionaires</a></li>
+        <li>
+          <a href="https://www.forbesindia.com/business">
+            Business
+            <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.forbesindia.com/life">
+            Life
+            <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.forbesindia.com/lists">
+            Lists
+            <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.forbesindia.com/videos">
+            Multimedia
+            <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </li>
+        <li><a href="https://www.forbesindia.com/immersive-stories">Immersives</a></li>
+        <li>
+          <a href="#">
+            More
+            <svg class="nav-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </li>
+      </ul>
 
-        <div class="nav-right-actions">
-          <button type="button" class="ask-ai-btn" aria-label="Ask AI">
-            <span class="icon-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
-            </span>
-            <span>Ask AI</span>
-          </button>
+      <div class="nav-right-actions">
+        <button type="button" class="ask-ai-btn" aria-label="Ask AI">
+          <span class="icon-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg class="sparkle-icon" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          </span>
+          <span>Ask AI</span>
+        </button>
 
-          <button type="button" class="hamburger-btn" aria-label="Open menu">
-            <svg viewBox="0 0 20 16"><path d="M.406.803h19.2v2.4H.406zM.406 6.802h19.2v2.4H.406zM.406 12.804h19.2v2.4H.406z"/></svg>
-          </button>
-        </div>
+        <button type="button" class="hamburger-btn" aria-label="Open menu">
+          <svg viewBox="0 0 20 16"><path d="M.406.803h19.2v2.4H.406zM.406 6.802h19.2v2.4H.406zM.406 12.804h19.2v2.4H.406z"/></svg>
+        </button>
       </div>
-    </nav>
+    </div>
+  </nav>
 
   <div class="page-shell">
     <!-- 0. COVER STORY OF THE DAY (Full width, spanning above Lead Story & Top Stories) -->
@@ -1732,7 +1736,7 @@
                 </button>
 
                 <div class="filter-tabs" id="filterTabsRail" role="tablist" aria-label="Filter stories by category">
-                  <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
+                  <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
                   <button class="filter-tab" data-filter="aviation" role="tab" aria-selected="false">Aviation</button>
                   <button class="filter-tab" data-filter="tech" role="tab" aria-selected="false">Tech</button>
                   <button class="filter-tab" data-filter="billionaires" role="tab" aria-selected="false">Billionaires</button>
@@ -1854,58 +1858,6 @@
                   <div class="meta-left"><span class="meta-category">Tech</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/business/tech/match-made-in-ai-agents-get-married-photogallery/3002033" class="story-title">Match made in AI: Agents get married</a>
-              </div>
-            </article>
-
-            <!-- 9 -->
-            <article class="story-item" data-category="business">
-              <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="story-thumb">
-                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/43-FA0826-2026-12-0bfc779f13b908e84b79e0cd1e7d0842.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Cross Border</span></div>
-                </div>
-                <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="story-title">High Stakes: From gaming sites to insurance</a>
-              </div>
-            </article>
-
-            <!-- 10 -->
-            <article class="story-item" data-category="entertainment">
-              <a href="https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694" class="story-thumb">
-                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Business</span></div>
-                </div>
-                <a href="https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694" class="story-title">Everyone has a vice, there's no need to be a hypocrite about it: Varun Dhawan</a>
-              </div>
-            </article>
-
-            <!-- 11 -->
-            <article class="story-item" data-category="tech">
-              <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="story-thumb">
-                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Tech</span></div>
-                </div>
-                <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="story-title">Beyond the Meta outage: The cybersecurity risks businesses must watch</a>
-              </div>
-            </article>
-
-            <!-- 12 -->
-            <article class="story-item" data-category="billionaires">
-              <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="story-thumb">
-                <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/58-FA1026-1-2026-12-6f711653613e1164879b192c27f3ae3a.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" />
-              </a>
-              <div class="story-content">
-                <div class="meta-row">
-                  <div class="meta-left"><span class="meta-category">Billionaires</span></div>
-                </div>
-                <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="story-title">How Varun Jaipuria is scaling Varun Beverages by entering new markets, segments</a>
               </div>
             </article>
           </div>
@@ -2081,6 +2033,34 @@
   <script>
     const extraStories = [
       {
+        category: "business",
+        categoryLabel: "Cross Border",
+        title: "High Stakes: From gaming sites to insurance",
+        url: "https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/43-FA0826-2026-12-0bfc779f13b908e84b79e0cd1e7d0842.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "entertainment",
+        categoryLabel: "Business",
+        title: "Everyone has a vice, there's no need to be a hypocrite about it: Varun Dhawan",
+        url: "https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "tech",
+        categoryLabel: "Tech",
+        title: "Beyond the Meta outage: The cybersecurity risks businesses must watch",
+        url: "https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
+        category: "billionaires",
+        categoryLabel: "Billionaires",
+        title: "How Varun Jaipuria is scaling Varun Beverages by entering new markets, segments",
+        url: "https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711",
+        img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/58-FA1026-1-2026-12-6f711653613e1164879b192c27f3ae3a.jpg?im=Resize,width=320,aspect=fit,type=normal"
+      },
+      {
         category: "billionaires",
         categoryLabel: "Billionaires",
         title: "India's billionaire economy: How the Rich List has been quietly rebuilt",
@@ -2161,7 +2141,6 @@
     filterTabsRail.addEventListener("scroll", updateRailButtons);
     window.addEventListener("resize", updateRailButtons);
     window.addEventListener("load", updateRailButtons);
-    // Run once immediately in case fonts/layout are already ready
     requestAnimationFrame(updateRailButtons);
 
     /* ── Story Rendering & Filtering ── */
@@ -2207,7 +2186,6 @@
         tab.setAttribute("aria-selected", "true");
         activeFilter = tab.dataset.filter;
         applyFilter();
-        // Smoothly bring the selected tab into view inside the rail
         tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       });
     });
