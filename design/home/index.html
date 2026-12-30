@@ -497,6 +497,20 @@
       transform: scale(1.03);
     }
 
+    .cover-story-label {
+      display: inline-block;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
     .lead-kicker {
       font-family: var(--font-ui);
       font-size: 11px;
@@ -505,6 +519,35 @@
       text-transform: uppercase;
       color: var(--accent-grey);
       margin-bottom: 6px;
+    }
+
+    .cover-story-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .deep-dive-label {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 6px;
+      background-color: #003057;
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      vertical-align: middle;
     }
 
     .lead-title {
@@ -980,7 +1023,7 @@
       display: inline-block;
       margin-left: 6px;
       padding: 1px 6px;
-      background-color: var(--accent-grey);
+      background-color: #d90846;
       color: #ffffff;
       font-family: var(--font-ui);
       font-size: 9px;
@@ -1572,52 +1615,24 @@
   </nav>
 
   <div class="page-shell">
-    <!-- 0. COVER STORY OF THE DAY (Full width, spanning above Lead Story & Top Stories) -->
-    <section class="cover-story-banner" aria-label="Cover Story of the Day">
-      <div class="cover-story-bar">
-        <span class="cover-story-bar-title">Cover Story of the Day</span>
-      </div>
-      <div class="cover-story-body">
-        <a href="https://www.forbesindia.com/business/tech/how-startups-are-leading-the-way-as-drones-come-of-age-in-india-article/3002105" class="cover-story-media">
-          <img
-            src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DroneCover-of-the-day-1200X900-2026-12-d90292bff334fd9c83986615ef73636a.jpg?im=Resize,width=760,aspect=fit,type=normal"
-            alt="How startups are leading the way as drones come of age in India"
-            loading="eager"
-          />
-        </a>
-        <div class="cover-story-info">
-          <div>
-            <a href="https://www.forbesindia.com/business/tech/how-startups-are-leading-the-way-as-drones-come-of-age-in-india-article/3002105" class="cover-story-headline">
-              How startups are leading the way as drones come of age in India
-            </a>
-            <p class="cover-story-deck">
-              War or peace, drones are addressing everything from farming to crowd control. India now has 1,000 drone startups that have collectively raised $926 million. Can they close the gap with China?
-            </p>
-          </div>
-          <div class="cover-story-byline">
-            By <a href="https://www.forbesindia.com/author/samreen-wani/6225">Samreen Wani</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <div class="layout-grid">
       <!-- LEFT / MAIN COLUMN -->
       <main class="main-column">
         <!-- 1. TOP EDITORIAL GRID (4 Lead Stories) -->
         <section class="editorial-top-section" aria-label="Featured Editorial Grid">
           <article class="lead-story">
-            <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="lead-thumb">
-              <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Ajay-SinghSpicejetFeb25235BG-2026-12-c5c202a1d74e79b435d85ca607cc5cc2.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="SpiceJet aircraft and CEO Ajay Singh" />
+            <a href="https://www.forbesindia.com/business/tech/how-startups-are-leading-the-way-as-drones-come-of-age-in-india-article/3002105" class="lead-thumb">
+              <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DroneCover-of-the-day-1200X900-2026-12-d90292bff334fd9c83986615ef73636a.jpg?im=Resize,width=760,aspect=fit,type=normal" alt="How startups are leading the way as drones come of age in India" />
             </a>
             <div>
-              <div class="lead-kicker">Aviation</div>
-              <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="lead-title">
-                SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority
+              <span class="cover-story-label">Cover Story of the Day</span>
+              <div class="lead-kicker">Tech</div>
+              <a href="https://www.forbesindia.com/business/tech/how-startups-are-leading-the-way-as-drones-come-of-age-in-india-article/3002105" class="lead-title">
+                How startups are leading the way as drones come of age in India
               </a>
-              <div class="lead-byline">By Vasudha Mukherjee</div>
+              <div class="lead-byline">By Samreen Wani</div>
               <p class="lead-deck">
-                Addressing operational disruptions, lessor disputes, and pending dues, Ajay Singh outlines near-term restructuring steps and fleet plans to keep the carrier flying.
+                War or peace, drones are addressing everything from farming to crowd control. India now has 1,000 drone startups that have collectively raised $926 million. Can they close the gap with China?
               </p>
             </div>
           </article>
@@ -1645,7 +1660,7 @@
               <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="sub-thumb">
                 <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="The allure of using AI chatbots" />
               </a>
-              <div class="sub-kicker">Column</div>
+              <div class="sub-kicker">Column <span class="deep-dive-label">Deep Dive</span></div>
               <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="sub-title">The allure of using AI chatbots to replace friend, philosopher, and guide</a>
               <div class="sub-byline">By Suveen Sinha</div>
             </article>
