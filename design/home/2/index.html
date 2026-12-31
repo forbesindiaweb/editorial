@@ -350,11 +350,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.25s ease;
     }
 
     .lead-story:hover .lead-thumb img {
       transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .cover-story-label {
@@ -437,6 +438,7 @@
     .sub-card {
       display: flex;
       flex-direction: column;
+      height: 100%;
     }
 
     .sub-thumb {
@@ -453,11 +455,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.25s ease;
     }
 
     .sub-card:hover .sub-thumb img {
       transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .sub-kicker {
@@ -489,7 +492,8 @@
       font-family: var(--font-ui);
       font-size: 11.5px;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-top: auto;
+      padding-top: 4px;
     }
 
     /* ── Popular Categories Strip ── */
@@ -583,6 +587,13 @@
       border-color: var(--border-dark);
       background-color: #ffffff;
       text-decoration: underline;
+    }
+
+    .category-pill:focus-visible,
+    .filter-tab:focus-visible,
+    .nl-card:focus-visible {
+      outline: 2px solid var(--border-dark);
+      outline-offset: 2px;
     }
 
     .category-pill svg.cat-icon {
@@ -962,11 +973,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .story-item:hover .story-thumb img {
-      transform: scale(1.04);
+      transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .story-content {
@@ -1019,6 +1031,13 @@
 
     .story-title:hover {
       text-decoration: underline;
+    }
+
+    .story-byline {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     /* Footer CTA */
@@ -1163,11 +1182,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .magazine-rhs-card:hover .magazine-rhs-cover img {
       transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .magazine-rhs-date {
@@ -1346,11 +1366,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.25s ease;
     }
 
     .immersive-card:hover .immersive-thumb img {
-      transform: scale(1.04);
+      transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .immersive-headline {
@@ -1677,6 +1698,15 @@
       width: 100%;
     }
 
+    /* Subtle alternating band & extra breathing room for visual media closing chapters */
+    .cat-widget--media {
+      background-color: #fafafa;
+      border: 1px solid #ececef;
+      border-radius: var(--radius-sm);
+      padding: 18px 16px 16px;
+      margin-top: 10px;
+    }
+
     .cw-kicker {
       font-family: var(--font-ui);
       font-size: 10px;
@@ -1693,7 +1723,8 @@
       font-size: 11px;
       font-weight: 400;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: auto;
+      padding-top: 6px;
       display: block;
     }
 
@@ -1709,6 +1740,7 @@
     .econ-card {
       display: flex;
       flex-direction: column;
+      height: 100%;
       text-decoration: none;
       color: inherit;
     }
@@ -1726,11 +1758,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .econ-card:hover .econ-thumb img {
       transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .econ-card-title {
@@ -1755,10 +1788,16 @@
     .econ-text-item {
       display: flex;
       flex-direction: column;
-      padding: 12px 0;
+      padding: 12px 14px 12px 0;
       border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid #f0f0f3;
       text-decoration: none;
       color: inherit;
+    }
+
+    .econ-text-item:nth-child(3n) {
+      border-right: none;
+      padding-right: 0;
     }
 
     .econ-text-title {
@@ -1806,6 +1845,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .cw-tl-row:hover .cw-tl-avatar img {
+      transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .cw-tl-title {
@@ -1830,6 +1875,7 @@
     .nbn-card {
       display: flex;
       flex-direction: column;
+      height: 100%;
       text-decoration: none;
       color: inherit;
       padding-bottom: 12px;
@@ -1849,11 +1895,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .nbn-card:hover .nbn-thumb img {
       transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .nbn-title {
@@ -1868,7 +1915,7 @@
       text-decoration: underline;
     }
 
-    /* Photogallery & Videos: 4x2 Media Grids (Kept as-is) */
+    /* Photogallery & Videos: 4x2 Media Grids */
     .cw-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1878,6 +1925,7 @@
     .cw-grid-card {
       display: flex;
       flex-direction: column;
+      height: 100%;
       text-decoration: none;
       color: inherit;
     }
@@ -1896,11 +1944,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .cw-grid-card:hover .cw-grid-thumb img {
-      transform: scale(1.04);
+      transform: scale(1.03);
+      opacity: 0.92;
     }
 
     .cw-grid-title {
@@ -1974,6 +2023,10 @@
       .econ-grid-text {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .econ-text-item {
+        border-right: none;
+        padding-right: 0;
+      }
       .cw-grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1985,6 +2038,9 @@
       .cw-row-2col,
       .nbn-large-grid {
         grid-template-columns: 1fr;
+      }
+      .cat-widget--media {
+        padding: 14px 12px 12px;
       }
     }
   </style>
@@ -2242,6 +2298,7 @@
                   <div class="meta-left"><span class="meta-category">Aviation</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="story-title">SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority</a>
+                <span class="story-byline">By Vasudha Mukherjee</span>
               </div>
             </article>
 
@@ -2255,6 +2312,7 @@
                   <div class="meta-left"><span class="meta-category">Column</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/column/the-allure-of-using-ai-chatbots-to-replace-friend-philosopher-and-guide-article/3001991" class="story-title">The allure of using AI chatbots to replace friend, philosopher, and guide</a>
+                <span class="story-byline">By Suveen Sinha</span>
               </div>
             </article>
 
@@ -2268,6 +2326,7 @@
                   <div class="meta-left"><span class="meta-category">Thought Leadership</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="story-title">Seven business trends for 2027</a>
+                <span class="story-byline">By IESE Business School</span>
               </div>
             </article>
 
@@ -2281,6 +2340,7 @@
                   <div class="meta-left"><span class="meta-category">Tech</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/business/tech/taking-off-the-many-use-cases-of-drones-photogallery/3002065" class="story-title">Taking off: The many use cases of drones</a>
+                <span class="story-byline">By Forbes India</span>
               </div>
             </article>
 
@@ -2294,6 +2354,7 @@
                   <div class="meta-left"><span class="meta-category">Markets</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/business/markets/sebi-widens-markets-access-overhauls-sme-ipo-rules-fpi-norms-article/3001948" class="story-title">Sebi widens markets access, overhauls SME IPO rules &amp; FPI norms</a>
+                <span class="story-byline">By Nasrin Sultana</span>
               </div>
             </article>
 
@@ -2307,6 +2368,7 @@
                   <div class="meta-left"><span class="meta-category">Entertainment</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/life/entertainment/harry-potter-the-boy-who-lives-on-article/3002010" class="story-title">Harry Potter: The boy who lives on</a>
+                <span class="story-byline">By Samidha Jain</span>
               </div>
             </article>
 
@@ -2320,6 +2382,7 @@
                   <div class="meta-left"><span class="meta-category">Aviation</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/business/aviation/this-week-in-aviation-spicejets-deepening-crisis-mumbai-airport-slot-dispute-photogallery/3001556" class="story-title">This week in aviation: SpiceJet's deepening crisis, Mumbai airport slot dispute</a>
+                <span class="story-byline">By Vasudha Mukherjee</span>
               </div>
             </article>
 
@@ -2333,6 +2396,7 @@
                   <div class="meta-left"><span class="meta-category">Tech</span></div>
                 </div>
                 <a href="https://www.forbesindia.com/business/tech/match-made-in-ai-agents-get-married-photogallery/3002033" class="story-title">Match made in AI: Agents get married</a>
+                <span class="story-byline">By Naini Thaker</span>
               </div>
             </article>
           </div>
@@ -2661,7 +2725,7 @@
           </section>
 
           <!-- PHOTOGALLERY (4x2 Gallery Cards with Photo Count = 8) -->
-          <section class="cat-widget" aria-label="Photogallery">
+          <section class="cat-widget cat-widget--media" aria-label="Photogallery">
             <header class="category-header">
               <h2 class="category-title">Photogallery</h2>
               <a href="https://www.forbesindia.com/photogallery" class="category-explore">
@@ -2738,7 +2802,7 @@
           </section>
 
           <!-- VIDEOS (4x2 Video Cards with Play Overlay = 8) -->
-          <section class="cat-widget" aria-label="Videos">
+          <section class="cat-widget cat-widget--media" aria-label="Videos">
             <header class="category-header">
               <h2 class="category-title">Videos</h2>
               <a href="https://www.forbesindia.com/videos" class="category-explore">
@@ -2966,6 +3030,7 @@
         category: "business",
         categoryLabel: "Cross Border",
         title: "High Stakes: From gaming sites to insurance",
+        byline: "By Ian Sayson",
         url: "https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/43-FA0826-2026-12-0bfc779f13b908e84b79e0cd1e7d0842.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -2973,6 +3038,7 @@
         category: "entertainment",
         categoryLabel: "Business",
         title: "Everyone has a vice, there's no need to be a hypocrite about it: Varun Dhawan",
+        byline: "By Forbes India",
         url: "https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -2980,6 +3046,7 @@
         category: "tech",
         categoryLabel: "Tech",
         title: "Beyond the Meta outage: The cybersecurity risks businesses must watch",
+        byline: "By Forbes India",
         url: "https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -2987,6 +3054,7 @@
         category: "billionaires",
         categoryLabel: "Billionaires",
         title: "How Varun Jaipuria is scaling Varun Beverages by entering new markets, segments",
+        byline: "By Forbes India",
         url: "https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/58-FA1026-1-2026-12-6f711653613e1164879b192c27f3ae3a.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -2994,6 +3062,7 @@
         category: "billionaires",
         categoryLabel: "Billionaires",
         title: "India's billionaire economy: How the Rich List has been quietly rebuilt",
+        byline: "By Forbes India",
         url: "https://www.forbesindia.com/billionaires/indias-billionaire-economy-how-the-rich-list-has-been-quietly-rebuilt-article/3001685",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -3001,6 +3070,7 @@
         category: "business",
         categoryLabel: "Leadership",
         title: "AM Naik: A lifetime of building L&T, an institution that stands tall",
+        byline: "By Forbes India",
         url: "https://www.forbesindia.com/leadership/am-naik-a-lifetime-of-building-lt-an-institution-that-stands-tall-article/3001728",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/A-M-NaikMXbg-2026-12-60e5690326f9b0de8381bba86246ed01.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -3008,6 +3078,7 @@
         category: "business",
         categoryLabel: "Leadership",
         title: "Asia’s Power Businesswomen: 20 Hard-charging achievers",
+        byline: "By Forbes Asia",
         url: "https://www.forbesindia.com/leadership/asias-power-businesswomen-20-hard-charging-achievers-article/3001459",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -3015,6 +3086,7 @@
         category: "billionaires",
         categoryLabel: "Billionaires",
         title: "The great wealth drift: How wealthy families are reinventing their businesses",
+        byline: "By Forbes India",
         url: "https://www.forbesindia.com/billionaires/the-great-wealth-drift-how-wealthy-families-are-reinventing-their-businesses-article/3001668",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/The-great-wealth-drift-Cover-of-the-day-1200X900-2026-12-88aad1ab419f97d262d348e90e8dfb53.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -3022,6 +3094,7 @@
         category: "entertainment",
         categoryLabel: "Entertainment",
         title: "From Harry Potter to Pride and Prejudice: Books adapted into films and series",
+        byline: "By Samidha Jain",
         url: "https://www.forbesindia.com/life/entertainment/from-harry-potter-to-pride-and-prejudice-books-adapted-into-films-and-series-article/3001990",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=320,aspect=fit,type=normal"
       },
@@ -3029,6 +3102,7 @@
         category: "tech",
         categoryLabel: "Tech",
         title: "AI now smarter than humans in some ways, says Sam Altman. Should it be capped?",
+        byline: "By Forbes India",
         url: "https://www.forbesindia.com/business/tech/ai-now-smarter-than-humans-in-some-ways-says-sam-altman-should-it-be-capped-article/3002009",
         img: "https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=320,aspect=fit,type=normal"
       }
@@ -3088,6 +3162,7 @@
             <div class="meta-left"><span class="meta-category">${story.categoryLabel}</span></div>
           </div>
           <a href="${story.url}" class="story-title">${story.title}</a>
+          <span class="story-byline">${story.byline || "By Forbes India"}</span>
         </div>
       `;
 
