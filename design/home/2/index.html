@@ -1665,52 +1665,16 @@
       }
     }
 
-    /* ── Category Widgets Showcase (After Immersives) ── */
+    /* ── Economist Magazine Index Category Widgets (After Immersives) ── */
     .cat-showcase {
       margin-top: 32px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 30px;
     }
 
     .cat-widget {
       width: 100%;
-    }
-
-    /* 1) Business & Leadership: 1 Lead + 3 Mini Stack + 4-item bottom list */
-    .cw-lead-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .cw-lead-card {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .cw-lead-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background-color: #eceae4;
-      margin-bottom: 8px;
-    }
-
-    .cw-lead-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .cw-lead-card:hover .cw-lead-thumb img {
-      transform: scale(1.03);
     }
 
     .cw-kicker {
@@ -1720,73 +1684,51 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent-grey);
-      margin-bottom: 3px;
-    }
-
-    .cw-lead-title {
-      font-family: var(--font-editorial);
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.26;
-      color: var(--text-primary);
       margin-bottom: 4px;
+      display: block;
     }
 
-    .cw-lead-card:hover .cw-lead-title {
-      text-decoration: underline;
+    /* Economist 3-Column Uniform Grid (Business, Leadership, Life, Billionaires) */
+    .econ-grid-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
     }
 
-    .cw-byline {
-      font-family: var(--font-ui);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .cw-mini-stack {
+    .econ-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .cw-mini-item {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border-light);
       text-decoration: none;
       color: inherit;
     }
 
-    .cw-mini-item:first-child {
-      padding-top: 0;
-    }
-
-    .cw-mini-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .cw-mini-thumb {
-      width: 84px;
+    .econ-thumb {
+      width: 100%;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      flex-shrink: 0;
       background-color: #eceae4;
+      margin-bottom: 8px;
     }
 
-    .cw-mini-thumb img {
+    .econ-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.25s ease;
     }
 
-    .cw-mini-title {
+    .econ-card:hover .econ-thumb img {
+      transform: scale(1.03);
+    }
+
+    .econ-card-title {
       font-family: var(--font-editorial);
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1.26;
+      line-height: 1.28;
       color: var(--text-primary);
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -1794,19 +1736,18 @@
       overflow: hidden;
     }
 
-    .cw-mini-item:hover .cw-mini-title {
+    .econ-card:hover .econ-card-title {
       text-decoration: underline;
     }
 
-    .cw-compact-list {
+    .econ-grid-text {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 20px;
-      padding-top: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 18px;
     }
 
-    .cw-list-link {
-      padding: 8px 0;
+    .econ-text-item {
+      padding: 12px 0;
       border-bottom: 1px solid var(--border-light);
       text-decoration: none;
       color: inherit;
@@ -1815,19 +1756,117 @@
       gap: 2px;
     }
 
-    .cw-list-title {
+    .econ-text-title {
       font-family: var(--font-editorial);
       font-size: 13.5px;
       font-weight: 700;
       line-height: 1.3;
       color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .cw-list-link:hover .cw-list-title {
+    .econ-text-item:hover .econ-text-title {
       text-decoration: underline;
     }
 
-    /* 2) Life: 4x2 Visual Card Grid */
+    /* Thought Leadership: 2-Column Author-Avatar Hairline Rows */
+    .cw-row-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .cw-tl-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-light);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .cw-tl-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: #eceae4;
+      border: 1px solid #dcdcdc;
+    }
+
+    .cw-tl-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cw-tl-title {
+      font-family: var(--font-editorial);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text-primary);
+    }
+
+    .cw-tl-row:hover .cw-tl-title {
+      text-decoration: underline;
+    }
+
+    /* News by Numbers: Large Thumbnail Graphic-Story Grid (Plain Headlines) */
+    .nbn-large-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .nbn-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nbn-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #eceae4;
+      margin-bottom: 8px;
+    }
+
+    .nbn-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .nbn-card:hover .nbn-thumb img {
+      transform: scale(1.03);
+    }
+
+    .nbn-title {
+      font-family: var(--font-editorial);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .nbn-card:hover .nbn-title {
+      text-decoration: underline;
+    }
+
+    /* Photogallery & Videos: 4x2 Media Grids (Kept as-is) */
     .cw-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1878,123 +1917,6 @@
       text-decoration: underline;
     }
 
-    /* 3) Billionaires & Thought Leadership: 2x4 Horizontal Compact Rows */
-    .cw-row-2col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 20px;
-    }
-
-    .cw-row-card {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-light);
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .cw-row-thumb {
-      width: 88px;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #eceae4;
-    }
-
-    .cw-row-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cw-row-title {
-      font-family: var(--font-editorial);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--text-primary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .cw-row-card:hover .cw-row-title {
-      text-decoration: underline;
-    }
-
-    .cw-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #eceae4;
-      border: 1px solid #dcdcdc;
-    }
-
-    .cw-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* 4) News by Numbers: 4x2 Data Stat Tiles */
-    .cw-stat-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .cw-stat-card {
-      background-color: var(--bg-subtle);
-      border: 1px solid #e0e0e0;
-      border-top: 2px solid var(--border-dark);
-      border-radius: var(--radius-sm);
-      padding: 10px 11px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .cw-stat-card:hover {
-      background-color: #ffffff;
-      border-color: var(--border-dark);
-    }
-
-    .cw-stat-num {
-      font-family: var(--font-ui);
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--text-primary);
-    }
-
-    .cw-stat-label {
-      font-family: var(--font-editorial);
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .cw-stat-card:hover .cw-stat-label {
-      text-decoration: underline;
-      color: var(--text-primary);
-    }
-
-    /* 5) Photogallery & Videos: Media Badges */
     .cw-media-badge {
       position: absolute;
       bottom: 6px;
@@ -2040,367 +1962,27 @@
       margin-left: 2px;
     }
 
-    /* ── Redesigned Category Widget Layouts (Compact & Distinct) ── */
-    /* 1) Business: 2-col featured strip + hairline ledger */
-    .cw-feat-2col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .cw-feat-card {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .cw-feat-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background-color: #eceae4;
-      margin-bottom: 7px;
-    }
-
-    .cw-feat-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .cw-feat-card:hover .cw-feat-thumb img {
-      transform: scale(1.03);
-    }
-
-    .cw-feat-title {
-      font-family: var(--font-editorial);
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-primary);
-    }
-
-    .cw-feat-card:hover .cw-feat-title {
-      text-decoration: underline;
-    }
-
-    /* 2) Leadership: Horizontal Spotlight + Numbered Reads + Mini Rail */
-    .cw-leadership-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .cw-numbered-list {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .cw-num-item {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border-light);
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .cw-num-item:first-child {
-      padding-top: 0;
-    }
-
-    .cw-num-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .cw-num-idx {
-      font-family: var(--font-ui);
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.1;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-      width: 24px;
-    }
-
-    .cw-num-title {
-      font-family: var(--font-editorial);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--text-primary);
-    }
-
-    .cw-num-item:hover .cw-num-title {
-      text-decoration: underline;
-    }
-
-    .cw-mini-rail {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding-top: 12px;
-    }
-
-    .cw-rail-card {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      text-decoration: none;
-      color: inherit;
-      padding-right: 10px;
-      border-right: 1px solid var(--border-light);
-    }
-
-    .cw-rail-card:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-
-    .cw-rail-title {
-      font-family: var(--font-editorial);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.26;
-      color: var(--text-primary);
-    }
-
-    .cw-rail-card:hover .cw-rail-title {
-      text-decoration: underline;
-    }
-
-    /* 3) Life: Magazine Mosaic (1 Tall + 2x2) + Bottom 4-Up Micro Row */
-    .cw-life-mosaic {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .cw-life-subgrid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .cw-life-micro {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding-top: 12px;
-    }
-
-    .cw-micro-card {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .cw-micro-thumb {
-      width: 58px;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #eceae4;
-    }
-
-    .cw-micro-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cw-micro-title {
-      font-family: var(--font-editorial);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.22;
-      color: var(--text-primary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .cw-micro-card:hover .cw-micro-title {
-      text-decoration: underline;
-    }
-
-    /* 4) Billionaires: 2 Mini Feature Cards + 2-Col Rich-List Table */
-    .cw-rich-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border-light);
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .cw-rich-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #eceae4;
-      border: 1px solid #dcdcdc;
-    }
-
-    .cw-rich-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* 5) Thought Leadership: 2x4 Typographic Masthead Cards */
-    .cw-tl-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .cw-tl-card {
-      background-color: var(--bg-subtle);
-      border: 1px solid #e4e4e7;
-      border-top: 2px solid var(--border-dark);
-      padding: 10px 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .cw-tl-card:hover {
-      background-color: #ffffff;
-      border-color: var(--border-dark);
-    }
-
-    .cw-tl-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #eceae4;
-      border: 1px solid #d4d4d8;
-    }
-
-    .cw-tl-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cw-tl-title {
-      font-family: var(--font-editorial);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.26;
-      color: var(--text-primary);
-    }
-
-    .cw-tl-card:hover .cw-tl-title {
-      text-decoration: underline;
-    }
-
-    /* 6) News by Numbers: High-Density 2-Col Data Ledger */
-    .cw-ledger-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 20px;
-    }
-
-    .cw-ledger-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border-light);
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .cw-ledger-stat {
-      width: 76px;
-      flex-shrink: 0;
-      text-align: right;
-      font-family: var(--font-ui);
-      font-size: 16px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
-      padding-right: 10px;
-      border-right: 2px solid var(--border-dark);
-    }
-
-    .cw-ledger-label {
-      font-family: var(--font-editorial);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-secondary);
-    }
-
-    .cw-ledger-row:hover .cw-ledger-label {
-      text-decoration: underline;
-      color: var(--text-primary);
-    }
-
     @media (max-width: 960px) {
       .cat-showcase {
         order: 9;
         width: 100%;
         margin-top: 28px;
       }
-      .cw-grid-4,
-      .cw-stat-grid {
+      .econ-grid-top,
+      .econ-grid-text {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .cw-life-micro {
+      .cw-grid-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 640px) {
-      .cw-lead-split,
-      .cw-compact-list,
+      .econ-grid-top,
+      .econ-grid-text,
       .cw-row-2col,
-      .cw-feat-2col,
-      .cw-leadership-top,
-      .cw-life-mosaic,
-      .cw-tl-grid,
-      .cw-ledger-grid,
-      .cw-mini-rail {
+      .nbn-large-grid {
         grid-template-columns: 1fr;
-      }
-      .cw-rail-card {
-        border-right: none;
-        padding-right: 0;
-        padding-bottom: 8px;
-        border-bottom: 1px solid var(--border-light);
-      }
-      .cw-rail-card:last-child {
-        border-bottom: none;
       }
     }
   </style>
@@ -2842,9 +2424,9 @@
           </div>
         </section>
 
-        <!-- 6. Category Widgets Showcase (After Immersives) -->
+        <!-- 6. Category Widgets Showcase — Economist Magazine Index Style -->
         <div class="cat-showcase" aria-label="Category Highlights">
-          <!-- BUSINESS (2-Col Featured Strip + 2-Col Hairline Ledger = 8) -->
+          <!-- BUSINESS (3-Col Thumbnails + 3-Col Text Hairlines = 9) -->
           <section class="cat-widget" aria-label="Business">
             <header class="category-header">
               <h2 class="category-title">Business</h2>
@@ -2853,29 +2435,34 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path></svg>
               </a>
             </header>
-            <div class="cw-feat-2col">
-              <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="cw-feat-card">
-                <div class="cw-feat-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Ajay-SinghSpicejetFeb25235BG-2026-12-c5c202a1d74e79b435d85ca607cc5cc2.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="" /></div>
+            <div class="econ-grid-top">
+              <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Ajay-SinghSpicejetFeb25235BG-2026-12-c5c202a1d74e79b435d85ca607cc5cc2.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
                 <span class="cw-kicker">Aviation</span>
-                <h3 class="cw-feat-title">SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority</h3>
+                <h3 class="econ-card-title">SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority</h3>
               </a>
-              <a href="https://www.forbesindia.com/business/retail-and-ecommerce/how-blinkit-is-catching-up-with-dmart-in-quarterly-revenue-article/3002104" class="cw-feat-card">
-                <div class="cw-feat-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="" /></div>
+              <a href="https://www.forbesindia.com/business/retail-and-ecommerce/how-blinkit-is-catching-up-with-dmart-in-quarterly-revenue-article/3002104" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
                 <span class="cw-kicker">Retail</span>
-                <h3 class="cw-feat-title">How Blinkit is catching up with DMart in quarterly revenue</h3>
+                <h3 class="econ-card-title">How Blinkit is catching up with DMart in quarterly revenue</h3>
+              </a>
+              <a href="https://www.forbesindia.com/business/markets/sebi-widens-markets-access-overhauls-sme-ipo-rules-fpi-norms-article/3001948" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/20261127T094145Z947131504RC29WOA97TQURTRMADP3APLAPOLLOTUBESTATASTEELSEBI-1BG-2026-12-707263e9a5f3dd3f78c4a95ca714d58c.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
+                <span class="cw-kicker">Markets</span>
+                <h3 class="econ-card-title">Sebi widens markets access, overhauls SME IPO rules &amp; FPI norms</h3>
               </a>
             </div>
-            <div class="cw-compact-list">
-              <a href="https://www.forbesindia.com/business/markets/sebi-widens-markets-access-overhauls-sme-ipo-rules-fpi-norms-article/3001948" class="cw-list-link"><span class="cw-kicker">Markets</span><span class="cw-list-title">Sebi widens markets access, overhauls SME IPO rules &amp; FPI norms</span></a>
-              <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="cw-list-link"><span class="cw-kicker">Tech</span><span class="cw-list-title">Beyond the Meta outage: The cybersecurity risks businesses must watch</span></a>
-              <a href="https://www.forbesindia.com/business" class="cw-list-link"><span class="cw-kicker">Cross Border</span><span class="cw-list-title">High Stakes: From gaming sites to insurance</span></a>
-              <a href="https://www.forbesindia.com/business" class="cw-list-link"><span class="cw-kicker">Tech</span><span class="cw-list-title">AI now smarter than humans in some ways, says Sam Altman</span></a>
-              <a href="https://www.forbesindia.com/business" class="cw-list-link"><span class="cw-kicker">Aviation</span><span class="cw-list-title">Mumbai airport slot dispute: What it means for airlines</span></a>
-              <a href="https://www.forbesindia.com/business" class="cw-list-link"><span class="cw-kicker">Startups</span><span class="cw-list-title">India's 1,000 drone startups raise $926 million: Can they scale?</span></a>
+            <div class="econ-grid-text">
+              <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="econ-text-item"><span class="cw-kicker">Tech</span><span class="econ-text-title">Beyond the Meta outage: The cybersecurity risks businesses must watch</span></a>
+              <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="econ-text-item"><span class="cw-kicker">Cross Border</span><span class="econ-text-title">High Stakes: From gaming sites to insurance</span></a>
+              <a href="https://www.forbesindia.com/business/tech/ai-now-smarter-than-humans-in-some-ways-says-sam-altman-should-it-be-capped-article/3002009" class="econ-text-item"><span class="cw-kicker">AI</span><span class="econ-text-title">AI now smarter than humans in some ways, says Sam Altman</span></a>
+              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="cw-kicker">Aviation</span><span class="econ-text-title">Mumbai airport slot dispute: What it means for airlines</span></a>
+              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="cw-kicker">Startups</span><span class="econ-text-title">India's 1,000 drone startups raise $926 million: Can they scale?</span></a>
+              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="cw-kicker">Economy</span><span class="econ-text-title">India-US trade deal: Key implications for exporters</span></a>
             </div>
           </section>
 
-          <!-- LEADERSHIP (Spotlight + Numbered Reads + 3-Item Mini Rail = 8) -->
+          <!-- LEADERSHIP (3-Col Thumbnails + 3-Col Text Hairlines = 9) -->
           <section class="cat-widget" aria-label="Leadership">
             <header class="category-header">
               <h2 class="category-title">Leadership</h2>
@@ -2884,42 +2471,34 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path></svg>
               </a>
             </header>
-            <div class="cw-leadership-top">
-              <a href="https://www.forbesindia.com/leadership/am-naik-a-lifetime-of-building-lt-an-institution-that-stands-tall-article/3001728" class="cw-lead-card">
-                <div class="cw-lead-thumb">
-                  <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/A-M-NaikMXbg-2026-12-60e5690326f9b0de8381bba86246ed01.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="" />
-                </div>
+            <div class="econ-grid-top">
+              <a href="https://www.forbesindia.com/leadership/am-naik-a-lifetime-of-building-lt-an-institution-that-stands-tall-article/3001728" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/A-M-NaikMXbg-2026-12-60e5690326f9b0de8381bba86246ed01.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
                 <span class="cw-kicker">Profile</span>
-                <h3 class="cw-lead-title">AM Naik: A lifetime of building L&amp;T, an institution that stands tall</h3>
-                <span class="cw-byline">By Forbes India</span>
+                <h3 class="econ-card-title">AM Naik: A lifetime of building L&amp;T, an institution that stands tall</h3>
               </a>
-              <div class="cw-numbered-list">
-                <a href="https://www.forbesindia.com/leadership/asias-power-businesswomen-20-hard-charging-achievers-article/3001459" class="cw-num-item">
-                  <span class="cw-num-idx">01</span>
-                  <div><span class="cw-kicker">Women Leaders</span><div class="cw-num-title">Asia’s Power Businesswomen: 20 Hard-charging achievers</div></div>
-                </a>
-                <a href="https://www.forbesindia.com/leadership" class="cw-num-item">
-                  <span class="cw-num-idx">02</span>
-                  <div><span class="cw-kicker">Strategy</span><div class="cw-num-title">Seven business trends for 2027 every CEO should track</div></div>
-                </a>
-                <a href="https://www.forbesindia.com/leadership" class="cw-num-item">
-                  <span class="cw-num-idx">03</span>
-                  <div><span class="cw-kicker">Next-Gen</span><div class="cw-num-title">How Varun Jaipuria is scaling Varun Beverages globally</div></div>
-                </a>
-                <a href="https://www.forbesindia.com/leadership" class="cw-num-item">
-                  <span class="cw-num-idx">04</span>
-                  <div><span class="cw-kicker">Boardroom</span><div class="cw-num-title">How succession planning is evolving at family conglomerates</div></div>
-                </a>
-              </div>
+              <a href="https://www.forbesindia.com/leadership/asias-power-businesswomen-20-hard-charging-achievers-article/3001459" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
+                <span class="cw-kicker">Women Leaders</span>
+                <h3 class="econ-card-title">Asia’s Power Businesswomen: 20 Hard-charging achievers</h3>
+              </a>
+              <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
+                <span class="cw-kicker">Strategy</span>
+                <h3 class="econ-card-title">Seven business trends for 2027 every CEO should track</h3>
+              </a>
             </div>
-            <div class="cw-mini-rail">
-              <a href="https://www.forbesindia.com/leadership" class="cw-rail-card"><span class="cw-kicker">Management</span><span class="cw-rail-title">Balancing profitability and speed in quick commerce</span></a>
-              <a href="https://www.forbesindia.com/leadership" class="cw-rail-card"><span class="cw-kicker">Policy</span><span class="cw-rail-title">What new FPI and SME IPO rules mean for founders</span></a>
-              <a href="https://www.forbesindia.com/leadership" class="cw-rail-card"><span class="cw-kicker">Founders</span><span class="cw-rail-title">Building resilient deep-tech supply chains in India</span></a>
+            <div class="econ-grid-text">
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Next-Gen</span><span class="econ-text-title">How Varun Jaipuria is scaling Varun Beverages globally</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Boardroom</span><span class="econ-text-title">How succession planning is evolving at family conglomerates</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Management</span><span class="econ-text-title">Balancing profitability and speed in quick commerce</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Policy</span><span class="econ-text-title">What new FPI and SME IPO rules mean for founders</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Founders</span><span class="econ-text-title">Building resilient deep-tech supply chains in India</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Culture</span><span class="econ-text-title">Why hybrid work policies are shifting again in 2026</span></a>
             </div>
           </section>
 
-          <!-- LIFE (Magazine Mosaic: 1 Tall + 2x2 + Bottom 4-Up Micro Row = 9) -->
+          <!-- LIFE (3-Col Thumbnails + 3-Col Text Hairlines = 9) -->
           <section class="cat-widget" aria-label="Life">
             <header class="category-header">
               <h2 class="category-title">Life</h2>
@@ -2928,55 +2507,34 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path></svg>
               </a>
             </header>
-            <div class="cw-life-mosaic">
-              <a href="https://www.forbesindia.com/life/entertainment/harry-potter-the-boy-who-lives-on-article/3002010" class="cw-lead-card">
-                <div class="cw-lead-thumb">
-                  <img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/HARRYPOTTER1200X900-2026-12-918c44910d6c84ed381b622eebb15b8c.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="" />
-                </div>
+            <div class="econ-grid-top">
+              <a href="https://www.forbesindia.com/life/entertainment/harry-potter-the-boy-who-lives-on-article/3002010" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/HARRYPOTTER1200X900-2026-12-918c44910d6c84ed381b622eebb15b8c.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
                 <span class="cw-kicker">Entertainment</span>
-                <h3 class="cw-lead-title">Harry Potter: The boy who lives on</h3>
-                <span class="cw-byline">By Samidha Jain</span>
+                <h3 class="econ-card-title">Harry Potter: The boy who lives on</h3>
               </a>
-              <div class="cw-life-subgrid">
-                <a href="https://www.forbesindia.com/life" class="cw-grid-card">
-                  <div class="cw-grid-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" /></div>
-                  <span class="cw-kicker">Cinema</span><div class="cw-grid-title">Varun Dhawan on cinema and ambition</div>
-                </a>
-                <a href="https://www.forbesindia.com/life" class="cw-grid-card">
-                  <div class="cw-grid-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/gta6-2026-11-aac4e9ecda6022591082003d33ccf55b.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" /></div>
-                  <span class="cw-kicker">Gaming</span><div class="cw-grid-title">GTA VI: Inside the global frenzy</div>
-                </a>
-                <a href="https://www.forbesindia.com/life" class="cw-grid-card">
-                  <div class="cw-grid-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/dhoni-2026-11-4542203504e7d65fbb7ed4d170bae1f4.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" /></div>
-                  <span class="cw-kicker">Sports</span><div class="cw-grid-title">MS Dhoni's storied IPL career</div>
-                </a>
-                <a href="https://www.forbesindia.com/life" class="cw-grid-card">
-                  <div class="cw-grid-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/Showstoppers-2026-The-making-of-the-issue-2026-11-af7fb6b6e4ec85ab00c9dc6288dbc28e.jpg?im=Resize,width=320,aspect=fit,type=normal" alt="" /></div>
-                  <span class="cw-kicker">Arts</span><div class="cw-grid-title">Showstoppers 2026: Making of the issue</div>
-                </a>
-              </div>
+              <a href="https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
+                <span class="cw-kicker">Cinema</span>
+                <h3 class="econ-card-title">Varun Dhawan on cinema, business and ambition</h3>
+              </a>
+              <a href="https://www.forbesindia.com/life" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/gta6-2026-11-aac4e9ecda6022591082003d33ccf55b.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
+                <span class="cw-kicker">Gaming</span>
+                <h3 class="econ-card-title">GTA VI: Inside the global frenzy</h3>
+              </a>
             </div>
-            <div class="cw-life-micro">
-              <a href="https://www.forbesindia.com/life" class="cw-micro-card">
-                <div class="cw-micro-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/CollageBG-2026-12-de6a65f6b0e65ca7d7704b15cbb5d0fd.jpg?im=Resize,width=200,aspect=fit,type=normal" alt="" /></div>
-                <div class="cw-micro-title">From books to blockbuster series</div>
-              </a>
-              <a href="https://www.forbesindia.com/life" class="cw-micro-card">
-                <div class="cw-micro-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=200,aspect=fit,type=normal" alt="" /></div>
-                <div class="cw-micro-title">Why AI companions reshape friendship</div>
-              </a>
-              <a href="https://www.forbesindia.com/life" class="cw-micro-card">
-                <div class="cw-micro-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=200,aspect=fit,type=normal" alt="" /></div>
-                <div class="cw-micro-title">Top luxury escapes this winter</div>
-              </a>
-              <a href="https://www.forbesindia.com/life" class="cw-micro-card">
-                <div class="cw-micro-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DroneCover-of-the-day-1200X900-2026-12-d90292bff334fd9c83986615ef73636a.jpg?im=Resize,width=200,aspect=fit,type=normal" alt="" /></div>
-                <div class="cw-micro-title">Gadgets &amp; gear defining 2027</div>
-              </a>
+            <div class="econ-grid-text">
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Sports</span><span class="econ-text-title">MS Dhoni's storied IPL career in perspective</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Arts</span><span class="econ-text-title">Showstoppers 2026: The making of the issue</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Books</span><span class="econ-text-title">From Harry Potter to Pride and Prejudice: Books on screen</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Culture</span><span class="econ-text-title">Why AI companions are reshaping modern friendship</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Travel</span><span class="econ-text-title">Top luxury escapes worth booking this winter</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Tech &amp; Life</span><span class="econ-text-title">Gadgets &amp; gear defining 2027</span></a>
             </div>
           </section>
 
-          <!-- BILLIONAIRES (2 Mini Feature Cards + 2-Col Rich-List Table = 8) -->
+          <!-- BILLIONAIRES (3-Col Thumbnails + 3-Col Text Hairlines = 9) -->
           <section class="cat-widget" aria-label="Billionaires">
             <header class="category-header">
               <h2 class="category-title">Billionaires</h2>
@@ -2985,47 +2543,34 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path></svg>
               </a>
             </header>
-            <div class="cw-feat-2col">
-              <a href="https://www.forbesindia.com/billionaires/indias-billionaire-economy-how-the-rich-list-has-been-quietly-rebuilt-article/3001685" class="cw-feat-card">
-                <div class="cw-feat-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="" /></div>
+            <div class="econ-grid-top">
+              <a href="https://www.forbesindia.com/billionaires/indias-billionaire-economy-how-the-rich-list-has-been-quietly-rebuilt-article/3001685" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
                 <span class="cw-kicker">Rich List</span>
-                <h3 class="cw-feat-title">India's billionaire economy: How the Rich List has been quietly rebuilt</h3>
+                <h3 class="econ-card-title">India's billionaire economy: How the Rich List has been quietly rebuilt</h3>
               </a>
-              <a href="https://www.forbesindia.com/billionaires/the-great-wealth-drift-how-wealthy-families-are-reinventing-their-businesses-article/3001668" class="cw-feat-card">
-                <div class="cw-feat-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/The-great-wealth-drift-Cover-of-the-day-1200X900-2026-12-88aad1ab419f97d262d348e90e8dfb53.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="" /></div>
+              <a href="https://www.forbesindia.com/billionaires/the-great-wealth-drift-how-wealthy-families-are-reinventing-their-businesses-article/3001668" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/The-great-wealth-drift-Cover-of-the-day-1200X900-2026-12-88aad1ab419f97d262d348e90e8dfb53.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
                 <span class="cw-kicker">Family Offices</span>
-                <h3 class="cw-feat-title">The great wealth drift: How wealthy families are reinventing businesses</h3>
+                <h3 class="econ-card-title">The great wealth drift: How wealthy families are reinventing businesses</h3>
+              </a>
+              <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="econ-card">
+                <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/58-FA1026-1-2026-12-6f711653613e1164879b192c27f3ae3a.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
+                <span class="cw-kicker">Wealth</span>
+                <h3 class="econ-card-title">How Varun Jaipuria is scaling Varun Beverages across new markets</h3>
               </a>
             </div>
-            <div class="cw-row-2col">
-              <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="cw-rich-row">
-                <div class="cw-rich-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/58-FA1026-1-2026-12-6f711653613e1164879b192c27f3ae3a.jpg?im=Resize,width=160,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Wealth</span><div class="cw-row-title">How Varun Jaipuria is scaling Varun Beverages</div></div>
-              </a>
-              <a href="https://www.forbesindia.com/billionaires" class="cw-rich-row">
-                <div class="cw-rich-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/43-FA0826-2026-12-0bfc779f13b908e84b79e0cd1e7d0842.jpg?im=Resize,width=160,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Global</span><div class="cw-row-title">High Stakes: From gaming sites to insurance empires</div></div>
-              </a>
-              <a href="https://www.forbesindia.com/billionaires" class="cw-rich-row">
-                <div class="cw-rich-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/A-M-NaikMXbg-2026-12-60e5690326f9b0de8381bba86246ed01.jpg?im=Resize,width=160,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Legacy</span><div class="cw-row-title">Inside India's most enduring industrial wealth builders</div></div>
-              </a>
-              <a href="https://www.forbesindia.com/billionaires" class="cw-rich-row">
-                <div class="cw-rich-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=160,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Self-Made</span><div class="cw-row-title">Asia's richest self-made women reshaping capital</div></div>
-              </a>
-              <a href="https://www.forbesindia.com/billionaires" class="cw-rich-row">
-                <div class="cw-rich-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/20261127T094145Z947131504RC29WOA97TQURTRMADP3APLAPOLLOTUBESTATASTEELSEBI-1BG-2026-12-707263e9a5f3dd3f78c4a95ca714d58c.jpg?im=Resize,width=160,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Markets</span><div class="cw-row-title">How 2026 IPOs minted India's newest billionaires</div></div>
-              </a>
-              <a href="https://www.forbesindia.com/billionaires" class="cw-rich-row">
-                <div class="cw-rich-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DroneCover-of-the-day-1200X900-2026-12-d90292bff334fd9c83986615ef73636a.jpg?im=Resize,width=160,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Deep Tech</span><div class="cw-row-title">Billionaire bets on India's drone ecosystem</div></div>
-              </a>
+            <div class="econ-grid-text">
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Global</span><span class="econ-text-title">High Stakes: From gaming sites to insurance empires</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Legacy</span><span class="econ-text-title">Inside India's most enduring industrial wealth builders</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Self-Made</span><span class="econ-text-title">Asia's richest self-made women reshaping capital</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Markets</span><span class="econ-text-title">How 2026 IPOs minted India's newest billionaires</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Deep Tech</span><span class="econ-text-title">Billionaire bets on India's drone ecosystem</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Philanthropy</span><span class="econ-text-title">Where India's wealthiest families are donating in 2026</span></a>
             </div>
           </section>
 
-          <!-- THOUGHT LEADERSHIP (2x4 Typographic Masthead Grid = 8) -->
+          <!-- THOUGHT LEADERSHIP (2-Column Author-Avatar Hairline Rows = 8) -->
           <section class="cat-widget" aria-label="Thought Leadership">
             <header class="category-header">
               <h2 class="category-title">Thought Leadership</h2>
@@ -3034,43 +2579,43 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path></svg>
               </a>
             </header>
-            <div class="cw-tl-grid">
-              <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="cw-tl-card">
+            <div class="cw-row-2col">
+              <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
                 <div><span class="cw-kicker">IESE Business School</span><div class="cw-tl-title">Seven business trends for 2027</div></div>
               </a>
-              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-card">
+              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
                 <div><span class="cw-kicker">Opinion</span><div class="cw-tl-title">The allure of using AI chatbots to replace friend and guide</div></div>
               </a>
-              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-card">
+              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
                 <div><span class="cw-kicker">Cybersecurity</span><div class="cw-tl-title">Building digital resilience beyond cloud outages</div></div>
               </a>
-              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-card">
+              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/trade-deal-2026-12-46a746fc7a81d56ab3f010e26461294e.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
                 <div><span class="cw-kicker">Global Trade</span><div class="cw-tl-title">What bilateral trade corridors mean for Indian exporters</div></div>
               </a>
-              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-card">
+              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/internet-security-2026-12-2538f0457fe7545ba0ab2388ee967b87.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
                 <div><span class="cw-kicker">Tech Policy</span><div class="cw-tl-title">Preparing enterprise encryption for the post-quantum era</div></div>
               </a>
-              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-card">
+              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/Showstoppers-2026-The-making-of-the-issue-2026-11-af7fb6b6e4ec85ab00c9dc6288dbc28e.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
                 <div><span class="cw-kicker">Climate</span><div class="cw-tl-title">Financing the transition: Lessons from climate summits</div></div>
               </a>
-              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-card">
+              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
                 <div><span class="cw-kicker">Consumer</span><div class="cw-tl-title">Unit economics of 10-minute delivery at national scale</div></div>
               </a>
-              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-card">
+              <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
                 <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/coal-mine-2026-12-cb7d8e8aa6d57c81a4273854c5d41aea.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Energy</span><div class="cw-tl-title">Safety, automation and the future of India's mining sector</div></div>
+                <div><span class="cw-kicker">Energy</span><span class="cw-tl-title">Safety, automation and the future of India's mining sector</span></div>
               </a>
             </div>
           </section>
 
-          <!-- NEWS BY NUMBERS (High-Density 2-Column Data Ledger = 8) -->
+          <!-- NEWS BY NUMBERS (Large Graphic-Story Thumbnails, Plain Headlines = 6) -->
           <section class="cat-widget" aria-label="News by Numbers">
             <header class="category-header">
               <h2 class="category-title">News by Numbers</h2>
@@ -3079,38 +2624,30 @@
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 7.2H10.5V4L15 8L10.5 12V8.8H1Z"></path></svg>
               </a>
             </header>
-            <div class="cw-ledger-grid">
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">1,000+</span>
-                <span class="cw-ledger-label">Drone startups now operating across India</span>
+            <div class="nbn-large-grid">
+              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
+                <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DroneCover-of-the-day-1200X900-2026-12-d90292bff334fd9c83986615ef73636a.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="India's drone startup boom" /></div>
+                <div class="nbn-title">Drone startups now operating across India and total funding raised</div>
               </a>
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">$926M</span>
-                <span class="cw-ledger-label">Total funding raised by Indian drone startups</span>
+              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
+                <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="Quick commerce revenue growth" /></div>
+                <div class="nbn-title">How quick-commerce quarterly revenue compares with traditional retail</div>
               </a>
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">20</span>
-                <span class="cw-ledger-label">Achievers on Asia's Power Businesswomen list</span>
+              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
+                <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="India's billionaire economy" /></div>
+                <div class="nbn-title">Inside India's billionaire economy and how the Rich List evolved</div>
               </a>
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">7</span>
-                <span class="cw-ledger-label">Key business trends projected for 2027</span>
+              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
+                <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/20261127T094145Z947131504RC29WOA97TQURTRMADP3APLAPOLLOTUBESTATASTEELSEBI-1BG-2026-12-707263e9a5f3dd3f78c4a95ca714d58c.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="SME IPO and FPI reforms" /></div>
+                <div class="nbn-title">Key market access changes under Sebi's new SME IPO and FPI norms</div>
               </a>
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">10 min</span>
-                <span class="cw-ledger-label">Average quick-commerce delivery benchmark</span>
+              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
+                <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/trade-deal-2026-12-46a746fc7a81d56ab3f010e26461294e.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="India-US trade deal" /></div>
+                <div class="nbn-title">Mapping India-US bilateral trade flows and key export sectors</div>
               </a>
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">2026</span>
-                <span class="cw-ledger-label">Year Sebi overhauled SME IPO &amp; FPI norms</span>
-              </a>
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">3</span>
-                <span class="cw-ledger-label">Curated newsletters launched for readers</span>
-              </a>
-              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="cw-ledger-row">
-                <span class="cw-ledger-stat">100+</span>
-                <span class="cw-ledger-label">Billionaires tracked in India's Rich List</span>
+              <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
+                <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="Asia's Power Businesswomen" /></div>
+                <div class="nbn-title">Breakdown of sectors led by Asia's Power Businesswomen in 2026</div>
               </a>
             </div>
           </section>
