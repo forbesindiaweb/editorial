@@ -1696,6 +1696,101 @@
       margin-top: 4px;
       display: block;
     }
+
+    /* Economist Magazine Index: 3-Col Thumbnails + 3-Col Hairline Text Grid */
+    .econ-grid-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .econ-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .econ-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: #eceae4;
+      margin-bottom: 8px;
+    }
+
+    .econ-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .econ-card:hover .econ-thumb img {
+      transform: scale(1.03);
+    }
+
+    .econ-card-title {
+      font-family: var(--font-editorial);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .econ-card:hover .econ-card-title {
+      text-decoration: underline;
+    }
+
+    .econ-grid-text {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 18px;
+      row-gap: 0;
+    }
+
+    .econ-text-item {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .econ-text-title {
+      font-family: var(--font-editorial);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .econ-text-item:hover .econ-text-title {
+      text-decoration: underline;
+    }
+
+    /* Thought Leadership: 2-Column 4:3 Thumbnail Rows */
+    .cw-row-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 22px;
+      row-gap: 0;
+    }
+
+    .cw-tl-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+      text-decoration: none;
+      color: inherit;
+    }
+
     .cw-tl-avatar {
       width: 84px;
       aspect-ratio: 4 / 3;
