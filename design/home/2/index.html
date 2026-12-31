@@ -1688,115 +1688,22 @@
       display: block;
     }
 
-    /* Economist 3-Column Uniform Grid (Business, Leadership, Life, Billionaires) */
-    .econ-grid-top {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .econ-card {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .econ-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background-color: #eceae4;
-      margin-bottom: 8px;
-    }
-
-    .econ-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .cw-byline {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 4px;
       display: block;
-      transition: transform 0.25s ease;
     }
-
-    .econ-card:hover .econ-thumb img {
-      transform: scale(1.03);
-    }
-
-    .econ-card-title {
-      font-family: var(--font-editorial);
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--text-primary);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .econ-card:hover .econ-card-title {
-      text-decoration: underline;
-    }
-
-    .econ-grid-text {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 18px;
-    }
-
-    .econ-text-item {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-light);
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .econ-text-title {
-      font-family: var(--font-editorial);
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text-primary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .econ-text-item:hover .econ-text-title {
-      text-decoration: underline;
-    }
-
-    /* Thought Leadership: 2-Column Author-Avatar Hairline Rows */
-    .cw-row-2col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 24px;
-    }
-
-    .cw-tl-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border-light);
-      text-decoration: none;
-      color: inherit;
-    }
-
     .cw-tl-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+      width: 84px;
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
       overflow: hidden;
       flex-shrink: 0;
       background-color: #eceae4;
-      border: 1px solid #dcdcdc;
+      border: 1px solid #e0e0e0;
     }
 
     .cw-tl-avatar img {
@@ -2438,27 +2345,27 @@
             <div class="econ-grid-top">
               <a href="https://www.forbesindia.com/business/aviation/spicejet-not-shutting-down-says-ceo-ajay-singh-salaries-a-priority-article/3002092" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Ajay-SinghSpicejetFeb25235BG-2026-12-c5c202a1d74e79b435d85ca607cc5cc2.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Aviation</span>
                 <h3 class="econ-card-title">SpiceJet not shutting down, says CEO Ajay Singh; salaries a priority</h3>
+                <span class="cw-byline">By Vasudha Mukherjee</span>
               </a>
               <a href="https://www.forbesindia.com/business/retail-and-ecommerce/how-blinkit-is-catching-up-with-dmart-in-quarterly-revenue-article/3002104" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Retail</span>
                 <h3 class="econ-card-title">How Blinkit is catching up with DMart in quarterly revenue</h3>
+                <span class="cw-byline">By Naini Thaker</span>
               </a>
               <a href="https://www.forbesindia.com/business/markets/sebi-widens-markets-access-overhauls-sme-ipo-rules-fpi-norms-article/3001948" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/20261127T094145Z947131504RC29WOA97TQURTRMADP3APLAPOLLOTUBESTATASTEELSEBI-1BG-2026-12-707263e9a5f3dd3f78c4a95ca714d58c.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Markets</span>
                 <h3 class="econ-card-title">Sebi widens markets access, overhauls SME IPO rules &amp; FPI norms</h3>
+                <span class="cw-byline">By Nasrin Sultana</span>
               </a>
             </div>
             <div class="econ-grid-text">
-              <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="econ-text-item"><span class="cw-kicker">Tech</span><span class="econ-text-title">Beyond the Meta outage: The cybersecurity risks businesses must watch</span></a>
-              <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="econ-text-item"><span class="cw-kicker">Cross Border</span><span class="econ-text-title">High Stakes: From gaming sites to insurance</span></a>
-              <a href="https://www.forbesindia.com/business/tech/ai-now-smarter-than-humans-in-some-ways-says-sam-altman-should-it-be-capped-article/3002009" class="econ-text-item"><span class="cw-kicker">AI</span><span class="econ-text-title">AI now smarter than humans in some ways, says Sam Altman</span></a>
-              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="cw-kicker">Aviation</span><span class="econ-text-title">Mumbai airport slot dispute: What it means for airlines</span></a>
-              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="cw-kicker">Startups</span><span class="econ-text-title">India's 1,000 drone startups raise $926 million: Can they scale?</span></a>
-              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="cw-kicker">Economy</span><span class="econ-text-title">India-US trade deal: Key implications for exporters</span></a>
+              <a href="https://www.forbesindia.com/business/tech/beyond-the-meta-outage-the-cybersecurity-risks-businesses-must-watch-article/3001607" class="econ-text-item"><span class="econ-text-title">Beyond the Meta outage: The cybersecurity risks businesses must watch</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/global-game/cross-border/high-stakes-from-gaming-sites-to-insurance-article/3001994" class="econ-text-item"><span class="econ-text-title">High Stakes: From gaming sites to insurance</span><span class="cw-byline">By Ian Sayson</span></a>
+              <a href="https://www.forbesindia.com/business/tech/ai-now-smarter-than-humans-in-some-ways-says-sam-altman-should-it-be-capped-article/3002009" class="econ-text-item"><span class="econ-text-title">AI now smarter than humans in some ways, says Sam Altman</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="econ-text-title">Mumbai airport slot dispute: What it means for airlines</span><span class="cw-byline">By Vasudha Mukherjee</span></a>
+              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="econ-text-title">India's 1,000 drone startups raise $926 million: Can they scale?</span><span class="cw-byline">By Samreen Wani</span></a>
+              <a href="https://www.forbesindia.com/business" class="econ-text-item"><span class="econ-text-title">India-US trade deal: Key implications for exporters</span><span class="cw-byline">By Forbes India</span></a>
             </div>
           </section>
 
@@ -2474,27 +2381,27 @@
             <div class="econ-grid-top">
               <a href="https://www.forbesindia.com/leadership/am-naik-a-lifetime-of-building-lt-an-institution-that-stands-tall-article/3001728" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/A-M-NaikMXbg-2026-12-60e5690326f9b0de8381bba86246ed01.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Profile</span>
                 <h3 class="econ-card-title">AM Naik: A lifetime of building L&amp;T, an institution that stands tall</h3>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/leadership/asias-power-businesswomen-20-hard-charging-achievers-article/3001459" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Women Leaders</span>
                 <h3 class="econ-card-title">Asia’s Power Businesswomen: 20 Hard-charging achievers</h3>
+                <span class="cw-byline">By Forbes Asia</span>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Strategy</span>
                 <h3 class="econ-card-title">Seven business trends for 2027 every CEO should track</h3>
+                <span class="cw-byline">By IESE Business School</span>
               </a>
             </div>
             <div class="econ-grid-text">
-              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Next-Gen</span><span class="econ-text-title">How Varun Jaipuria is scaling Varun Beverages globally</span></a>
-              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Boardroom</span><span class="econ-text-title">How succession planning is evolving at family conglomerates</span></a>
-              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Management</span><span class="econ-text-title">Balancing profitability and speed in quick commerce</span></a>
-              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Policy</span><span class="econ-text-title">What new FPI and SME IPO rules mean for founders</span></a>
-              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Founders</span><span class="econ-text-title">Building resilient deep-tech supply chains in India</span></a>
-              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="cw-kicker">Culture</span><span class="econ-text-title">Why hybrid work policies are shifting again in 2026</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="econ-text-title">How Varun Jaipuria is scaling Varun Beverages globally</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="econ-text-title">How succession planning is evolving at family conglomerates</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="econ-text-title">Balancing profitability and speed in quick commerce</span><span class="cw-byline">By Naini Thaker</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="econ-text-title">What new FPI and SME IPO rules mean for founders</span><span class="cw-byline">By Nasrin Sultana</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="econ-text-title">Building resilient deep-tech supply chains in India</span><span class="cw-byline">By Samreen Wani</span></a>
+              <a href="https://www.forbesindia.com/leadership" class="econ-text-item"><span class="econ-text-title">Why hybrid work policies are shifting again in 2026</span><span class="cw-byline">By Forbes India</span></a>
             </div>
           </section>
 
@@ -2510,27 +2417,27 @@
             <div class="econ-grid-top">
               <a href="https://www.forbesindia.com/life/entertainment/harry-potter-the-boy-who-lives-on-article/3002010" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/HARRYPOTTER1200X900-2026-12-918c44910d6c84ed381b622eebb15b8c.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Entertainment</span>
                 <h3 class="econ-card-title">Harry Potter: The boy who lives on</h3>
+                <span class="cw-byline">By Samidha Jain</span>
               </a>
               <a href="https://www.forbesindia.com/business/everyone-has-a-vice-theres-no-need-to-be-a-hypocrite-about-it-varun-dhawan-article/3001694" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/OpeningimageBG-2026-12-985e4554a50c97c2b7f5466a72d9977e.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Cinema</span>
                 <h3 class="econ-card-title">Varun Dhawan on cinema, business and ambition</h3>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/life" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/gta6-2026-11-aac4e9ecda6022591082003d33ccf55b.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Gaming</span>
                 <h3 class="econ-card-title">GTA VI: Inside the global frenzy</h3>
+                <span class="cw-byline">By Forbes India</span>
               </a>
             </div>
             <div class="econ-grid-text">
-              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Sports</span><span class="econ-text-title">MS Dhoni's storied IPL career in perspective</span></a>
-              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Arts</span><span class="econ-text-title">Showstoppers 2026: The making of the issue</span></a>
-              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Books</span><span class="econ-text-title">From Harry Potter to Pride and Prejudice: Books on screen</span></a>
-              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Culture</span><span class="econ-text-title">Why AI companions are reshaping modern friendship</span></a>
-              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Travel</span><span class="econ-text-title">Top luxury escapes worth booking this winter</span></a>
-              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="cw-kicker">Tech &amp; Life</span><span class="econ-text-title">Gadgets &amp; gear defining 2027</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="econ-text-title">MS Dhoni's storied IPL career in perspective</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="econ-text-title">Showstoppers 2026: The making of the issue</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="econ-text-title">From Harry Potter to Pride and Prejudice: Books on screen</span><span class="cw-byline">By Samidha Jain</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="econ-text-title">Why AI companions are reshaping modern friendship</span><span class="cw-byline">By Suveen Sinha</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="econ-text-title">Top luxury escapes worth booking this winter</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/life" class="econ-text-item"><span class="econ-text-title">Gadgets &amp; gear defining 2027</span><span class="cw-byline">By Forbes India</span></a>
             </div>
           </section>
 
@@ -2546,31 +2453,31 @@
             <div class="econ-grid-top">
               <a href="https://www.forbesindia.com/billionaires/indias-billionaire-economy-how-the-rich-list-has-been-quietly-rebuilt-article/3001685" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Rich List</span>
                 <h3 class="econ-card-title">India's billionaire economy: How the Rich List has been quietly rebuilt</h3>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/billionaires/the-great-wealth-drift-how-wealthy-families-are-reinventing-their-businesses-article/3001668" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/The-great-wealth-drift-Cover-of-the-day-1200X900-2026-12-88aad1ab419f97d262d348e90e8dfb53.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Family Offices</span>
                 <h3 class="econ-card-title">The great wealth drift: How wealthy families are reinventing businesses</h3>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/billionaires/how-varun-jaipuria-is-scaling-varun-beverages-by-entering-new-markets-segments-article/3001711" class="econ-card">
                 <div class="econ-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/58-FA1026-1-2026-12-6f711653613e1164879b192c27f3ae3a.jpg?im=Resize,width=400,aspect=fit,type=normal" alt="" /></div>
-                <span class="cw-kicker">Wealth</span>
                 <h3 class="econ-card-title">How Varun Jaipuria is scaling Varun Beverages across new markets</h3>
+                <span class="cw-byline">By Forbes India</span>
               </a>
             </div>
             <div class="econ-grid-text">
-              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Global</span><span class="econ-text-title">High Stakes: From gaming sites to insurance empires</span></a>
-              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Legacy</span><span class="econ-text-title">Inside India's most enduring industrial wealth builders</span></a>
-              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Self-Made</span><span class="econ-text-title">Asia's richest self-made women reshaping capital</span></a>
-              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Markets</span><span class="econ-text-title">How 2026 IPOs minted India's newest billionaires</span></a>
-              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Deep Tech</span><span class="econ-text-title">Billionaire bets on India's drone ecosystem</span></a>
-              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="cw-kicker">Philanthropy</span><span class="econ-text-title">Where India's wealthiest families are donating in 2026</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="econ-text-title">High Stakes: From gaming sites to insurance empires</span><span class="cw-byline">By Ian Sayson</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="econ-text-title">Inside India's most enduring industrial wealth builders</span><span class="cw-byline">By Forbes India</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="econ-text-title">Asia's richest self-made women reshaping capital</span><span class="cw-byline">By Forbes Asia</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="econ-text-title">How 2026 IPOs minted India's newest billionaires</span><span class="cw-byline">By Nasrin Sultana</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="econ-text-title">Billionaire bets on India's drone ecosystem</span><span class="cw-byline">By Samreen Wani</span></a>
+              <a href="https://www.forbesindia.com/billionaires" class="econ-text-item"><span class="econ-text-title">Where India's wealthiest families are donating in 2026</span><span class="cw-byline">By Forbes India</span></a>
             </div>
           </section>
 
-          <!-- THOUGHT LEADERSHIP (2-Column Author-Avatar Hairline Rows = 8) -->
+          <!-- THOUGHT LEADERSHIP (2-Column 4:3 Thumbnail Hairline Rows = 8) -->
           <section class="cat-widget" aria-label="Thought Leadership">
             <header class="category-header">
               <h2 class="category-title">Thought Leadership</h2>
@@ -2581,36 +2488,36 @@
             </header>
             <div class="cw-row-2col">
               <a href="https://www.forbesindia.com/thought-leadership/iese-business-school/seven-business-trends-for-2027-article/3002093" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">IESE Business School</span><div class="cw-tl-title">Seven business trends for 2027</div></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/LeadersTrends3BG-2026-12-a3b74620172d8095c8b142d9c5a37c2c.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">Seven business trends for 2027</div><span class="cw-byline">By IESE Business School</span></div>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Opinion</span><div class="cw-tl-title">The allure of using AI chatbots to replace friend and guide</div></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/EDIT-Note-1200X900-2026-12-79a021104a2542215e8a8e43839e8e0e.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">The allure of using AI chatbots to replace friend and guide</div><span class="cw-byline">By Suveen Sinha</span></div>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Cybersecurity</span><div class="cw-tl-title">Building digital resilience beyond cloud outages</div></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Heart-of-the-LakeBG-2026-12-dbf3b4faf588835d5b9304b918a53e9f.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">Building digital resilience beyond cloud outages</div><span class="cw-byline">By Forbes India</span></div>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/trade-deal-2026-12-46a746fc7a81d56ab3f010e26461294e.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Global Trade</span><div class="cw-tl-title">What bilateral trade corridors mean for Indian exporters</div></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/trade-deal-2026-12-46a746fc7a81d56ab3f010e26461294e.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">What bilateral trade corridors mean for Indian exporters</div><span class="cw-byline">By Forbes India</span></div>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/internet-security-2026-12-2538f0457fe7545ba0ab2388ee967b87.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Tech Policy</span><div class="cw-tl-title">Preparing enterprise encryption for the post-quantum era</div></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/internet-security-2026-12-2538f0457fe7545ba0ab2388ee967b87.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">Preparing enterprise encryption for the post-quantum era</div><span class="cw-byline">By Forbes India</span></div>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/Showstoppers-2026-The-making-of-the-issue-2026-11-af7fb6b6e4ec85ab00c9dc6288dbc28e.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Climate</span><div class="cw-tl-title">Financing the transition: Lessons from climate summits</div></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/11/Showstoppers-2026-The-making-of-the-issue-2026-11-af7fb6b6e4ec85ab00c9dc6288dbc28e.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">Financing the transition: Lessons from climate summits</div><span class="cw-byline">By Forbes India</span></div>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Consumer</span><div class="cw-tl-title">Unit economics of 10-minute delivery at national scale</div></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">Unit economics of 10-minute delivery at national scale</div><span class="cw-byline">By Naini Thaker</span></div>
               </a>
               <a href="https://www.forbesindia.com/thought-leadership" class="cw-tl-row">
-                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/coal-mine-2026-12-cb7d8e8aa6d57c81a4273854c5d41aea.jpg?im=Resize,width=120,aspect=fit,type=normal" alt="" /></div>
-                <div><span class="cw-kicker">Energy</span><span class="cw-tl-title">Safety, automation and the future of India's mining sector</span></div>
+                <div class="cw-tl-avatar"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/coal-mine-2026-12-cb7d8e8aa6d57c81a4273854c5d41aea.jpg?im=Resize,width=240,aspect=fit,type=normal" alt="" /></div>
+                <div><div class="cw-tl-title">Safety, automation and the future of India's mining sector</div><span class="cw-byline">By Forbes India</span></div>
               </a>
             </div>
           </section>
@@ -2628,26 +2535,32 @@
               <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
                 <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DroneCover-of-the-day-1200X900-2026-12-d90292bff334fd9c83986615ef73636a.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="India's drone startup boom" /></div>
                 <div class="nbn-title">Drone startups now operating across India and total funding raised</div>
+                <span class="cw-byline">By Samreen Wani</span>
               </a>
               <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
                 <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/DSC6836BG-2026-12-a180f137916b880ec8b75cffc39b42c6.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="Quick commerce revenue growth" /></div>
                 <div class="nbn-title">How quick-commerce quarterly revenue compares with traditional retail</div>
+                <span class="cw-byline">By Naini Thaker</span>
               </a>
               <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
                 <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Indias-billionaire-economyCover-of-the-day-1200X900-2026-12-c1f9f9c9e6a9fb0e6a637156a9625e6a.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="India's billionaire economy" /></div>
                 <div class="nbn-title">Inside India's billionaire economy and how the Rich List evolved</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
                 <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/20261127T094145Z947131504RC29WOA97TQURTRMADP3APLAPOLLOTUBESTATASTEELSEBI-1BG-2026-12-707263e9a5f3dd3f78c4a95ca714d58c.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="SME IPO and FPI reforms" /></div>
                 <div class="nbn-title">Key market access changes under Sebi's new SME IPO and FPI norms</div>
+                <span class="cw-byline">By Nasrin Sultana</span>
               </a>
               <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
                 <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/trade-deal-2026-12-46a746fc7a81d56ab3f010e26461294e.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="India-US trade deal" /></div>
                 <div class="nbn-title">Mapping India-US bilateral trade flows and key export sectors</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/upfront/news-by-numbers" class="nbn-card">
                 <div class="nbn-thumb"><img src="https://images.forbesindia.com/blog/wp-content/uploads/2026/12/Power-Women-Collage-2026-12-8591c7a1d5c3fcc156a1645eb1ebb8ec.jpg?im=Resize,width=600,aspect=fit,type=normal" alt="Asia's Power Businesswomen" /></div>
                 <div class="nbn-title">Breakdown of sectors led by Asia's Power Businesswomen in 2026</div>
+                <span class="cw-byline">By Forbes Asia</span>
               </a>
             </div>
           </section>
@@ -2668,6 +2581,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 12</span>
                 </div>
                 <div class="cw-grid-title">Taking off: The many use cases of drones</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/business/tech/match-made-in-ai-agents-get-married-photogallery/3002033" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2675,6 +2589,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 9</span>
                 </div>
                 <div class="cw-grid-title">Match made in AI: Agents get married</div>
+                <span class="cw-byline">By Naini Thaker</span>
               </a>
               <a href="https://www.forbesindia.com/business/aviation/this-week-in-aviation-spicejets-deepening-crisis-mumbai-airport-slot-dispute-photogallery/3001556" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2682,6 +2597,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 10</span>
                 </div>
                 <div class="cw-grid-title">This week in aviation: Slot disputes &amp; fleet shifts</div>
+                <span class="cw-byline">By Vasudha Mukherjee</span>
               </a>
               <a href="https://www.forbesindia.com/photogallery" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2689,6 +2605,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 20</span>
                 </div>
                 <div class="cw-grid-title">In pictures: Asia's Power Businesswomen 2026</div>
+                <span class="cw-byline">By Forbes Asia</span>
               </a>
               <a href="https://www.forbesindia.com/photogallery" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2696,6 +2613,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 8</span>
                 </div>
                 <div class="cw-grid-title">Iconic moments from the Harry Potter universe</div>
+                <span class="cw-byline">By Samidha Jain</span>
               </a>
               <a href="https://www.forbesindia.com/photogallery" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2703,6 +2621,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 15</span>
                 </div>
                 <div class="cw-grid-title">MS Dhoni's iconic IPL journey in frames</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/photogallery" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2710,6 +2629,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 11</span>
                 </div>
                 <div class="cw-grid-title">Behind the scenes: Showstoppers 2026</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/photogallery" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2717,6 +2637,7 @@
                   <span class="cw-media-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg> 14</span>
                 </div>
                 <div class="cw-grid-title">Archive: Inside India's coal mining history</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
             </div>
           </section>
@@ -2737,6 +2658,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">Explained: How Indian drone startups are scaling up</div>
+                <span class="cw-byline">By Samreen Wani</span>
               </a>
               <a href="https://www.forbesindia.com/videos" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2744,6 +2666,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">In conversation with SpiceJet CEO Ajay Singh</div>
+                <span class="cw-byline">By Vasudha Mukherjee</span>
               </a>
               <a href="https://www.forbesindia.com/videos" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2751,6 +2674,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">Quick commerce vs traditional retail: Who wins?</div>
+                <span class="cw-byline">By Naini Thaker</span>
               </a>
               <a href="https://www.forbesindia.com/videos" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2758,6 +2682,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">AM Naik on building institutions that last</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/videos" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2765,6 +2690,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">India-US trade deal decoded in 3 minutes</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/videos" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2772,6 +2698,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">Varun Dhawan on cinema, business and ambition</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/videos" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2779,6 +2706,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">What major tech outages reveal about cloud risk</div>
+                <span class="cw-byline">By Forbes India</span>
               </a>
               <a href="https://www.forbesindia.com/videos" class="cw-grid-card">
                 <div class="cw-grid-thumb">
@@ -2786,6 +2714,7 @@
                   <span class="cw-play-badge"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
                 </div>
                 <div class="cw-grid-title">Markets Wrap: Key takeaways from Sebi's new rules</div>
+                <span class="cw-byline">By Nasrin Sultana</span>
               </a>
             </div>
           </section>
